@@ -169,6 +169,15 @@ a { color: var(--mint-d); text-underline-offset: 3px; }
 .tab[aria-selected="true"] .tab-no { background: rgba(15, 199, 166, .22); color: #7DF0DC; }
 .tab:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
 
+/* 3개 탭 (청년 적금 계산기) */
+.tabs.three { grid-template-columns: repeat(3, 1fr); }
+.tabs.three .tab { padding: 11px 6px; font-size: 13px; gap: 5px; }
+.tabs.three .tab .tab-no { width: 18px; height: 18px; font-size: 11px; }
+@media (max-width: 430px) {
+  .tabs.three .tab { padding: 10px 4px; font-size: 12px; gap: 0; }
+  .tabs.three .tab .tab-no { display: none; }
+}
+
 /* ---------------- layout ---------------- */
 
 main { padding-bottom: 40px; }

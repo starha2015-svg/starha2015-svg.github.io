@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>청년 적금 이자 계산기 | 청년도약계좌·청년미래적금 만기 수령액 (2026)</title>
+<meta name="description" content="월 납입액만 넣으면 만기 수령액이 바로 나와요. 청년도약계좌(5년·월 70만 원·정부기여금 최대 월 3.3만 원)와 청년미래적금(3년·월 50만 원·기여금 6~12%), 일반 적금 이자·세금까지 한 번에 계산해요. 2026년 기준, 무료.">
+<meta name="keywords" content="청년도약계좌 계산기, 청년미래적금 계산기, 청년 적금 이자 계산기, 정부기여금, 만기 수령액, 비과세 적금, 적금 이자 계산, 청년도약계좌 3년 중도해지, 청년미래적금 갈아타기">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="자취생 생활 계산기">
+<meta name="theme-color" content="#0B2545">
+<link rel="canonical" href="https://starha2015-svg.github.io/savings-youth.html">
+
+<!-- 애드센스 사이트 소유 확인용 (도메인 심사 시 자동 사용) -->
+<meta name="google-adsense-account" content="ca-pub-7244796149686919">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="자취생 생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="청년 적금 계산기 (청년도약계좌·청년미래적금)">
+<meta property="og:description" content="월 얼마씩 넣으면 만기에 얼마 받는지, 정부기여금·비과세까지 넣어서 계산해요. 일반 적금보다 얼마나 더 받는지도 바로 비교.">
+<meta property="og:url" content="https://starha2015-svg.github.io/savings-youth.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="청년 적금 계산기 (청년도약계좌·청년미래적금)">
+<meta name="twitter:description" content="청년도약계좌 5년·월 70만 / 청년미래적금 3년·월 50만 · 정부기여금·비과세 반영 만기 수령액 무료 계산.">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261201a">
+
+<!-- 애드센스 공통 스크립트 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7244796149686919" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "청년 적금·청년도약계좌·청년미래적금 계산기",
+      "url": "https://starha2015-svg.github.io/savings-youth.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "description": "일반 적금의 세후 이자, 청년도약계좌(만기 60개월·월 70만 원·소득구간별 정부기여금)와 청년미래적금(만기 36개월·월 50만 원·기여금 6% 또는 12%)의 만기 예상 수령액을 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "일반 적금 단리·월복리 이자와 이자소득세(15.4%·9.5%·비과세) 계산",
+        "청년도약계좌 소득구간별 정부기여금(월 최대 3.3만 원) 반영 만기 수령액",
+        "청년미래적금 일반형 6%·우대형 12% 기여금 반영 만기 수령액",
+        "같은 조건 일반과세 적금 대비 추가 이득 비교",
+        "3년 유지 후 중도해지 참고 금액"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "청년도약계좌는 지금 새로 가입할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 청년도약계좌는 조세특례제한법상 비과세 혜택 일몰로 2025년 12월 31일까지만 신규 가입을 받았고, 지금은 운영이 끝난 상품입니다. 다만 그때까지 계좌를 만든 사람은 가입일부터 만기(60개월)까지 정부기여금과 이자소득 비과세를 그대로 받습니다. 새로 드는 상품은 2026년에 나온 청년미래적금(3년 만기)입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "청년도약계좌 3년 채우고 중도해지하면 얼마나 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가입일로부터 3년(36개월) 이상 유지하면 중도해지해도 정부기여금의 60%를 받고 이자소득 비과세도 유지되며, 중도해지이율이 기본금리 수준(연 3.8~4.5%)으로 적용됩니다. 36개월을 못 채우고 일반 중도해지하면 정부기여금은 0원이고 이자에 15.4% 세금이 붙습니다. 퇴직·혼인·출산·생애최초 주택구입 같은 특별중도해지 사유에 해당하면 3년 전이라도 기여금과 비과세를 받을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "청년미래적금은 언제 다시 신청할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 2차 모집은 10월 7~16일 신청, 11월 16~27일 계좌개설로 끝났습니다. 다음 모집은 2027년으로 예정돼 있고 정확한 일정은 금융위원회·서민금융진흥원 공고로 확인해야 합니다. 2027년 예산안에는 가입 대상 확대와 우대형 기여금 상향(12% → 15%, 지방 중소기업 25%)이 담겨 있어 국회에서 확정되면 기존 가입자에게도 소급 적용될 예정입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정부기여금은 소득이 바뀌면 달라지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "청년도약계좌는 가입 1년마다 유지심사로 개인소득을 다시 확인해서 매칭비율이 1년 단위로 바뀝니다. 청년미래적금은 가입할 때 유형(일반형 6%·우대형 12%)이 정해지고, 우대형은 만기 한 달 전까지 중소기업에 29개월 이상 근무해야 하며 이직은 2회까지 인정됩니다. 이 요건을 못 채우면 전체 기간 기여금이 6%로 조정됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계산한 금액과 실제 만기 수령액이 왜 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "금리는 은행과 가입 시점마다 다르고 우대금리는 급여이체·카드실적·자동이체 같은 조건을 채워야 붙습니다. 정부기여금 이자는 은행 기본금리로 계산되고 원 단위 미만은 절사되며, 가구소득(기준 중위소득 250%·200%)과 나이 요건 심사에서 달라질 수 있습니다. 이 계산기는 입력한 금리를 약속된 금리로 보고 단리로 계산한 예상치입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">무료 · 회원가입 없음 · 2026년 기준</p>
+    <h1>청년 적금 <span class="hl">만기 수령액</span> 계산기</h1>
+    <p class="hero-sub">
+      월에 얼마씩 넣으면 만기에 얼마가 되는지,
+      <b>정부기여금이랑 비과세</b>까지 다 넣어서 계산해요.
+      일반 적금이랑 얼마나 차이 나는지도 바로 보여드려요.
+    </p>
+    <div class="hero-meta">
+      <span>정부기여금 반영</span>
+      <span>비과세 이자</span>
+      <span>일반 적금 대비 이득</span>
+    </div>
+
+    <nav class="toolnav on-dark" aria-label="계산기 도구 이동">
+      <span class="tn-label">계산기</span>
+      <a href="./">월세·전세 실부담</a>
+      <a href="weekly-allowance.html">알바 주휴수당</a>
+      <a href="severance-unemployment.html">퇴직금·실업급여</a>
+      <a href="savings-youth.html" aria-current="page">청년 적금</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap toolbar">
+  <div class="tabs three" role="tablist" aria-label="계산기 종류">
+    <button type="button" class="tab" role="tab" id="tab-gen" aria-selected="true" aria-controls="panel-gen" data-tabbtn="gen">
+      <span class="tab-no">1</span> 일반 적금
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-youth" aria-selected="false" aria-controls="panel-youth" data-tabbtn="youth">
+      <span class="tab-no">2</span> 청년도약계좌
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-future" aria-selected="false" aria-controls="panel-future" data-tabbtn="future">
+      <span class="tab-no">3</span> 청년미래적금
+    </button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- [애드센스] 도메인 확정 후 이 위치에 상단 광고 단위 코드 삽입 -->
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <!-- ============================ 1. 일반 적금 ============================ -->
+  <section class="panel" id="panel-gen" role="tabpanel" aria-labelledby="tab-gen" data-tabpanel="gen">
+    <div class="grid">
+
+      <div class="col-inputs">
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">1</span> 납입 조건</h2>
+            <span class="card-hint">세전 기준</span>
+          </div>
+
+          <label class="field">
+            <span class="field-label">매달 넣는 돈</span>
+            <span class="input-wrap">
+              <input id="g-monthly" type="text" inputmode="decimal" autocomplete="off" value="300,000">
+              <span class="unit">원</span>
+            </span>
+          </label>
+          <div class="chips">
+            <button type="button" class="chip" data-gmonthly="100000">10만 원</button>
+            <button type="button" class="chip is-on" data-gmonthly="300000">30만 원</button>
+            <button type="button" class="chip" data-gmonthly="500000">50만 원</button>
+          </div>
+
+          <div class="fields two mt-14">
+            <label class="field">
+              <span class="field-label">납입 기간</span>
+              <span class="input-wrap">
+                <input id="g-months" type="text" inputmode="numeric" autocomplete="off" value="12">
+                <span class="unit">개월</span>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">연 이자율</span>
+              <span class="input-wrap">
+                <input id="g-rate" type="text" inputmode="decimal" autocomplete="off" value="3.5">
+                <span class="unit">%</span>
+              </span>
+            </label>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-gmonths="6">6개월</button>
+            <button type="button" class="chip is-on" data-gmonths="12">12개월</button>
+            <button type="button" class="chip" data-gmonths="24">24개월</button>
+            <button type="button" class="chip" data-gmonths="36">36개월</button>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-grate="2.5">2.5%</button>
+            <button type="button" class="chip is-on" data-grate="3.5">3.5%</button>
+            <button type="button" class="chip" data-grate="4.5">4.5%</button>
+          </div>
+          <p class="card-hint mt-10">기간은 직접 넣어도 돼요. 만기일에 맞춰 개월 수를 넣으면 끝.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">2</span> 이자 방식</h2>
+            <span class="card-hint">은행 상품 기준</span>
+          </div>
+
+          <div class="seg" role="group" aria-label="이자 계산 방식">
+            <button type="button" class="seg-btn is-on" data-gmode="simple">단리</button>
+            <button type="button" class="seg-btn" data-gmode="compound">월복리</button>
+          </div>
+          <p class="card-hint mt-10" id="g-mode-hint">시중 적금은 대부분 단리예요. 매달 넣은 돈마다 남은 개월 수만큼만 이자가 붙어요.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">3</span> 세금</h2>
+            <span class="card-hint">이자에만 붙어요</span>
+          </div>
+
+          <div class="radios">
+            <label class="radio">
+              <input type="radio" name="g-tax" value="normal" checked>
+              <span>
+                <span class="radio-main">일반과세 · 15.4%</span>
+                <span class="radio-sub">소득세 14% + 지방소득세 1.4% (대부분 여기)</span>
+              </span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="g-tax" value="reduced">
+              <span>
+                <span class="radio-main">세금우대 · 9.5%</span>
+                <span class="radio-sub">소득세 9% + 지방소득세 0.5%</span>
+              </span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="g-tax" value="none">
+              <span>
+                <span class="radio-main">비과세 · 0%</span>
+                <span class="radio-sub">청년도약계좌·청년미래적금 같은 정책 상품</span>
+              </span>
+            </label>
+          </div>
+
+          <p class="card-hint mt-10">원금에는 세금이 안 붙어요. 이자에만 붙어요.</p>
+        </section>
+
+      </div><!-- /col-inputs -->
+
+      <div class="col-result">
+
+        <section class="card result">
+          <div class="result-top">
+            <p class="result-eyebrow">세후 실수령액 (만기)</p>
+            <span class="badge-soft" id="g-badge">일반과세 15.4%</span>
+          </div>
+          <p class="big"><span id="g-net">0</span><span class="big-unit">원</span></p>
+          <p class="result-exact" id="g-exact">0원</p>
+          <p class="result-formula" id="g-formula"></p>
+          <button type="button" class="btn btn-copy" data-copy="gen">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">한눈에 보기</h2>
+            <span class="card-hint" id="g-period-hint">12개월 기준</span>
+          </div>
+
+          <div class="bar" id="g-bar" role="img" aria-label="원금과 세후 이자 비율">
+            <div class="bar-seg rent" id="g-bar-principal" style="width:100%"></div>
+            <div class="bar-seg cap" id="g-bar-interest" style="width:0%"></div>
+          </div>
+
+          <div class="legend">
+            <div class="legend-row">
+              <span class="dot rent"></span><span class="lbl">내가 넣은 원금</span>
+              <span class="val" id="g-leg-principal">0원</span><span class="pct" id="g-leg-principal-pct">100%</span>
+            </div>
+            <div class="legend-row">
+              <span class="dot cap"></span><span class="lbl">세후 이자</span>
+              <span class="val" id="g-leg-interest">0원</span><span class="pct" id="g-leg-interest-pct">0%</span>
+            </div>
+          </div>
+
+          <ul class="kv">
+            <li>
+              <span class="kv-name">원금 합계 <span class="kv-desc" id="g-desc-principal">30만 원 × 12개월</span></span>
+              <span class="kv-val" id="g-val-principal">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">세전 이자 <span class="kv-desc" id="g-desc-interest">단리 · 연 3.5%</span></span>
+              <span class="kv-val" id="g-val-interest">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">이자소득세 <span class="kv-desc" id="g-desc-tax">15.4%</span></span>
+              <span class="kv-val minus" id="g-val-tax">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">세후 이자 <span class="kv-desc">세전 이자 − 이자소득세</span></span>
+              <span class="kv-val" id="g-val-netint">0원</span>
+            </li>
+            <li class="total">
+              <span class="kv-name">세후 수령액 <span class="kv-desc">원금 + 세후 이자</span></span>
+              <span class="kv-val" id="g-val-total">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">실질 수익률 <span class="kv-desc" id="g-desc-return">세후 이자 ÷ 원금 · 전 기간</span></span>
+              <span class="kv-val" id="g-val-return">0%</span>
+            </li>
+          </ul>
+
+          <div class="formula-box">
+            <h3>이자 계산식</h3>
+            <p class="fx-line" id="g-fx-line">—</p>
+            <p class="fx-sub" id="g-fx-sub"></p>
+          </div>
+        </section>
+
+      </div><!-- /col-result -->
+    </div>
+  </section>
+
+  <!-- ============================ 2. 청년도약계좌 ============================ -->
+  <section class="panel" id="panel-youth" role="tabpanel" aria-labelledby="tab-youth" data-tabpanel="youth" hidden>
+    <div class="grid">
+
+      <div class="col-inputs">
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">1</span> 납입 조건</h2>
+            <span class="card-hint">월 70만 원까지</span>
+          </div>
+
+          <label class="field">
+            <span class="field-label">매달 넣는 돈</span>
+            <span class="input-wrap">
+              <input id="y-monthly" type="text" inputmode="decimal" autocomplete="off" value="700,000">
+              <span class="unit">원</span>
+            </span>
+          </label>
+          <div class="chips">
+            <button type="button" class="chip" data-ymonthly="300000">30만 원</button>
+            <button type="button" class="chip" data-ymonthly="500000">50만 원</button>
+            <button type="button" class="chip is-on" data-ymonthly="700000">70만 원 (최대)</button>
+          </div>
+          <p class="card-hint mt-10" id="y-cap-hint">한 달에 70만 원까지만 넣을 수 있어요. 1년이면 840만 원.</p>
+
+          <div class="mt-14">
+            <label class="field">
+              <span class="field-label">가입 기간</span>
+              <span class="input-wrap">
+                <input id="y-months" type="text" inputmode="numeric" autocomplete="off" value="60">
+                <span class="unit">개월</span>
+              </span>
+            </label>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip is-on" data-ymonths="60">60개월 (만기)</button>
+            <button type="button" class="chip" data-ymonths="48">48개월</button>
+            <button type="button" class="chip" data-ymonths="36">36개월</button>
+          </div>
+          <p class="card-hint mt-10">만기는 5년(60개월)이에요. 3년(36개월)은 중도해지 기준이라 따로 비교해 드려요.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">2</span> 소득 구간</h2>
+            <span class="card-hint">총급여 기준</span>
+          </div>
+
+          <div class="radios">
+            <label class="radio">
+              <input type="radio" name="y-bracket" value="b1" checked>
+              <span>
+                <span class="radio-main">총급여 2,400만 원 이하</span>
+                <span class="radio-sub">월 40만 원까지 6.0% + 초과분 3.0% · 월 최대 33,000원</span>
+              </span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="y-bracket" value="b2">
+              <span>
+                <span class="radio-main">총급여 3,600만 원 이하</span>
+                <span class="radio-sub">월 50만 원까지 4.6% + 초과분 3.0% · 월 최대 29,000원</span>
+              </span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="y-bracket" value="b3">
+              <span>
+                <span class="radio-main">총급여 4,800만 원 이하</span>
+                <span class="radio-sub">월 60만 원까지 3.7% + 초과분 3.0% · 월 최대 25,200원</span>
+              </span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="y-bracket" value="b4">
+              <span>
+                <span class="radio-main">총급여 6,000만 원 이하</span>
+                <span class="radio-sub">납입액 3.0% · 월 최대 21,000원</span>
+              </span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="y-bracket" value="b5">
+              <span>
+                <span class="radio-main">총급여 7,500만 원 이하</span>
+                <span class="radio-sub">정부기여금 없음 · 비과세 혜택만</span>
+              </span>
+            </label>
+          </div>
+
+          <p class="card-hint mt-10">가입 1년마다 소득을 다시 확인해서 비율이 바뀔 수 있어요(유지심사).</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">3</span> 금리</h2>
+            <span class="card-hint">기본 + 우대</span>
+          </div>
+
+          <label class="field">
+            <span class="field-label">연 이자율 (기본 + 우대)</span>
+            <span class="input-wrap">
+              <input id="y-rate" type="text" inputmode="decimal" autocomplete="off" value="4.5">
+              <span class="unit">%</span>
+            </span>
+          </label>
+          <div class="chips">
+            <button type="button" class="chip" data-yrate="6">6.0% (최고)</button>
+            <button type="button" class="chip" data-yrate="5.5">5.5%</button>
+            <button type="button" class="chip is-on" data-yrate="4.5">4.5% (기본)</button>
+          </div>
+          <p class="card-hint mt-10">은행마다 달라요. 3년 고정 + 2년 변동 구조라 가입 시기별로도 차이가 나요.</p>
+
+          <div class="judge off mt-14">
+            <span class="j-title">신규 가입은 2025년 12월 31일에 끝났어요</span>
+            이미 가입한 사람은 만기(60개월)까지 정부기여금·비과세를 그대로 받아요.
+            지금 새로 드는 건 <b>청년미래적금(3년)</b>이고, 도약계좌에서 갈아타는 건 정해진 신청 기간에만 가능해요.
+          </div>
+          <button type="button" class="chip mt-10" data-jump="future">청년미래적금으로 계산하기 →</button>
+        </section>
+
+      </div><!-- /col-inputs -->
+
+      <div class="col-result">
+
+        <section class="card result">
+          <div class="result-top">
+            <p class="result-eyebrow">만기 예상 수령액</p>
+            <span class="badge-soft" id="y-badge">60개월 · 기여금 포함</span>
+          </div>
+          <p class="big"><span id="y-net">0</span><span class="big-unit">원</span></p>
+          <p class="result-exact" id="y-exact">0원</p>
+          <p class="result-formula" id="y-formula"></p>
+          <button type="button" class="btn btn-copy" data-copy="youth">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">어디서 늘었나</h2>
+            <span class="card-hint" id="y-period-hint">60개월 기준</span>
+          </div>
+
+          <div class="bar" role="img" aria-label="원금·이자·정부기여금 비율">
+            <div class="bar-seg rent" id="y-bar-principal" style="width:100%"></div>
+            <div class="bar-seg mgmt" id="y-bar-interest" style="width:0%"></div>
+            <div class="bar-seg cap" id="y-bar-grant" style="width:0%"></div>
+          </div>
+
+          <div class="legend">
+            <div class="legend-row">
+              <span class="dot rent"></span><span class="lbl">내가 넣은 원금</span>
+              <span class="val" id="y-leg-principal">0원</span><span class="pct" id="y-leg-principal-pct">100%</span>
+            </div>
+            <div class="legend-row">
+              <span class="dot mgmt"></span><span class="lbl">은행 이자</span>
+              <span class="val" id="y-leg-interest">0원</span><span class="pct" id="y-leg-interest-pct">0%</span>
+            </div>
+            <div class="legend-row">
+              <span class="dot cap"></span><span class="lbl">정부기여금</span>
+              <span class="val" id="y-leg-grant">0원</span><span class="pct" id="y-leg-grant-pct">0%</span>
+            </div>
+          </div>
+
+          <ul class="kv">
+            <li>
+              <span class="kv-name">본인 납입 원금 <span class="kv-desc" id="y-desc-principal">70만 원 × 60개월</span></span>
+              <span class="kv-val" id="y-val-principal">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">은행 이자 <span class="kv-desc" id="y-desc-interest">비과세 · 연 4.5% 단리</span></span>
+              <span class="kv-val" id="y-val-interest">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">정부기여금 <span class="kv-desc" id="y-desc-grant">월 33,000원 × 60개월</span></span>
+              <span class="kv-val" id="y-val-grant">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">정부기여금 이자 <span class="kv-desc">기본금리 4.5% 기준</span></span>
+              <span class="kv-val" id="y-val-grantint">0원</span>
+            </li>
+            <li class="total">
+              <span class="kv-name">만기 예상 수령액 <span class="kv-desc">원금 + 이자 + 기여금</span></span>
+              <span class="kv-val" id="y-val-total">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">일반과세 적금 세후 <span class="kv-desc">같은 금리·같은 납입, 이자에 15.4%</span></span>
+              <span class="kv-val" id="y-val-ordinary">0원</span>
+            </li>
+            <li class="total">
+              <span class="kv-name">일반 적금보다 더 받는 돈 <span class="kv-desc" id="y-desc-extra">비과세 + 정부기여금</span></span>
+              <span class="kv-val" id="y-val-extra">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">3년(36개월) 채우고 해지하면 <span class="kv-desc" id="y-desc-3y">기본금리 4.5% · 기여금 60%</span></span>
+              <span class="kv-val" id="y-val-3y">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">원금 대비 총 수익 <span class="kv-desc" id="y-desc-return">이자 + 기여금 ÷ 원금</span></span>
+              <span class="kv-val" id="y-val-return">0%</span>
+            </li>
+          </ul>
+
+          <div class="formula-box">
+            <h3>만기 수령액 계산식</h3>
+            <p class="fx-line" id="y-fx-line">—</p>
+            <p class="fx-sub" id="y-fx-sub"></p>
+          </div>
+        </section>
+
+      </div><!-- /col-result -->
+    </div>
+  </section>
+
+  <!-- ============================ 3. 청년미래적금 ============================ -->
+  <section class="panel" id="panel-future" role="tabpanel" aria-labelledby="tab-future" data-tabpanel="future" hidden>
+    <div class="grid">
+
+      <div class="col-inputs">
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">1</span> 납입 조건</h2>
+            <span class="card-hint">월 50만 원까지</span>
+          </div>
+
+          <label class="field">
+            <span class="field-label">매달 넣는 돈</span>
+            <span class="input-wrap">
+              <input id="f-monthly" type="text" inputmode="decimal" autocomplete="off" value="500,000">
+              <span class="unit">원</span>
+            </span>
+          </label>
+          <div class="chips">
+            <button type="button" class="chip" data-fmonthly="200000">20만 원</button>
+            <button type="button" class="chip" data-fmonthly="300000">30만 원</button>
+            <button type="button" class="chip is-on" data-fmonthly="500000">50만 원 (최대)</button>
+          </div>
+          <p class="card-hint mt-10" id="f-cap-hint">한 달 50만 원, 1년에 600만 원까지예요. 3년 만기면 원금 1,800만 원.</p>
+
+          <div class="row-between mt-14">
+            <span class="kv-name">가입 기간</span>
+            <span class="kv-val">36개월 (3년 고정)</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">2</span> 가입 유형</h2>
+            <span class="card-hint">심사 결과로 정해져요</span>
+          </div>
+
+          <div class="radios">
+            <label class="radio">
+              <input type="radio" name="f-type" value="general" checked>
+              <span>
+                <span class="radio-main">일반형 · 6%</span>
+                <span class="radio-sub">총급여 6,000만 원 이하 · 월 최대 30,000원</span>
+              </span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="f-type" value="prefer">
+              <span>
+                <span class="radio-main">우대형 · 12%</span>
+                <span class="radio-sub">중소기업 재직·신규취업(3,600만 원 이하), 소상공인 · 월 최대 60,000원</span>
+              </span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="f-type" value="none">
+              <span>
+                <span class="radio-main">기여금 미대상</span>
+                <span class="radio-sub">총급여 6,000만~7,500만 원 · 비과세만</span>
+              </span>
+            </label>
+          </div>
+
+          <p class="card-hint mt-10">우대형은 만기 한 달 전까지 중소기업 29개월 근무(이직 2회까지)를 채워야 해요. 못 채우면 6%로 조정돼요.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">3</span> 금리</h2>
+            <span class="card-hint">3년 고정</span>
+          </div>
+
+          <label class="field">
+            <span class="field-label">연 이자율 (기본 + 우대)</span>
+            <span class="input-wrap">
+              <input id="f-rate" type="text" inputmode="decimal" autocomplete="off" value="7">
+              <span class="unit">%</span>
+            </span>
+          </label>
+          <div class="chips">
+            <button type="button" class="chip" data-frate="8">8.0% (최고)</button>
+            <button type="button" class="chip is-on" data-frate="7">7.0%</button>
+            <button type="button" class="chip" data-frate="5">5.0% (기본만)</button>
+          </div>
+          <p class="card-hint mt-10">기본금리 5%는 전 은행이 같고, 우대 최대 2~3%p가 붙어요. 조건은 은행마다 달라요.</p>
+
+          <div class="judge warn mt-14">
+            <span class="j-title">지금은 신규 신청 기간이 아니에요</span>
+            2026년 2차 모집은 10월 7~16일 신청, 11월 16~27일 계좌개설로 끝났어요.
+            다음 모집은 <b>2027년 예정</b>이고, 2027년 예산안이 통과되면 가입 대상이 넓어지고
+            우대형 기여금이 12% → 15%(지방 중소기업 25%)로 오를 수 있어요. 그때는 계산 결과보다 더 받을 수 있어요.
+          </div>
+        </section>
+
+      </div><!-- /col-inputs -->
+
+      <div class="col-result">
+
+        <section class="card result">
+          <div class="result-top">
+            <p class="result-eyebrow">만기 예상 수령액</p>
+            <span class="badge-soft" id="f-badge">36개월 · 기여금 6%</span>
+          </div>
+          <p class="big"><span id="f-net">0</span><span class="big-unit">원</span></p>
+          <p class="result-exact" id="f-exact">0원</p>
+          <p class="result-formula" id="f-formula"></p>
+          <button type="button" class="btn btn-copy" data-copy="future">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">어디서 늘었나</h2>
+            <span class="card-hint">36개월 기준</span>
+          </div>
+
+          <div class="bar" role="img" aria-label="원금·이자·정부기여금 비율">
+            <div class="bar-seg rent" id="f-bar-principal" style="width:100%"></div>
+            <div class="bar-seg mgmt" id="f-bar-interest" style="width:0%"></div>
+            <div class="bar-seg cap" id="f-bar-grant" style="width:0%"></div>
+          </div>
+
+          <div class="legend">
+            <div class="legend-row">
+              <span class="dot rent"></span><span class="lbl">내가 넣은 원금</span>
+              <span class="val" id="f-leg-principal">0원</span><span class="pct" id="f-leg-principal-pct">100%</span>
+            </div>
+            <div class="legend-row">
+              <span class="dot mgmt"></span><span class="lbl">은행 이자</span>
+              <span class="val" id="f-leg-interest">0원</span><span class="pct" id="f-leg-interest-pct">0%</span>
+            </div>
+            <div class="legend-row">
+              <span class="dot cap"></span><span class="lbl">정부기여금</span>
+              <span class="val" id="f-leg-grant">0원</span><span class="pct" id="f-leg-grant-pct">0%</span>
+            </div>
+          </div>
+
+          <ul class="kv">
+            <li>
+              <span class="kv-name">본인 납입 원금 <span class="kv-desc" id="f-desc-principal">50만 원 × 36개월</span></span>
+              <span class="kv-val" id="f-val-principal">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">은행 이자 <span class="kv-desc" id="f-desc-interest">비과세 · 연 7% 단리</span></span>
+              <span class="kv-val" id="f-val-interest">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">정부기여금 <span class="kv-desc" id="f-desc-grant">월 30,000원 × 36개월</span></span>
+              <span class="kv-val" id="f-val-grant">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">정부기여금 이자 <span class="kv-desc">기본금리 5.0% 기준</span></span>
+              <span class="kv-val" id="f-val-grantint">0원</span>
+            </li>
+            <li class="total">
+              <span class="kv-name">만기 예상 수령액 <span class="kv-desc">원금 + 이자 + 기여금</span></span>
+              <span class="kv-val" id="f-val-total">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">일반과세 적금 세후 <span class="kv-desc">같은 금리·같은 납입, 이자에 15.4%</span></span>
+              <span class="kv-val" id="f-val-ordinary">0원</span>
+            </li>
+            <li class="total">
+              <span class="kv-name">일반 적금보다 더 받는 돈 <span class="kv-desc" id="f-desc-extra">비과세 + 정부기여금</span></span>
+              <span class="kv-val" id="f-val-extra">0원</span>
+            </li>
+            <li>
+              <span class="kv-name">원금 대비 총 수익 <span class="kv-desc" id="f-desc-return">이자 + 기여금 ÷ 원금</span></span>
+              <span class="kv-val" id="f-val-return">0%</span>
+            </li>
+          </ul>
+
+          <div class="formula-box">
+            <h3>만기 수령액 계산식</h3>
+            <p class="fx-line" id="f-fx-line">—</p>
+            <p class="fx-sub" id="f-fx-sub"></p>
+          </div>
+        </section>
+
+      </div><!-- /col-result -->
+    </div>
+  </section>
+
+  <!-- [애드센스] 도메인 확정 후 이 위치에 본문 중간 광고 단위 코드 삽입 -->
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <!-- ---------------- 계산 기준 ---------------- -->
+  <section class="section" id="basis">
+    <h2 class="section-title">계산 기준 안내</h2>
+    <div class="card">
+      <ul class="basis-list">
+        <li>
+          <b>이자 계산 방식</b> — 매달 초에 같은 금액이 들어간다고 보고 <b>단리</b>로 계산해요. 첫 달에 넣은 돈이 n개월, 마지막 달에 넣은 돈이 1개월치 이자를 받는 방식이라 실제 은행 적금 만기 이자와 같아요. 1번 탭에서는 월복리도 골라볼 수 있고, 원 단위 미만은 반올림했어요.
+          <span class="f">이자 = 월 납입액 × 연이율 ÷ 12 × n(n+1) ÷ 2 (단리)</span>
+        </li>
+        <li>
+          <b>이자소득세</b> — 일반과세 <b>15.4%</b>(소득세 14% + 지방소득세 1.4%), 세금우대 <b>9.5%</b>(9% + 0.5%), 비과세 0%. 세금은 원금이 아니라 이자에만 붙어요. 청년도약계좌·청년미래적금은 이자소득이 비과세예요.
+        </li>
+        <li>
+          <b>청년도약계좌 (신규 가입 종료)</b> — 만기 60개월, 월 최대 70만 원, 5년 동안 최대 4,200만 원. 2023년 6월 출시 이후 <b>2025년 12월 31일</b>까지만 신규 가입을 받고 운영이 끝났어요(비과세 특례 일몰). 그때까지 계좌를 만든 사람은 만기까지 정부기여금과 비과세를 그대로 받아요.
+        </li>
+        <li>
+          <b>청년도약계좌 정부기여금 (2025년 1월 납입분부터)</b> — ① 총급여 2,400만 원 이하: 월 40만 원까지 6.0% + 40만 원 초과분 3.0% = 월 최대 <b>33,000원</b> ② 3,600만 원 이하: 월 50만 원까지 4.6% + 초과분 3.0% = 월 최대 <b>29,000원</b> ③ 4,800만 원 이하: 월 60만 원까지 3.7% + 초과분 3.0% = 월 최대 <b>25,200원</b> ④ 6,000만 원 이하: 3.0% = 월 최대 <b>21,000원</b> ⑤ 7,500만 원 이하: 기여금 없음(비과세만). 가입 1년마다 유지심사로 소득을 다시 확인해 비율이 1년 단위로 바뀔 수 있어요.
+        </li>
+        <li>
+          <b>3년(36개월) 유지 후 해지</b> — 가입일로부터 3년 이상 채우면 중도해지해도 정부기여금의 <b>60%</b>가 지급되고 이자소득 비과세도 유지되며, 중도해지이율이 기본금리 수준(연 3.8~4.5%)으로 적용돼요. 36개월을 못 채운 일반 중도해지는 기여금 0원 + 이자 과세예요.
+          <span class="f">퇴직·혼인·출산·생애최초 주택구입 같은 특별중도해지 사유면 3년 전이라도 기여금·비과세를 받아요.</span>
+        </li>
+        <li>
+          <b>청년미래적금 (2026년 출시)</b> — 만기 36개월, 월 최대 50만 원(연 600만 원), 3년 고정금리 기본 5% + 우대 최대 2~3%p = 최고 연 7~8%. 정부기여금은 <b>일반형 6%(월 최대 3만 원)</b>, <b>우대형 12%(월 최대 6만 원)</b>, 총급여 6,000만~7,500만 원은 기여금 없이 비과세만. 우대형은 중소기업 29개월 근무(이직 2회까지) 요건을 못 채우면 전체 기간 6%로 조정돼요.
+        </li>
+        <li>
+          <b>청년미래적금 모집 일정</b> — 1차 2026년 6~7월, 2차 2026년 10월 7~16일 신청 → 11월 16~27일 계좌개설로 마감됐어요. 다음 모집은 <b>2027년 예정</b>이고, 2027년 예산안(가입 대상 확대, 우대형 12% → 15%·지방 중소기업 25%)이 국회에서 확정되면 기존 가입자에게도 소급 적용될 예정이에요.
+        </li>
+        <li>
+          <b>청년도약계좌 → 청년미래적금 갈아타기</b> — 두 상품은 중복 가입이 안 돼요(도약계좌 만기자도 미래적금 가입 불가). 갈아타려면 미래적금 가입 승인 → 계좌개설 → 도약계좌 <b>특별중도해지</b> 순서로 진행해야 하고, 이 순서를 지켜야 기존 납입분의 기여금과 비과세가 유지돼요. 계좌개설 기간 안에 특별중도해지를 안 하면 미래적금은 납입중지 처리돼요.
+        </li>
+        <li>
+          <b>가입 요건</b> — 두 상품 모두 만 19~34세(병역 최대 6년 차감)이고, 청년도약계좌는 가구 기준 중위소득 250% 이하, 청년미래적금은 200% 이하(맞벌이 2인 가구는 250%)예요. 직전 3년 중 금융소득종합과세 대상자는 가입할 수 없어요.
+        </li>
+      </ul>
+      <div class="note">
+        <b>반영하지 않은 것</b> — 가구소득 심사(기준 중위소득 250%·200%), 나이·금융소득종합과세 요건, 우대금리 조건 충족 여부(급여이체·카드실적·자동이체·재무상담), 은행별 금리 차이, 3년 이후 변동금리, 중도해지이율, 원 단위 절사, 기여금 지급 시점 차이. 정부기여금 이자는 은행 기본금리로 계산했어요. 실제 금액은 가입한 은행 상품설명서와 서민금융진흥원 안내로 확인해 주세요.
+      </div>
+      <div class="note mt-10">
+        확인처 — 서민금융진흥원 <a href="https://www.kinfa.or.kr/financialProduct/youthLeapAccount.do" target="_blank" rel="noopener nofollow">청년도약계좌</a> ·
+        <a href="https://fill4young.kinfa.or.kr/yfs/main" target="_blank" rel="noopener nofollow">청년미래적금</a> ·
+        은행연합회 소비자포털 <a href="https://portal.kfb.or.kr" target="_blank" rel="noopener nofollow">금리 비교공시</a> ·
+        금융위원회 <a href="https://www.fsc.go.kr" target="_blank" rel="noopener nofollow">보도자료</a> · 서민금융 상담 <b>1397</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- FAQ ---------------- -->
+  <section class="section" id="faq">
+    <h2 class="section-title">청년 적금 FAQ</h2>
+    <div class="faq">
+      <details class="qa" open>
+        <summary>청년도약계좌는 지금 새로 가입할 수 있나요?</summary>
+        <div class="qa-body">
+          아니요. 청년도약계좌는 비과세 혜택 일몰로 <b>2025년 12월 31일</b>까지만 신규 가입을 받았고, 지금은 운영이 끝난 상품이에요.<br>
+          다만 그때까지 계좌를 만든 사람은 가입일부터 만기(60개월)까지 정부기여금과 이자소득 비과세를 그대로 받아요.
+          2026년부터는 <b>청년미래적금</b>이 그 자리를 대신하고 있어요(3년 만기, 월 50만 원).
+        </div>
+      </details>
+      <details class="qa">
+        <summary>청년도약계좌 3년 채우고 중도해지하면 얼마나 받나요?</summary>
+        <div class="qa-body">
+          가입일로부터 <b>3년(36개월) 이상</b> 유지하면 중도해지해도 정부기여금의 <b>60%</b>를 받고, 이자소득 비과세도 유지돼요.
+          중도해지이율은 기본금리 수준(연 3.8~4.5%)으로 적용돼서 만기보다는 이자가 적어요.<br>
+          36개월을 못 채우고 일반 중도해지하면 <b>기여금 0원</b>이고 이자에 15.4% 세금이 붙어요.
+          퇴직·혼인·출산·생애최초 주택구입처럼 특별중도해지 사유에 해당하면 3년 전이라도 기여금과 비과세를 받을 수 있으니, 돈이 급하면 은행에 사유를 먼저 물어보세요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>청년미래적금은 언제 다시 신청할 수 있나요?</summary>
+        <div class="qa-body">
+          2026년 2차 모집은 10월 7~16일 신청, 11월 16~27일 계좌개설로 끝났어요. 다음 모집은 <b>2027년 예정</b>이고 정확한 일정은 금융위원회·서민금융진흥원 공고를 봐야 해요.<br>
+          2027년 예산안에는 가입 대상 확대와 우대형 기여금 상향(12% → 15%, 지방 중소기업 25%)이 담겨 있어서, 국회에서 확정되면 기존 가입자에게도 소급 적용될 예정이에요.
+          도약계좌에서 갈아타려면 미래적금 가입 승인을 먼저 받고, 계좌개설 후 도약계좌를 특별중도해지해야 해요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>정부기여금은 소득이 바뀌면 달라지나요?</summary>
+        <div class="qa-body">
+          <b>청년도약계좌</b>는 가입 1년마다 유지심사로 개인소득을 다시 확인해서 매칭비율이 1년 단위로 바뀌어요. 1~6월 심사는 전전년도, 7~12월 심사는 전년도 소득 기준이에요.<br>
+          <b>청년미래적금</b>은 가입할 때 유형(일반형 6%·우대형 12%)이 정해지고, 우대형은 만기 한 달 전까지 중소기업 29개월 근무(이직 2회까지)를 확인해서 못 채우면 전체 기간 6%로 조정돼요.
+          이 계산기는 지금 구간이 만기까지 유지된다고 보고 계산했어요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>계산한 금액과 실제 만기 수령액이 왜 다른가요?</summary>
+        <div class="qa-body">
+          금리는 은행과 가입 시점마다 다르고, 우대금리는 급여이체·카드실적·자동이체 같은 조건을 채워야 붙어요.
+          정부기여금 이자는 은행 기본금리로 계산되고 원 단위 미만은 절사되고, 가구소득·나이 요건 심사에서도 달라질 수 있어요.<br>
+          이 계산기는 입력한 금리를 약속된 금리로 보고 단리로 계산한 예상치예요. 실제 금액은 가입한 은행 앱의 만기 예상 수령액이나 서민금융진흥원 안내로 확인해 주세요.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ---------------- 청년 적금 팁 ---------------- -->
+  <section class="section" id="tips">
+    <h2 class="section-title">청년 적금, 이건 알고 고르세요</h2>
+    <div class="tips">
+      <div class="tip">
+        <h4><span class="ic">1</span> 첫 3년은 무조건 채우기</h4>
+        <p>도약계좌는 36개월을 못 채우면 정부기여금이 0원이에요. 5년이 부담돼도 3년만 채우면 기여금 60%와 비과세를 챙길 수 있어요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">2</span> 우대금리 조건은 미리 맞추기</h4>
+        <p>급여이체, 카드 실적, 자동이체 같은 조건을 가입 전에 정해두세요. 은행을 옮기면서 실적을 맞추기는 생각보다 번거로워요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">3</span> 5년과 3년, 목돈 쓸 시점으로 고르기</h4>
+        <p>도약계좌는 5년 동안 월 70만 원, 미래적금은 3년 동안 월 50만 원이에요. 결혼·이사 자금이 3년 안에 필요하면 3년 상품이 편해요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">4</span> 해지 전에 사유부터 확인하기</h4>
+        <p>퇴직·혼인·출산·생애최초 주택구입은 특별중도해지 사유예요. 그냥 해지하면 기여금을 다 잃으니, 은행 앱에서 해지 버튼 누르기 전에 상담부터 하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <nav class="toolnav in-footer" aria-label="계산기 도구 이동">
+      <span class="tn-label">계산기</span>
+      <a href="./">월세·전세 실부담</a>
+      <a href="weekly-allowance.html">알바 주휴수당</a>
+      <a href="severance-unemployment.html">퇴직금·실업급여</a>
+      <a href="savings-youth.html" aria-current="page">청년 적금</a>
+    </nav>
+    <div class="fnav">
+      <a href="#basis">계산 기준</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+    <p>
+      이 계산기는 참고용이에요. 금리·기여금 조건은 상품과 가입 시점에 따라 달라질 수 있어요.
+      실제 가입 조건과 만기 수령액은 취급 은행과 서민금융진흥원(1397)에서 확인해 주세요.
+    </p>
+    <p style="margin-top:8px">최종 업데이트 2026-12-01 · 청년도약계좌(2025.12.31 신규 가입 종료)·청년미래적금(2026년 2차 모집 마감) 기준</p>
+  </footer>
+</main>
+
+<div class="stickybar" id="stickybar">
+  <div>
+    <span class="sb-label" id="sb-label">세후 실수령액</span>
+    <span class="sb-val"><span id="sb-val">0</span><span class="u">원</span></span>
+  </div>
+  <button type="button" data-copy="current">결과 복사</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/savings.js?v=20261201a"></script>
+</body>
+</html>
