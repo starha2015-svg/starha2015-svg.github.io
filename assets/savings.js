@@ -555,6 +555,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[' + attr + ']'), function (btn) {
       on(btn, 'click', function () {
         apply(parseNum(btn.getAttribute(attr)));
+        syncInputsFromState();
         renderAll();
       });
     });
@@ -576,6 +577,7 @@
         setText('g-mode-hint', state.gen.mode === 'compound'
           ? '월복리는 이자에 이자가 붙는 방식이에요. 적금보다 예금·복리 상품에 가까워요.'
           : '시중 적금은 대부분 단리예요. 매달 넣은 돈마다 남은 개월 수만큼만 이자가 붙어요.');
+        syncInputsFromState();
         renderAll();
       });
     });

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>모바일 레이아웃 점검 (임시)</title>
+<style>
+  body { font: 14px/1.6 -apple-system, sans-serif; padding: 12px; }
+  iframe { border: 1px solid #ccc; width: 375px; height: 1400px; display: block; }
+  pre { white-space: pre-wrap; background: #f6f6f6; padding: 8px; }
+</style>
+</head>
+<body>
+<h1>모바일 375px 점검 (임시 페이지)</h1>
+<pre id="out">측정 중…</pre>
+<iframe id="fr" src="savings-youth.html"></iframe>
+<script>
+(function () {
+  var out = document.getElementById('out');
+  var fr = document.getElementById('fr');
+  var lines = [];
+
+  function measure(widths) {
+    widths.forEach(function (w) {
+      fr.style.width = w + 'px';
+      var doc = fr.contentDocument;
+      var root = doc.documentElement;
+      var body = doc.body;
+      var bad = [];
+      var all = doc.querySelectorAll('body *');
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i];
+        var r = el.getBoundingClientRect();
+        var cs = fr.contentWindow.getComputedStyle(el);
+        if (cs.position === 'fixed') continue;
+        if (r.width > 0 && r.right > w + 0.6) {
+          bad.push(el.tagName.toLowerCase()
+            + (el.id ? '#' + el.id : '')
+            + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : '')
+            + ' right=' + Math.round(r.right) + ' w=' + Math.round(r.width));
+        }
+      }
+      lines.push('[' + w + 'px] scrollWidth=' + root.scrollWidth + ' bodyScroll=' + body.scrollWidth
+        + ' 넘친 요소 ' + bad.length + '개');
+      bad.slice(0, 8).forEach(function (b) { lines.push('   · ' + b); });
+    });
+  }
+
+  fr.addEventListener('load', function () {
+    try {
+      var doc = fr.contentDocument;
+      var panels = doc.querySelectorAll('[data-tabpanel]');
+      var i;
+      for (i = 0; i < panels.length; i++) {
+        panels[i].hidden = false;
+      }
+      measure([375, 360]);
+      for (i = 0; i < panels.length; i++) {
+        panels[i].hidden = i !== 0;
+      }
+      lines.push('탭3 패널만 표시 상태에서 재측정');
+      panels[2].hidden = false;
+      measure([375]);
+      out.textContent = lines.join('\n');
+    } catch (e) {
+      out.textContent = '오류: ' + e.message;
+    }
+  }, { once: true });
+})();
+</script>
+</body>
+</html>
