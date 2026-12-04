@@ -785,6 +785,11 @@
       on(btn, 'click', function () { setTab(btn.getAttribute('data-tabbtn')); });
     });
 
+    /* 초기화 */
+    all('[data-reset]').forEach(function (btn) {
+      on(btn, 'click', resetAll);
+    });
+
     /* 복사 */
     document.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('[data-copy]') : null;
@@ -871,6 +876,39 @@
         }
       }
     } catch (e) { /* 무시 */ }
+  }
+
+  /* ---------------- 초기화 ---------------- */
+
+  function freshState() {
+    return {
+      tab: state.tab,
+      count: 2,
+      names: DEFAULT_NAMES.slice(),
+      rent: 0, mgmt: 80000, elec: 35000, gas: 20000, water: 8000, etc: 22000,
+      payers: { rent: 0, mgmt: 0, elec: 0, gas: 0, water: 0, etc: 0 },
+      unit: 100,
+      rmode: 'ceil',
+      total: 300000,
+      mode: 'days',
+      days: [30, 18, 30, 30, 30, 30],
+      pcts: [50, 50, 0, 0, 0, 0]
+    };
+  }
+
+  function resetAll() {
+    if (!window.confirm('입력한 값을 모두 지우고 처음 상태로 돌아갈까요?')) return;
+    state = freshState();
+    try { localStorage.removeItem(STORE_KEY); } catch (e) { /* 무시 */ }
+    syncInputsFromState();
+    renderNames();
+    renderMembers();
+    refreshPayerOptions();
+    updateRoundHint();
+    updateModeHint();
+    setTab(state.tab);
+    renderAll();
+    toast('처음 상태로 돌아갔어요');
   }
 
   /* ---------------- init ---------------- */
