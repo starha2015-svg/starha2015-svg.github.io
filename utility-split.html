@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>원룸 관리비·공과금 N빵 계산기 | 1인당·일할 정산 (2026)</title>
+<meta name="description" content="관리비·전기·가스·수도·인터넷을 인원수대로 나누고, 먼저 낸 사람까지 반영해서 누가 누구에게 얼마 보낼지 계산해요. 중도 입주·퇴실은 거주일수(일할)·비율로 정산. 카톡에 붙여넣을 정산 내역 복사까지, 무료.">
+<meta name="keywords" content="관리비 n빵 계산기, 공과금 n빵, 원룸 관리비 계산기, 전기세 n빵, 가스비 n빵, 관리비 일할 계산, 쉐어하우스 관리비 정산, 룸메 공과금, 중도 입주 관리비, 거주일수 정산">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="자취생 생활 계산기">
+<meta name="theme-color" content="#0B2545">
+<link rel="canonical" href="https://starha2015-svg.github.io/utility-split.html">
+
+<!-- 애드센스 사이트 소유 확인용 (도메인 심사 시 자동 사용) -->
+<meta name="google-adsense-account" content="ca-pub-7244796149686919">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="자취생 생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="원룸 관리비·공과금 N빵 계산기">
+<meta property="og:description" content="관리비·전기·가스·수도·인터넷, 인원수대로 나누고 누가 누구에게 얼마 보낼지까지. 중도 입주·퇴실은 일할로 정산해요.">
+<meta property="og:url" content="https://starha2015-svg.github.io/utility-split.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="원룸 관리비·공과금 N빵 계산기">
+<meta name="twitter:description" content="1인당 부담액과 보낼 돈까지 한 번에 · 거주일수(일할)·비율 정산 · 카톡 복사 지원.">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261204a">
+
+<!-- 애드센스 공통 스크립트 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7244796149686919" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "원룸 관리비·공과금 N빵 계산기",
+      "url": "https://starha2015-svg.github.io/utility-split.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "description": "관리비·전기·가스·수도·인터넷·월세를 인원수대로 나누고, 항목별로 먼저 낸 사람을 반영해 정산 금액을 계산합니다. 중도 입주·퇴실은 거주일수(일할)나 비율로 정산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "관리비·공과금 균등 N빵과 1인당 부담액 계산",
+        "항목별 선결제 반영 — 누가 누구에게 얼마 보낼지 계산",
+        "거주일수(일할)·비율 정산",
+        "1원·10원·100원 단위 끝전 처리(올림·내림·반올림)",
+        "카톡·문자에 붙여넣을 정산 내역 복사",
+        "입력값 브라우저 자동 저장"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "관리비랑 공과금은 뭐가 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "관리비는 건물을 관리하는 데 드는 돈이에요. 경비·청소·승강기 유지비, 복도나 주차장 같은 공용 전기·수도, 일반관리비가 여기에 들어가요. 공과금은 세대에서 실제로 쓴 전기·가스·수도 요금과 인터넷처럼 따로 내는 돈이에요. 원룸은 관리비에 공용 전기·수도가 포함된 경우가 많고, 세대 전기·가스는 별도 고지서로 나와요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전기요금도 똑같이 나누면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주택용 전기는 쓴 양이 많을수록 단가가 올라가는 누진제(200kWh 이하 / 201~400kWh / 400kWh 초과 3단계)예요. 한 사람이 에어컨을 오래 틀면 전체 요금이 확 오르기 때문에, 방마다 계량기가 있으면 사용량 비율로 나누는 게 공평하고, 없으면 비율 정산 탭에서 방 크기나 사용 비중을 나눠 넣으면 돼요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "중도 입주·퇴실했는데 관리비는 어떻게 나눠요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보통 그 달 관리비를 거주일수로 일할 계산해요. 이 계산기의 일할 탭에 사람별로 실제 산 날짜 수를 넣으면 전체 거주일수 합으로 나눠서 계산해요. 월세 일할은 관행적으로 월세 × 거주일수 ÷ 그 달 일수(28~31일)로 계산하고, 공과금은 검침일을 기준으로 실제 사용 기간만큼 나눠요. 정확한 기준은 계약서와 관리사무소 안내를 확인하는 게 안전해요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "끝전(1원·10원)은 어떻게 처리하는 게 좋아요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1원까지 맞추면 이체할 때 오히려 번거로워서 10원이나 100원 단위로 올리거나 내리는 경우가 많아요. 이 계산기는 1원·10원·100원 단위와 올림·내림·반올림을 고를 수 있고, 맞지 않는 차액은 총무 몫에서 자동으로 조정해요. 남은 몇백 원은 다음 달로 넘기기보다 그달에 정리하는 게 기억하기 쉬워요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "총무가 낸 돈은 어떻게 투명하게 남기나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고지서나 카드 결제 내역을 캡처해서 단체 채팅방에 올리고, 이 계산기에서 항목별로 누가 먼저 냈는지 넣은 다음 정산 내역을 복사해 같이 보내면 돼요. 누가 얼마를 냈고 누구에게 얼마를 보내야 하는지 한 번에 남아서, 다음 달에 또 이야기할 일이 줄어요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">무료 · 회원가입 없음 · 2026년 기준</p>
+    <h1>관리비·공과금 <span class="hl">N빵</span> 계산기</h1>
+    <p class="hero-sub">
+      관리비, 전기, 가스, 수도, 인터넷까지 매달 나눠야 하는데
+      <b>끝전에서 또 어색해지죠.</b>
+      인원수랑 금액만 넣으면 1인당 얼마인지, 누가 누구에게 얼마 보내면 되는지 바로 나와요.
+    </p>
+    <div class="hero-meta">
+      <span>선결제 반영</span>
+      <span>거주일수(일할)·비율</span>
+      <span>카톡 복사</span>
+    </div>
+
+    <nav class="toolnav on-dark" aria-label="계산기 도구 이동">
+      <span class="tn-label">계산기</span>
+      <a href="./">월세·전세 실부담</a>
+      <a href="weekly-allowance.html">알바 주휴수당</a>
+      <a href="severance-unemployment.html">퇴직금·실업급여</a>
+      <a href="savings-youth.html">청년 적금</a>
+      <a href="utility-split.html" aria-current="page">관리비·공과금 N빵</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap toolbar">
+  <div class="tabs" role="tablist" aria-label="계산기 종류">
+    <button type="button" class="tab" role="tab" id="tab-split" aria-selected="true" aria-controls="panel-split" data-tabbtn="split">
+      <span class="tab-no">1</span> 균등 N빵
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-daily" aria-selected="false" aria-controls="panel-daily" data-tabbtn="daily">
+      <span class="tab-no">2</span> 일할·비율
+    </button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- [애드센스] 도메인 확정 후 이 위치에 상단 광고 단위 코드 삽입 -->
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <!-- ============================ 1. 균등 N빵 ============================ -->
+  <section class="panel" id="panel-split" role="tabpanel" aria-labelledby="tab-split" data-tabpanel="split">
+    <div class="grid">
+
+      <div class="col-inputs">
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">1</span> 함께 사는 사람</h2>
+            <span class="card-hint">총무 포함</span>
+          </div>
+
+          <div class="chips" role="group" aria-label="인원수">
+            <button type="button" class="chip" data-count="2">2명</button>
+            <button type="button" class="chip" data-count="3">3명</button>
+            <button type="button" class="chip" data-count="4">4명</button>
+            <button type="button" class="chip" data-count="5">5명</button>
+            <button type="button" class="chip" data-count="6">6명</button>
+          </div>
+
+          <div class="names mt-14" id="u-names"></div>
+          <p class="card-hint mt-10">첫 번째가 총무(정산하는 사람)예요. 이름은 눌러서 바꿀 수 있어요.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">2</span> 이번 달 금액</h2>
+            <span class="card-hint">고지서 그대로</span>
+          </div>
+
+          <div class="chips" role="group" aria-label="빠른 예시">
+            <button type="button" class="chip" data-preset="two">자취 2인 기본</button>
+            <button type="button" class="chip" data-preset="winter">겨울 난방비 폭탄 2인</button>
+            <button type="button" class="chip" data-preset="share3">쉐어하우스 3인</button>
+          </div>
+
+          <div class="exp-list mt-14">
+            <div class="exp-row">
+              <div class="exp-head">
+                <label class="exp-label" for="u-rent">월세 <span class="tag">선택</span></label>
+                <select class="payer" data-payer="rent" aria-label="월세를 먼저 낸 사람"></select>
+              </div>
+              <span class="input-wrap">
+                <input id="u-rent" type="text" inputmode="decimal" autocomplete="off" value="0">
+                <span class="unit">원</span>
+              </span>
+            </div>
+
+            <div class="exp-row">
+              <div class="exp-head">
+                <label class="exp-label" for="u-mgmt">관리비</label>
+                <select class="payer" data-payer="mgmt" aria-label="관리비를 먼저 낸 사람"></select>
+              </div>
+              <span class="input-wrap">
+                <input id="u-mgmt" type="text" inputmode="decimal" autocomplete="off" value="80,000">
+                <span class="unit">원</span>
+              </span>
+            </div>
+
+            <div class="exp-row">
+              <div class="exp-head">
+                <label class="exp-label" for="u-elec">전기요금</label>
+                <select class="payer" data-payer="elec" aria-label="전기요금을 먼저 낸 사람"></select>
+              </div>
+              <span class="input-wrap">
+                <input id="u-elec" type="text" inputmode="decimal" autocomplete="off" value="35,000">
+                <span class="unit">원</span>
+              </span>
+            </div>
+
+            <div class="exp-row">
+              <div class="exp-head">
+                <label class="exp-label" for="u-gas">가스·난방</label>
+                <select class="payer" data-payer="gas" aria-label="가스요금을 먼저 낸 사람"></select>
+              </div>
+              <span class="input-wrap">
+                <input id="u-gas" type="text" inputmode="decimal" autocomplete="off" value="20,000">
+                <span class="unit">원</span>
+              </span>
+            </div>
+
+            <div class="exp-row">
+              <div class="exp-head">
+                <label class="exp-label" for="u-water">수도요금</label>
+                <select class="payer" data-payer="water" aria-label="수도요금을 먼저 낸 사람"></select>
+              </div>
+              <span class="input-wrap">
+                <input id="u-water" type="text" inputmode="decimal" autocomplete="off" value="8,000">
+                <span class="unit">원</span>
+              </span>
+            </div>
+
+            <div class="exp-row">
+              <div class="exp-head">
+                <label class="exp-label" for="u-etc">인터넷·기타</label>
+                <select class="payer" data-payer="etc" aria-label="인터넷·기타 비용을 먼저 낸 사람"></select>
+              </div>
+              <span class="input-wrap">
+                <input id="u-etc" type="text" inputmode="decimal" autocomplete="off" value="22,000">
+                <span class="unit">원</span>
+              </span>
+            </div>
+          </div>
+
+          <p class="card-hint mt-10">'먼저 낸 사람'을 바꾸면 그 사람이 낸 돈을 빼고 정산해요. 예: 전기세는 지훈이 먼저 냄.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">3</span> 끝전 처리</h2>
+            <span class="card-hint">총무가 맞춰요</span>
+          </div>
+
+          <span class="field-label">단위</span>
+          <div class="chips" role="group" aria-label="끝전 단위">
+            <button type="button" class="chip" data-unit="1">1원</button>
+            <button type="button" class="chip" data-unit="10">10원</button>
+            <button type="button" class="chip" data-unit="100">100원</button>
+          </div>
+
+          <span class="field-label mt-14" style="display:block">계산 방식</span>
+          <div class="seg" role="group" aria-label="끝전 계산 방식">
+            <button type="button" class="seg-btn" data-rmode="round">반올림</button>
+            <button type="button" class="seg-btn" data-rmode="ceil">올림</button>
+            <button type="button" class="seg-btn" data-rmode="floor">내림</button>
+          </div>
+
+          <p class="card-hint mt-10" id="u-round-hint">1인당 금액을 100원 단위로 올리고, 차액은 총무가 맞춰요.</p>
+        </section>
+
+      </div><!-- /col-inputs -->
+
+      <div class="col-result">
+
+        <section class="card result">
+          <div class="result-top">
+            <p class="result-eyebrow">1인당 부담액</p>
+            <span class="badge-soft" id="u-badge">2명 · 100원 올림</span>
+          </div>
+          <p class="big"><span id="u-per">0</span><span class="big-unit">원</span></p>
+          <p class="result-exact" id="u-exact">0원</p>
+          <p class="result-formula" id="u-formula"></p>
+          <button type="button" class="btn btn-copy" data-copy="split">
+            <span aria-hidden="true">📋</span> 정산 내역 복사하기
+          </button>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">누가 누구에게</h2>
+            <span class="card-hint" id="u-pay-hint">총무 기준</span>
+          </div>
+          <ul class="pay-list" id="u-pay-list"></ul>
+          <p class="card-hint mt-10" id="u-pay-note"></p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">항목별 1인당</h2>
+            <span class="card-hint" id="u-item-hint">2명 기준</span>
+          </div>
+          <ul class="kv" id="u-items"></ul>
+
+          <div class="formula-box">
+            <h3>계산 과정</h3>
+            <p class="fx-line" id="u-fx-line">—</p>
+            <p class="fx-sub" id="u-fx-sub"></p>
+          </div>
+        </section>
+
+      </div><!-- /col-result -->
+    </div>
+  </section>
+
+  <!-- ============================ 2. 일할·비율 ============================ -->
+  <section class="panel" id="panel-daily" role="tabpanel" aria-labelledby="tab-daily" data-tabpanel="daily" hidden>
+    <div class="grid">
+
+      <div class="col-inputs">
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">1</span> 정산할 금액</h2>
+            <span class="card-hint">관리비 + 공과금</span>
+          </div>
+
+          <label class="field">
+            <span class="field-label">나눌 총액</span>
+            <span class="input-wrap">
+              <input id="d-total" type="text" inputmode="decimal" autocomplete="off" value="300,000">
+              <span class="unit">원</span>
+            </span>
+          </label>
+          <div class="chips">
+            <button type="button" class="chip" data-dtotal="150000">15만 원</button>
+            <button type="button" class="chip" data-dtotal="300000">30만 원</button>
+            <button type="button" class="chip" data-dtotal="450000">45만 원</button>
+          </div>
+          <p class="card-hint mt-10">이번 달 관리비·전기·가스·수도를 다 더한 금액을 넣으면 돼요. 월세는 따로 계산하는 게 보통이에요.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">2</span> 나누는 방식</h2>
+            <span class="card-hint">중도 입주·방 크기</span>
+          </div>
+
+          <div class="seg" role="group" aria-label="정산 방식">
+            <button type="button" class="seg-btn" data-tmode="days">거주일수 (일할)</button>
+            <button type="button" class="seg-btn" data-tmode="pct">비율 (%)</button>
+          </div>
+          <p class="card-hint mt-10" id="d-mode-hint">한 달 내내 산 사람은 30일, 13일에 들어온 사람은 18일처럼 실제로 산 날짜 수를 넣어요. 전체 합계로 나눠요.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="n">3</span> 사람별 거주일수</h2>
+            <span class="card-hint" id="d-count-hint">2명</span>
+          </div>
+
+          <div class="chips" role="group" aria-label="인원수">
+            <button type="button" class="chip" data-count="2">2명</button>
+            <button type="button" class="chip" data-count="3">3명</button>
+            <button type="button" class="chip" data-count="4">4명</button>
+            <button type="button" class="chip" data-count="5">5명</button>
+            <button type="button" class="chip" data-count="6">6명</button>
+          </div>
+
+          <div class="split-list mt-14" id="u-members"></div>
+          <p class="card-hint mt-10" id="d-people-hint">두 사람이 겹쳐서 살아도 괜찮아요. 입력한 날짜 수 합계로 나누니까 그대로 넣으면 돼요.</p>
+        </section>
+
+      </div><!-- /col-inputs -->
+
+      <div class="col-result">
+
+        <section class="card result">
+          <div class="result-top">
+            <p class="result-eyebrow">내 부담액 <span id="d-me-name">(나)</span></p>
+            <span class="badge-soft" id="d-badge">2명 · 일할</span>
+          </div>
+          <p class="big"><span id="d-per">0</span><span class="big-unit">원</span></p>
+          <p class="result-exact" id="d-exact">0원</p>
+          <p class="result-formula" id="d-formula"></p>
+          <button type="button" class="btn btn-copy" data-copy="daily">
+            <span aria-hidden="true">📋</span> 정산 내역 복사하기
+          </button>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">사람별 부담액</h2>
+            <span class="card-hint" id="d-bar-hint">비율</span>
+          </div>
+
+          <div class="sharebar" id="d-bar" role="img" aria-label="사람별 부담 비율"></div>
+
+          <ul class="kv mt-14" id="d-rows"></ul>
+
+          <div class="formula-box">
+            <h3>계산 과정</h3>
+            <p class="fx-line" id="d-fx-line">—</p>
+            <p class="fx-sub" id="d-fx-sub"></p>
+          </div>
+        </section>
+
+      </div><!-- /col-result -->
+    </div>
+  </section>
+
+  <!-- [애드센스] 도메인 확정 후 이 위치에 본문 중간 광고 단위 코드 삽입 -->
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <!-- ---------------- 계산 기준 ---------------- -->
+  <section class="section" id="basis">
+    <h2 class="section-title">계산 기준 안내</h2>
+    <div class="card">
+      <ul class="basis-list">
+        <li>
+          <b>무엇을 나누나요</b> — 관리비는 경비·청소·승강기 유지비, 복도·주차장 같은 공용 전기·수도, 일반관리비를 합친 금액이에요. 공과금은 세대에서 실제로 쓴 전기·가스·수도 요금과 인터넷처럼 따로 내는 돈이고요. 원룸은 관리비에 공용 전기·수도가 들어 있고 세대 전기·가스는 별도로 나오는 경우가 많아서, 고지서에 적힌 항목 그대로 넣으면 돼요.
+        </li>
+        <li>
+          <b>균등 N빵</b> — 1인당 = 총액 ÷ 인원수. 원 단위에서 딱 떨어지지 않으니 1원·10원·100원 단위로 올림·내림·반올림을 고를 수 있어요. 나누고 남은 차액은 총무 몫에서 자동으로 맞춰서, 사람별 금액을 다 더하면 총액과 정확히 같아져요.
+          <span class="f">1인당 = (관리비 + 전기 + 가스 + 수도 + 인터넷·기타 + 월세) ÷ 인원수</span>
+        </li>
+        <li>
+          <b>먼저 낸 사람 반영</b> — 항목마다 '먼저 낸 사람'을 지정하면 그 사람이 낸 돈에서 자기 부담액을 뺀 차액을 계산해요. 플러스면 돌려받을 돈, 마이너스면 보낼 돈이에요. 예를 들어 전기세 35,000원을 지훈이 먼저 냈다면, 지훈은 그만큼 덜 보내면 되고 총무는 그만큼 덜 받아요.
+          <span class="f">받을 돈(보낼 돈) = 그 사람이 먼저 낸 금액 − 그 사람의 부담액</span>
+        </li>
+        <li>
+          <b>거주일수(일할) 정산</b> — 중도 입주·퇴실처럼 사는 기간이 다를 때는 1인당 = 총액 × 내 거주일수 ÷ 전체 거주일수 합으로 계산해요. 두 사람이 겹쳐서 사는 기간이 있어도 입력한 날짜 수 합계로 나누기 때문에 그대로 넣으면 돼요. 월세 일할은 관행적으로 <b>월세 × 거주일수 ÷ 그 달 일수</b>(28~31일)로 계산해요.
+          <span class="f">1인당 = 총액 × 내 거주일수 ÷ 전체 거주일수 합</span>
+        </li>
+        <li>
+          <b>비율 정산</b> — 방 크기가 다르거나 한 사람이 에어컨을 더 쓰는 경우처럼 부담 비율을 정해뒀다면 비율(%)로 넣으세요. 비율 합이 100%가 아니어도 입력한 비율끼리 알아서 나눠요. 6:4로 하려면 60과 40을 넣으면 끝.
+        </li>
+        <li>
+          <b>전기요금 누진제</b> — 주택용 저압 전기는 200kWh 이하 / 201~400kWh / 400kWh 초과 3단계로 단가가 올라가요. 에어컨·전기장판을 많이 쓰는 달은 총액 자체가 확 뛰니까, 균등 N빵이 부담스러우면 비율 정산으로 사용량 차이를 반영하는 게 좋아요.
+        </li>
+        <li>
+          <b>도시가스·수도</b> — 도시가스는 겨울 난방(12~3월)에 사용량이 크게 늘고 검침일 기준으로 고지돼요. 달 중간에 들어오거나 나갔다면 검침일과 실제 거주 기간을 확인해서 일할로 나누세요. 수도요금은 상수도 + 하수도 + 물이용부담금이 합쳐서 고지되고, 관리비에 포함된 경우도 있어요.
+        </li>
+        <li>
+          <b>끝전 처리</b> — 10원·100원 단위로 맞추면 계좌이체할 때 편해요. 이 계산기는 총무 몫에서 차액을 조정하고, 그 내용을 정산 내역에 같이 적어줘요. 남은 몇백 원을 다음 달로 넘기면 기억하기 어려우니 그달에 정리하는 걸 추천해요.
+        </li>
+      </ul>
+      <div class="note">
+        <b>반영하지 않은 것</b> — 실제 고지서 금액과 검침일, 연체료·할인, 관리사무소의 부과 기준, 방별 개별 계량기, 임대인과 정한 특약, 보증금·월세 이자. 이 계산기는 입력한 금액을 정해진 방식으로 나눈 참고치예요. 관리비·공과금 부과 기준은 계약서와 관리규약, 관리사무소 안내로 확인해 주세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- FAQ ---------------- -->
+  <section class="section" id="faq">
+    <h2 class="section-title">관리비 N빵 FAQ</h2>
+    <div class="faq">
+      <details class="qa" open>
+        <summary>관리비랑 공과금은 뭐가 다른가요?</summary>
+        <div class="qa-body">
+          <b>관리비</b>는 건물을 관리하는 데 드는 돈이에요. 경비·청소·승강기 유지비, 복도나 주차장 같은 공용 전기·수도, 일반관리비가 여기에 들어가요.
+          <b>공과금</b>은 세대에서 실제로 쓴 전기·가스·수도 요금과 인터넷처럼 따로 내는 돈이고요.<br>
+          원룸은 관리비에 공용 전기·수도가 포함된 경우가 많고, 세대 전기·가스는 별도 고지서로 나와요.
+          고지서에 '관리비'로 묶여 있는 항목과 따로 나오는 항목을 구분해서 넣으면 두 번 내는 일이 없어요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>전기요금도 똑같이 나누면 되나요?</summary>
+        <div class="qa-body">
+          주택용 전기는 쓴 양이 많을수록 단가가 올라가는 <b>누진제</b>(200kWh 이하 / 201~400kWh / 400kWh 초과 3단계)예요.
+          한 사람이 에어컨을 오래 틀면 전체 요금이 확 오르기 때문에, 방마다 계량기가 있으면 사용량 비율로 나누는 게 공평해요.<br>
+          계량기가 없으면 <b>비율 정산</b> 탭에서 방 크기나 사용 비중을 6:4처럼 나눠 넣으면 돼요.
+          아예 똑같이 쓰기로 했다면 균등 N빵이 가장 간단하고요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>중도 입주·퇴실했는데 관리비는 어떻게 나눠요?</summary>
+        <div class="qa-body">
+          보통 그 달 관리비를 <b>거주일수로 일할 계산</b>해요. 일할 탭에 사람별로 실제 산 날짜 수를 넣으면 전체 거주일수 합으로 나눠서 계산해요.
+          두 사람이 겹쳐서 사는 기간이 있어도 그대로 넣으면 되고, 한 명이 나가고 다른 명이 들어온 경우에는 각자 산 날짜만 넣으면 돼요.<br>
+          월세 일할은 관행적으로 <b>월세 × 거주일수 ÷ 그 달 일수</b>(28~31일)로 계산하고, 공과금은 검침일을 기준으로 실제 사용 기간만큼 나눠요.
+          정확한 기준은 계약서와 관리사무소 안내를 확인하는 게 안전해요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>끝전(1원·10원)은 어떻게 처리하는 게 좋아요?</summary>
+        <div class="qa-body">
+          1원까지 맞추면 이체할 때 오히려 번거로워서 <b>10원이나 100원 단위</b>로 올리거나 내리는 경우가 많아요.
+          이 계산기는 단위와 올림·내림·반올림을 고를 수 있고, 맞지 않는 차액은 <b>총무 몫에서 자동으로 조정</b>해요.<br>
+          남은 몇백 원을 다음 달로 넘기면 기억하기 어려우니 그달에 정리하는 게 좋아요.
+          정산 내역을 복사해서 단톡방에 올리면 "이번 달은 100원 올림으로 맞췄어"라고 설명하기도 편해요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>총무가 낸 돈은 어떻게 투명하게 남기나요?</summary>
+        <div class="qa-body">
+          고지서나 카드 결제 내역을 캡처해서 단체 채팅방에 올리고, 이 계산기에서 항목별로 누가 먼저 냈는지 넣은 다음
+          <b>정산 내역을 복사해 같이 보내면</b> 돼요. 누가 얼마를 냈고 누구에게 얼마를 보내야 하는지 한 번에 남아서 다음 달에 또 이야기할 일이 줄어요.<br>
+          매달 같은 항목이라면 한 번 입력해두고 금액만 바꾸면 되고, 입력값은 브라우저에 저장돼서 다음에 열면 그대로 나와요.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ---------------- 팁 ---------------- -->
+  <section class="section" id="tips">
+    <h2 class="section-title">관리비 N빵, 이건 알고 나누세요</h2>
+    <div class="tips">
+      <div class="tip">
+        <h4><span class="ic">1</span> 고지서는 단톡방에 바로</h4>
+        <p>금액만 말하면 서로 기억이 달라져요. 고지서 캡처와 정산 내역을 같이 올리면 나중에 확인할 일이 없어요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">2</span> 누진제는 같이 아껴야 이득</h4>
+        <p>전기는 많이 쓸수록 단가가 올라가요. 한 명이 많이 쓰면 다 같이 손해라서, 에어컨·전기장판 사용 시간을 맞추는 게 제일 싸요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">3</span> 겨울 가스비는 미리 예상</h4>
+        <p>12~3월 가스요금은 여름의 몇 배까지 뛰어요. 겨울 몇 달은 비율 정산이나 방 크기 기준으로 미리 정해두면 덜 놀라요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">4</span> 끝전은 그달에 끝내기</h4>
+        <p>1,200원씩 다음 달로 넘기면 1년이면 만 원이 넘어요. 100원 단위로 맞추고 총무가 조정하는 게 제일 깔끔해요.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <nav class="toolnav in-footer" aria-label="계산기 도구 이동">
+      <span class="tn-label">계산기</span>
+      <a href="./">월세·전세 실부담</a>
+      <a href="weekly-allowance.html">알바 주휴수당</a>
+      <a href="severance-unemployment.html">퇴직금·실업급여</a>
+      <a href="savings-youth.html">청년 적금</a>
+      <a href="utility-split.html" aria-current="page">관리비·공과금 N빵</a>
+    </nav>
+    <div class="fnav">
+      <a href="#basis">계산 기준</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+    <p>
+      이 계산기는 참고용이에요. 관리비·공과금 부과 기준과 일할 계산 방식은 계약서·관리규약·관리사무소 안내에 따라 달라질 수 있어요.
+      실제 금액은 고지서와 임대인·관리사무소에서 확인해 주세요.
+    </p>
+    <p style="margin-top:8px">최종 업데이트 2026-12-04 · 2026년 관리비·공과금 정산 기준</p>
+  </footer>
+</main>
+
+<div class="stickybar" id="stickybar">
+  <div>
+    <span class="sb-label" id="sb-label">1인당 부담액</span>
+    <span class="sb-val"><span id="sb-val">0</span><span class="u">원</span></span>
+  </div>
+  <button type="button" data-copy="current">정산 내역 복사</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/utility.js?v=20261204a"></script>
+</body>
+</html>

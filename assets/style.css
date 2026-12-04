@@ -1032,3 +1032,132 @@ footer p { word-break: keep-all; }
   cursor: pointer;
 }
 .input-wrap.date input:hover::-webkit-calendar-picker-indicator { opacity: .8; }
+
+/* ---------------- 관리비·공과금 N빵 (utility-split) ---------------- */
+
+.names { display: grid; gap: 8px; }
+.name-row { display: flex; align-items: center; gap: 8px; }
+.name-tag {
+  flex: 0 0 44px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  text-align: right;
+}
+.name-tag.chief { color: var(--mint-d); }
+.name-input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #D5DEE9;
+  border-radius: 10px;
+  background: #FBFCFE;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+.name-input:focus {
+  outline: none;
+  border-color: var(--mint);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(15, 199, 166, .16);
+}
+
+.exp-row { padding: 11px 0; border-bottom: 1px dashed #E7EDF4; }
+.exp-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.exp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+.exp-label { font-size: 13px; font-weight: 600; color: #44546A; }
+.exp-label .tag {
+  margin-left: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--mint-d);
+  background: var(--mint-soft);
+  border-radius: 5px;
+  padding: 1px 5px;
+  vertical-align: 1px;
+}
+.payer {
+  flex: 0 0 auto;
+  max-width: 150px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--navy-600);
+  border: 1px solid #DCE4EE;
+  background: #FBFCFE;
+  border-radius: 8px;
+  padding: 4px 6px;
+}
+.payer.is-other { color: var(--mint-d); border-color: #CBEFE5; background: var(--mint-soft); }
+
+.split-list { display: grid; gap: 8px; }
+.split-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 46px;
+  gap: 8px;
+  align-items: center;
+}
+.split-row .input-wrap input { height: 42px; }
+.share-pct {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pay-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.pay-list li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #33414F;
+  background: #F6FAFD;
+  border: 1px solid #E7EDF4;
+  border-radius: 10px;
+  padding: 9px 11px;
+  word-break: keep-all;
+}
+.pay-list .pay-arrow { color: #8FA3B8; font-weight: 700; }
+.pay-list .pay-amt {
+  margin-left: auto;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pay-list li.pay-empty {
+  display: block;
+  background: var(--mint-soft);
+  border-color: #CBEFE5;
+  color: #2F6E62;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.sharebar {
+  display: flex;
+  height: 15px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #EEF2F7;
+  box-shadow: inset 0 0 0 1px rgba(11, 37, 69, .05);
+}
+.sharebar span { height: 100%; transition: width .28s cubic-bezier(.2, .7, .3, 1); }
+.sharebar .s0 { background: #0B2545; }
+.sharebar .s1 { background: #0FC7A6; }
+.sharebar .s2 { background: #6C8FB4; }
+.sharebar .s3 { background: #F2B84B; }
+.sharebar .s4 { background: #E4695E; }
+.sharebar .s5 { background: #8B7BD8; }
+.split-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
