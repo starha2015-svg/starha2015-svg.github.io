@@ -482,6 +482,7 @@
   }
 
   function updateModeHint() {
+    setText('d-people-title', state.mode === 'days' ? '사람별 거주일수' : '사람별 비율');
     setText('d-mode-hint', state.mode === 'days'
       ? '한 달 내내 산 사람은 30일, 13일에 들어온 사람은 18일처럼 실제로 산 날짜 수를 넣어요. 전체 합계로 나눠요.'
       : '방 크기가 다르거나 한 사람이 더 쓴다면 6:4처럼 비율을 넣어요. 합이 100%가 아니어도 입력한 비율끼리 나눠요.');
