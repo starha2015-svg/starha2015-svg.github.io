@@ -333,7 +333,9 @@
       setText('d-exact', '총 ' + won(r.T) + ' · ' + weightSummary(r));
       var list = [];
       for (var i = 0; i < r.n; i++) {
-        list.push(esc(displayName(i)) + ' ' + weightText(r, i) + '(' + pct(sharePct(r, i)) + ')');
+        list.push(esc(displayName(i)) + ' ' + (state.mode === 'pct'
+          ? weightText(r, i)
+          : weightText(r, i) + '(' + pct(sharePct(r, i)) + ')'));
       }
       setHTML('d-formula', list.join(' · '));
     }
@@ -358,7 +360,9 @@
           + '<span class="split-dot" style="background:' + BAR_COLORS[i % BAR_COLORS.length] + '"></span>'
           + esc(displayName(i))
           + (i === 0 ? ' <span class="kv-desc" style="display:inline;color:var(--mint-d)">총무</span>' : '')
-          + '<span class="kv-desc">' + weightText(r, i) + ' · ' + pct(sharePct(r, i)) + '</span></span>'
+          + '<span class="kv-desc">'
+          + (state.mode === 'pct' ? '비율 ' + weightText(r, i) : weightText(r, i) + ' · ' + pct(sharePct(r, i)))
+          + '</span></span>'
           + '<span class="kv-val">' + won(r.shares[i]) + '</span></li>';
       }
       rows += '<li class="total"><span class="kv-name">합계 <span class="kv-desc">'
@@ -438,7 +442,7 @@
         + '<input class="name-input" type="text" data-name="' + i + '" maxlength="6" autocomplete="off"'
         + ' value="' + esc(state.names[i] || '') + '" aria-label="' + (i + 1) + '번째 사람 이름">'
         + '<span class="input-wrap"><input type="text" inputmode="decimal" data-weight="' + i + '"'
-        + ' value="' + numStr(w || 0, 0) + '" aria-label="' + (i + 1) + '번째 사람 '
+        + ' value="' + numStr(w || 0, mode === 'pct' ? 1 : 0) + '" aria-label="' + (i + 1) + '번째 사람 '
         + (mode === 'pct' ? '비율' : '거주일수') + '"><span class="unit">' + (mode === 'pct' ? '%' : '일') + '</span></span>'
         + '<span class="share-pct" id="d-pct-' + i + '">—</span>'
         + '</div>';
@@ -761,7 +765,7 @@
       var el = e.target;
       if (!el || !el.getAttribute) return;
       if (el.getAttribute('data-weight') !== null) {
-        el.value = numStr(parseNum(el.value), 0);
+        el.value = numStr(parseNum(el.value), state.mode === 'pct' ? 1 : 0);
         renderResults();
       }
     }, true);
@@ -796,10 +800,17 @@
     var i;
     if (mode === 'pct') {
       var sumD = sumArr(state.days.slice(0, n));
-      for (i = 0; i < n; i++) {
-        state.pcts[i] = sumD > 0
-          ? Math.round(state.days[i] / sumD * 1000) / 10
-          : Math.round(100 / n * 10) / 10;
+      if (sumD <= 0) {
+        for (i = 0; i < n; i++) state.pcts[i] = Math.round(100 / n * 10) / 10;
+      } else {
+        var tot = 0, maxI = 0;
+        for (i = 0; i < n; i++) {
+          state.pcts[i] = Math.round(state.days[i] / sumD * 1000) / 10;
+          if (state.pcts[i] > state.pcts[maxI]) maxI = i;
+          tot += state.pcts[i];
+        }
+        /* 반올림으로 합이 100%에서 벗어나면 비중이 가장 큰 사람에서 맞춤 */
+        state.pcts[maxI] = Math.round((state.pcts[maxI] + (100 - tot)) * 10) / 10;
       }
     } else {
       var sumP = sumArr(state.pcts.slice(0, n));
