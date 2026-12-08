@@ -322,12 +322,12 @@
 
     if (lv.key === 'stop') {
       list.push('상대에게 <b>입금하지 말고</b> 대화를 끝내세요. 이미 보냈다면 이 페이지 아래 “이미 송금했다면” 순서를 바로 따라가세요.');
-      list.push('상대 계정을 <b>차단·신고</b>하고, 받은 링크는 열지 말고 삭제하세요.');
+      list.push('상대 계정을 <b>차단·신고</b>하고, 대화는 지우지 말고 그대로 캡처해 두세요.');
     } else if (lv.key === 'danger') {
       list.push('지금 바로 <b>입금하지 말고</b> 보류하세요. 아래 확인을 마칠 때까지 기다리는 게 돈을 지키는 길이에요.');
     } else if (lv.key === 'caution') {
       list.push('체크하지 않은 항목 중 <b>인증샷·계좌 예금주·조회</b>를 먼저 확인하세요.');
-    } else {
+    } else if (!(state.method === 'meet' && state.safety.meet)) {
       list.push('직거래라면 <b>사람 많은 곳에서 실물·작동 확인 후</b> 송금하세요.');
     }
 
@@ -354,6 +354,8 @@
     }
     if (state.method === 'meet' && state.safety.meet) {
       list.push('만남은 <b>낮에 사람 많은 곳</b>(역 출구·카페)에서, 물건 작동 확인 후 송금하세요.');
+    } else if (lv.key === 'safe') {
+      list.push('인증샷(오늘 날짜·닉네임)은 받아두면 나중에 문제 생겼을 때 도움이 돼요.');
     }
 
     list = list.slice(0, 6);
@@ -383,6 +385,9 @@
         note.hidden = false;
         note.textContent = '치명 신호가 있어서 최소 ' + r.floor + '점으로 올렸어요. 합계가 ' + numStr(r.raw, 0)
           + '점이어도 외부 링크 결제·조회 이력은 실제 피해로 이어지는 비율이 높아요.';
+      } else if (r.raw > 100) {
+        note.hidden = false;
+        note.textContent = '합계가 ' + numStr(r.raw, 0) + '점이라 최고점인 100점으로 맞췄어요. 위험 신호가 그만큼 많이 겹쳤다는 뜻이에요.';
       } else {
         note.hidden = true;
         note.textContent = '';
