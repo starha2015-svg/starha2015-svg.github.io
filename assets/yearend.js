@@ -251,8 +251,9 @@
     var penCredit = Math.floor(penBase * penRate);
 
     var special = rentCredit + penCredit;
-    var std = special < 130000 ? 130000 : 0;
-    var creditTotal = Math.max(special, std);
+    /* 표준세액공제: 특별세액공제가 13만원보다 적으면 13만원까지 차액을 더 적용 */
+    var std = special < 130000 ? 130000 - special : 0;
+    var creditTotal = special + std;
 
     var decided = Math.max(0, tax - payCredit - creditTotal);
     var decidedLocal = Math.floor(decided * 0.10);
@@ -376,7 +377,7 @@
       rows.push({ name: '− 연금계좌 세액공제', desc: won(r.penBase) + ' × ' + pct(r.penRate), val: won(r.penCredit), cls: 'minus' });
     }
     if (r.std > 0) {
-      rows.push({ name: '− 표준세액공제', desc: '특별세액공제가 13만원보다 적어 적용', val: won(r.std), cls: 'minus' });
+      rows.push({ name: '− 표준세액공제', desc: '특별세액공제 대신 13만원 적용 (13만원 − ' + won(r.special) + ')', val: won(r.std), cls: 'minus' });
     }
     rows.push({ name: '= 결정세액', desc: '지방소득세 별도', val: won(r.decided), total: true });
     rows.push({ name: '기납부세액', desc: r.prepaidAuto ? '간이 추정' : '직접 입력', val: won(r.prepaid) });
@@ -401,8 +402,8 @@
     setHTML('breakdown', html);
 
     var note = '산출세액은 과세표준 ' + won(r.taxBase) + '에 ' + pct(r.bracket.rate)
-      + '를 곱하고 누진공제 ' + won(r.bracket.prog) + '를 뺀 금액이에요.';
-    if (r.std > 0) note += ' 특별세액공제가 13만원보다 적어 표준세액공제 13만원을 적용했어요.';
+      + '를 곱하고 누진공제 ' + won(r.bracket.prog) + '을 빼서 계산했어요.';
+    if (r.std > 0) note += ' 특별세액공제가 13만원보다 적어 표준세액공제로 13만원까지 채웠어요.';
     if (r.insAuto) note += ' 4대보험료는 총급여로 간이 추정한 값이에요.';
     if (r.prepaidAuto) note += ' 기납부세액은 공제를 거의 반영하지 않은 간이 추정치예요.';
     setText('breakdown-note', note);
@@ -428,27 +429,31 @@
     }
 
     /* 카드 소득공제 */
-    var save, saveCap;
-    if (cd.totalUse <= cd.threshold) {
+    if (zero) {
+      items.push({
+        cls: '',
+        title: '카드 소득공제 ' + won(cd.amount) + ' 반영됐어요',
+        body: (cd.totalUse <= cd.threshold
+          ? '카드·현금영수증 합계가 총급여의 25%(' + won(cd.threshold) + ')를 넘어야 소득공제가 시작돼요. '
+          : '카드 기본한도는 ' + won(cd.baseLimit) + '이고, 그중 ' + won(cd.amount) + '을 받았어요. ')
+          + '결정세액이 0원이라 지금은 더 써도 환급이 늘지 않지만, 내년엔 체크카드 비중을 높여 한도를 채워두면 좋아요.'
+      });
+    } else if (cd.totalUse <= cd.threshold) {
       var gapT = cd.threshold - cd.totalUse;
       items.push({
         cls: 'warn',
         title: '카드 사용액이 문턱보다 ' + won(gapT) + ' 적어요',
-        body: '카드·현금영수증 합계가 총급여의 25%(' + won(cd.threshold) + ')를 넘어야 소득공제가 시작돼요. 체크카드로 ' + won(gapT) + '만 더 써도 문턱을 넘습니다.'
+        body: '카드·현금영수증 합계가 총급여의 25%(' + won(cd.threshold) + ')를 넘어야 소득공제가 시작돼요. 체크카드로 ' + won(gapT) + '만 더 쓰면 문턱을 넘어 공제가 붙기 시작해요.'
       });
     } else if (cd.amount < cd.baseLimit) {
       var remain = cd.baseLimit - cd.amount;
       var needDebit = Math.ceil(remain / 0.30);
-      save = zero ? 0 : Math.min(Math.round(remain * r.marginal), r.decided);
-      saveCap = zero;
+      var save = Math.min(Math.round(remain * r.marginal), r.decided);
       items.push({
         cls: 'good',
         title: '카드 공제 한도가 ' + won(remain) + ' 남았어요',
-        body: '신용카드 대신 체크카드·현금영수증으로 결제하면 같은 돈을 써도 공제율이 15%p 높아요. 체크카드로 <em>'
-          + won(needDebit) + '</em> 정도 더 쓰면 한도를 다 채워요.'
-          + (zero
-            ? ' 지금은 결정세액이 0원이라 세금이 줄지는 않지만, 내년엔 한도를 채워두면 좋아요.'
-            : ' 소득세가 약 <em>' + won(save) + '</em> 줄어요.')
+        body: '신용카드로 쓸 돈을 체크카드·현금영수증으로 바꾸면 같은 지출로도 공제가 15%p 늘어나요. 새로 쓰는 돈까지 합쳐 체크카드로 <em>'
+          + won(needDebit) + '</em> 정도를 쓰면 한도를 다 채우고, 소득세가 약 <em>' + won(save) + '</em> 줄어요.'
       });
     } else {
       items.push({
@@ -547,7 +552,7 @@
       + ' (근로소득 ' + won(r.payCredit)
       + (r.rentCredit ? ' · 월세 ' + won(r.rentCredit) : '')
       + (r.penCredit ? ' · 연금 ' + won(r.penCredit) : '')
-      + (r.std ? ' · 표준 ' + won(r.std) : '') + ')');
+      + (r.std ? ' · 표준 보충 ' + won(r.std) : '') + ')');
     L.push('· 결정세액 ' + won(r.decided) + ' (지방세 포함 ' + won(r.decidedTotal) + ')');
     L.push('· 기납부세액 ' + won(r.prepaid) + ' (지방세 포함 ' + won(r.prepaidTotal) + ')');
     L.push('');
