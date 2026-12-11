@@ -1435,3 +1435,56 @@ footer p { word-break: keep-all; }
   cursor: pointer;
 }
 .link-btn:hover { color: var(--mint-d); }
+
+/* ---------------- 연말정산 환급금 계산기 (year-end-tax) ---------------- */
+
+.result .money-val { font-variant-numeric: tabular-nums; }
+.result .money-val.refund { color: #8FE8D7; }
+.result .money-val.due { color: #FFB9AE; }
+.result .money-val.even { color: #fff; }
+
+.tax-compare {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  display: grid;
+  gap: 9px;
+}
+.tc-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: baseline; }
+.tc-lbl { font-size: 11.5px; font-weight: 700; color: #A9C4DC; }
+.tc-val { font-size: 12.5px; font-weight: 800; color: #EAF6FF; font-variant-numeric: tabular-nums; }
+.tc-track {
+  grid-column: 1 / -1;
+  display: block;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  overflow: hidden;
+}
+.tc-fill { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .35s cubic-bezier(.2, .7, .3, 1); }
+.tc-fill.now { background: linear-gradient(90deg, #0FC7A6, #7DF0DC); }
+.tc-fill.paid { background: linear-gradient(90deg, #6C8FB4, #A9C4DC); }
+
+.boost-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.boost-list li {
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid #E6ECF3;
+  background: #F9FBFD;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #44536A;
+  word-break: keep-all;
+}
+.boost-list li b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.boost-list li em { font-style: normal; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+.boost-list li.good { border-color: #CBEFE5; background: #F6FFFC; }
+.boost-list li.good b { color: #0A6A58; }
+.boost-list li.warn { border-color: #FDE3C7; background: #FFFCF7; }
+.boost-list li.warn b { color: #8A3F06; }
