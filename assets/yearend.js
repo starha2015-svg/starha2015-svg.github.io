@@ -722,6 +722,10 @@
     });
 
     on($('g-ins-auto'), 'change', function () {
+      if (!this.checked) {
+        /* 자동 추정을 끌 때 지금 보이는 추정치를 그대로 들고 가서 값이 튀지 않게 */
+        state.insurance = insuranceEstimate(state.gross);
+      }
       state.insAuto = this.checked;
       clearPreset();
       syncInputs();
@@ -729,6 +733,9 @@
     });
 
     on($('g-auto'), 'change', function () {
+      if (!this.checked) {
+        state.prepaid = estimatePrepaid(state.gross, state.deps);
+      }
       state.prepaidAuto = this.checked;
       clearPreset();
       syncInputs();
