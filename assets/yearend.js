@@ -377,7 +377,7 @@
       rows.push({ name: '− 연금계좌 세액공제', desc: won(r.penBase) + ' × ' + pct(r.penRate), val: won(r.penCredit), cls: 'minus' });
     }
     if (r.std > 0) {
-      rows.push({ name: '− 표준세액공제', desc: '특별세액공제 대신 13만원 적용 (13만원 − ' + won(r.special) + ')', val: won(r.std), cls: 'minus' });
+      rows.push({ name: '− 표준세액공제', desc: r.special > 0 ? '특별세액공제 ' + won(r.special) + ' 대신 13만원 적용' : '특별세액공제 대신 13만원 적용', val: won(r.std), cls: 'minus' });
     }
     rows.push({ name: '= 결정세액', desc: '지방소득세 별도', val: won(r.decided), total: true });
     rows.push({ name: '기납부세액', desc: r.prepaidAuto ? '간이 추정' : '직접 입력', val: won(r.prepaid) });
@@ -435,7 +435,9 @@
         title: '카드 소득공제 ' + won(cd.amount) + ' 반영됐어요',
         body: (cd.totalUse <= cd.threshold
           ? '카드·현금영수증 합계가 총급여의 25%(' + won(cd.threshold) + ')를 넘어야 소득공제가 시작돼요. '
-          : '카드 기본한도는 ' + won(cd.baseLimit) + '이고, 그중 ' + won(cd.amount) + '을 받았어요. ')
+          : cd.amount > cd.baseLimit
+            ? '기본한도 ' + won(cd.baseLimit) + '에 대중교통·전통시장 추가공제를 더해 ' + won(cd.amount) + '을 받았어요. '
+            : '카드 기본한도 ' + won(cd.baseLimit) + ' 중 ' + won(cd.amount) + '을 받았어요. ')
           + '결정세액이 0원이라 지금은 더 써도 환급이 늘지 않지만, 내년엔 체크카드 비중을 높여 한도를 채워두면 좋아요.'
       });
     } else if (cd.totalUse <= cd.threshold) {
@@ -508,8 +510,10 @@
           title: '연금저축·IRP에 ' + won(penLeft) + ' 여유가 있어요',
           body: '12월 31일까지 더 넣으면 세액공제가 <em>' + won(creditPlus) + '</em> 늘어요.'
             + (eff < creditPlus
-              ? ' 다만 지금 결정세액이 ' + won(r.decided) + '이라 실제 환급 증가는 약 ' + won(Math.round(eff * 1.1)) + '까지예요.'
-              : ' 환급은 지방소득세까지 약 <em>' + won(Math.round(eff * 1.1)) + '</em> 늘어요.')
+              ? ' 다만 지금 결정세액이 ' + won(r.decided) + '이라 실제로 줄어드는 세금은 지방소득세까지 약 ' + won(Math.round(eff * 1.1)) + '이에요.'
+              : (r.diff >= 0
+                ? ' 환급은 지방소득세까지 약 <em>' + won(Math.round(eff * 1.1)) + '</em> 늘어요.'
+                : ' 추가 납부액이 지방소득세까지 약 <em>' + won(Math.round(eff * 1.1)) + '</em> 줄어요.'))
         });
       } else {
         items.push({
