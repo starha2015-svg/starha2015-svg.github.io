@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>전기요금 계산기 | 주택용 누진제·겨울 난방 전기세 (2026년 요금표)</title>
+<meta name="description" content="한 달 전기 사용량만 넣으면 2026년 한전 주택용 누진제 기준 예상 전기요금이 바로 나와요. 저압·고압, 동계·하계 누진 구간, 슈퍼유저 요금, 기후환경요금, 연료비조정액, 복지할인, 부가세·전력산업기반기금까지 고지서 순서대로 계산합니다. 전기장판·온풍기 더 쓸 때 추가 요금도 바로 보여줘요. 무료.">
+<meta name="keywords" content="전기요금 계산기, 전기세 계산기, 누진제, 주택용 전기요금, 겨울 전기요금, 전기장판 전기세, 온풍기 전기세, 전기히터 전기요금, 아파트 고압 전기요금, 슈퍼유저 요금, 기후환경요금, 연료비조정요금, 전력산업기반기금, 복지할인, 대가족 할인, 누진 구간 200 400, 한전 요금표">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="자취생 생활 계산기">
+<meta name="theme-color" content="#0B2545">
+<link rel="canonical" href="https://starha2015-svg.github.io/electric-bill.html">
+
+<!-- 애드센스 사이트 소유 확인용 -->
+<meta name="google-adsense-account" content="ca-pub-7244796149686919">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="자취생 생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="전기요금 누진제 계산기 (2026년 요금표)">
+<meta property="og:description" content="사용량만 넣으면 누진 3단계·슈퍼유저·복지할인까지 반영한 예상 전기요금이 바로. 전기장판·온풍기 더 쓸 때 얼마 붙는지도.">
+<meta property="og:url" content="https://starha2015-svg.github.io/electric-bill.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="전기요금 누진제 계산기 (2026년 요금표)">
+<meta name="twitter:description" content="주택용 저압·고압, 동계·하계 구간, 슈퍼유저, 부가세·전력기금까지 고지서 순서대로.">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261215a">
+
+<!-- 애드센스 공통 스크립트 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7244796149686919" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "전기요금 누진제 계산기",
+      "url": "https://starha2015-svg.github.io/electric-bill.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "description": "월 전기 사용량과 주택용 저압·고압, 계절을 고르면 2026년 한국전력 주택용 누진제 기준 예상 전기요금을 기본요금·전력량요금·기후환경요금·연료비조정액·복지할인·부가가치세·전력산업기반기금까지 고지서 순서대로 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "주택용 저압·고압 요금표 구분 계산",
+        "기타계절 200/400kWh, 하계 300/450kWh 누진 구간 반영",
+        "동계·하계 1,000kWh 초과 슈퍼유저 요금",
+        "기후환경요금 9원·연료비조정단가 반영",
+        "복지할인(대가족·수급자·차상위) 한도 적용",
+        "전기장판·온풍기 등 가전 추가 사용 시 누진 상승까지 반영한 추가 요금",
+        "부가가치세 10%·전력산업기반기금 2.7%·10원 미만 절사",
+        "입력값 브라우저 자동 저장과 카톡용 결과 복사"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "계산한 전기요금이 실제 고지서와 같나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "거의 비슷하지만 딱 맞지는 않아요. 이 계산기는 기본요금, 전력량요금, 기후환경요금, 연료비조정액, 복지할인, 부가가치세, 전력산업기반기금만 넣습니다. 실제 고지서에는 TV 수신료 2,500원(청구하면), 검침일이 1일이 아닐 때의 일할 계산, 아파트 공동전기료나 관리비 포함분, 연체료 같은 게 더 붙어요. 연료비조정단가도 분기마다 바뀌어요. 예상 금액을 잡는 용도로 쓰고, 확정 금액은 고지서나 한전ON에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "겨울(12~2월)에도 누진 구간이 넓어지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 누진 구간이 넓어지는 건 하계(7~8월)뿐이에요. 7~8월에는 1단계가 300kWh, 2단계가 450kWh까지로 늘어나지만, 동계(12~2월)에는 기타계절과 똑같이 200kWh·400kWh예요. 대신 7~8월과 12~2월에는 한 달 1,000kWh를 넘는 부분에 슈퍼유저 요금(저압 736.2원/kWh)이 붙어요. 그래서 겨울에 히터를 많이 쓰면 여름보다 요금이 확 뛰어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "슈퍼유저 요금은 어떻게 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "7~8월과 12~2월에 한 달 사용량이 1,000kWh를 넘으면, 넘은 부분에만 저압 736.2원/kWh(고압 601.3원/kWh)이 붙어요. 1,000kWh까지는 평소처럼 3단계 단가(307.3원)로 계산하고, 1,001kWh부터가 슈퍼유저 단가예요. 1,000kWh를 조금 넘겼다고 전체 사용량이 슈퍼유저 단가로 바뀌는 건 아니에요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "아파트면 무조건 주택용 고압인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 고지서의 '계약종별'을 봐야 해요. 단지에 자가 변압기가 있고 단지 전체를 고압으로 계약한 단일계약 아파트는 '주택용전력(고압)'이고, 세대별로 한전과 직접 계약한 종합계약 아파트는 '주택용전력(저압)'이에요. 1990년 이후 대단지 아파트는 대부분 고압이지만, 헷갈리면 관리사무소에 '세대 계약종별이 고압인지 저압인지' 물어보면 바로 알 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "복지할인은 어떻게 신청하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한전ON(online.kepco.co.kr), 한전 고객센터(국번 없이 123), 행정복지센터, 한전사업소에서 상시 신청할 수 있어요. 자격이 돼도 신청하지 않으면 한 푼도 안 깎이니 꼭 신청하세요. 신청일이 속한 달부터 남은 일수만큼 적용되고, 그 전 기간은 소급해서 돌려주지 않아요. 감면 사유가 둘 이상이면 큰 것 하나만 적용되지만, 기초생활수급자·차상위계층은 수급자 감면을 받고 남은 요금에 3자녀·대가족·출산가구 30%를 한 번 더 받을 수 있어요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">무료 · 회원가입 없음 · 2026년 요금표 기준</p>
+    <h1>전기요금 <span class="hl">누진제</span> 계산기</h1>
+    <p class="hero-sub">
+      겨울만 되면 전기장판 하나 켜도 고지서가 무서워지죠.
+      <b>한 달 사용량만 넣으면 예상 전기요금이 바로 나와요.</b>
+      기본요금부터 누진 3단계, 슈퍼유저, 부가세·전력기금까지 고지서 순서 그대로.
+      전기장판·온풍기 더 쓰면 얼마 붙는지도 같이 보여줘요.
+    </p>
+    <div class="hero-meta">
+      <span>동계 12~2월 반영</span>
+      <span>어느 단계인지 바로</span>
+      <span>가전 추가 요금까지</span>
+    </div>
+
+    <nav class="toolnav on-dark" aria-label="계산기 도구 이동">
+      <span class="tn-label">계산기</span>
+      <a href="./">월세·전세 실부담</a>
+      <a href="weekly-allowance.html">알바 주휴수당</a>
+      <a href="severance-unemployment.html">퇴직금·실업급여</a>
+      <a href="savings-youth.html">청년 적금</a>
+      <a href="utility-split.html">관리비·공과금 N빵</a>
+      <a href="used-trade-check.html">중고거래 사기 진단</a>
+      <a href="year-end-tax.html">연말정산 계산기</a>
+      <a href="electric-bill.html" aria-current="page">전기요금 계산기</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap toolbar">
+  <div class="preset-bar">
+    <span class="pb-label">빠른 상황</span>
+    <button type="button" class="chip" data-preset="studio">자취 원룸 기본</button>
+    <button type="button" class="chip" data-preset="winter">겨울 장판·히터 420kWh</button>
+    <button type="button" class="chip" data-preset="apt">아파트 2~3인 가구</button>
+    <span class="pb-hint">예시를 눌러 값이 채워지면 내 숫자로 바꿔 보세요. 다 지우려면 맨 아래 ‘입력값 초기화’를 누르면 돼요.</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- [애드센스] 도메인 확정 후 이 위치에 상단 광고 단위 코드 삽입 -->
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <div class="grid">
+
+    <div class="col-inputs">
+
+      <!-- ===================== 1. 주거 형태·계절 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="n">1</span> 주거 형태·계절</h2>
+          <span class="card-hint">고지서 계약종별</span>
+        </div>
+
+        <div class="radios" role="radiogroup" aria-label="주거 형태">
+          <label class="radio">
+            <input type="radio" name="g-home" data-home value="low" checked>
+            <span class="radio-main">주택용 저압
+              <span class="radio-sub">원룸·빌라·단독주택, 한전이 220V로 직접 공급</span>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="g-home" data-home value="high">
+            <span class="radio-main">주택용 고압
+              <span class="radio-sub">단지 변압기가 있는 아파트, 관리비에 같이 나와요</span>
+            </span>
+          </label>
+        </div>
+        <p class="card-hint mt-10">아파트라도 고지서에 ‘주택용전력(저압)’으로 적혀 있으면 저압이에요. 고압이 kWh당 12~21%쯤 싸요.</p>
+
+        <span class="field-label mt-14" style="display:block">계절</span>
+        <div class="radios" role="radiogroup" aria-label="계절">
+          <label class="radio">
+            <input type="radio" name="g-season" data-season value="other">
+            <span class="radio-main">기타계절
+              <span class="radio-sub">3~6월, 9~11월 · 1단계 200 / 2단계 400kWh</span>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="g-season" data-season value="winter" checked>
+            <span class="radio-main">동계
+              <span class="radio-sub">12~2월 · 구간은 그대로, 1,000kWh 넘으면 슈퍼유저</span>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="g-season" data-season value="summer">
+            <span class="radio-main">하계
+              <span class="radio-sub">7~8월 · 1단계 300 / 2단계 450kWh로 넓어져요</span>
+            </span>
+          </label>
+        </div>
+        <p class="card-hint mt-10">겨울에도 누진 구간은 안 넓어져요. 넓어지는 건 7~8월뿐이고, 대신 동계·하계엔 1,000kWh 초과분에 슈퍼유저 단가가 붙어요.</p>
+      </section>
+
+      <!-- ===================== 2. 월 사용량 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="n">2</span> 월 사용량</h2>
+          <span class="card-hint">고지서 사용전력량</span>
+        </div>
+
+        <label class="field">
+          <span class="field-label">한 달 사용량</span>
+          <span class="input-wrap">
+            <input id="g-usage" type="text" inputmode="decimal" autocomplete="off" value="180" aria-label="월 전기 사용량(kWh)">
+            <span class="unit">kWh</span>
+          </span>
+        </label>
+        <div class="chips" role="group" aria-label="사용량 빠른 선택">
+          <button type="button" class="chip" data-usage="100">100kWh</button>
+          <button type="button" class="chip" data-usage="200">200kWh</button>
+          <button type="button" class="chip" data-usage="300">300kWh</button>
+          <button type="button" class="chip" data-usage="400">400kWh</button>
+          <button type="button" class="chip" data-usage="500">500kWh</button>
+        </div>
+        <p class="card-hint mt-10">고지서 ‘사용전력량’ 칸 숫자를 그대로 넣으면 돼요. 검침일이 1일이 아니면 기간이 조금씩 달라서 계산이랑 몇백 원 차이 날 수 있어요.</p>
+
+        <label class="field mt-14">
+          <span class="field-label">연료비조정단가 <span class="tag">분기마다 바뀜</span></span>
+          <span class="input-wrap">
+            <input id="g-fuel" type="text" inputmode="decimal" autocomplete="off" value="5" aria-label="연료비조정단가(원/kWh)">
+            <span class="unit">원/kWh</span>
+          </span>
+        </label>
+        <p class="card-hint mt-10">2026년 10~12월은 +5원(상한)이에요. 1월에 새 단가가 공지되면 이 칸만 바꾸면 돼요. 상한·하한은 ±5원이고, 마이너스로 내려가는 분기도 있어요.</p>
+      </section>
+
+      <!-- ===================== 3. 추가 가전 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="n">3</span> 이 가전 더 쓰면?</h2>
+          <span class="card-hint">누진 상승까지 반영</span>
+        </div>
+
+        <label class="field">
+          <span class="field-label">가전 고르기</span>
+          <select class="sel" id="g-appl" aria-label="추가로 쓸 가전">
+            <option value="none">쓰지 않음</option>
+            <option value="blanket">전기장판 · 180W</option>
+            <option value="heater" selected>PTC 온풍기·히터 · 1,500W</option>
+            <option value="dryer">미니건조기 · 700W</option>
+            <option value="ac">에어컨 · 1,200W</option>
+            <option value="pc">게이밍 PC · 400W</option>
+          </select>
+        </label>
+
+        <div class="appl-grid mt-14">
+          <label class="field">
+            <span class="field-label">소비전력 <span class="tag">직접 수정</span></span>
+            <span class="input-wrap">
+              <input id="g-watt" type="text" inputmode="numeric" autocomplete="off" value="1,500" aria-label="가전 소비전력(W)">
+              <span class="unit">W</span>
+            </span>
+          </label>
+          <label class="field">
+            <span class="field-label">하루 사용시간</span>
+            <span class="input-wrap">
+              <input id="g-hours" type="text" inputmode="decimal" autocomplete="off" value="4" aria-label="하루 사용시간(시간)">
+              <span class="unit">시간</span>
+            </span>
+          </label>
+        </div>
+        <div class="chips" role="group" aria-label="하루 사용시간 빠른 선택">
+          <button type="button" class="chip" data-hours="2">2시간</button>
+          <button type="button" class="chip" data-hours="4">4시간</button>
+          <button type="button" class="chip" data-hours="6">6시간</button>
+          <button type="button" class="chip" data-hours="8">8시간</button>
+        </div>
+
+        <label class="field mt-14">
+          <span class="field-label">한 달 사용일수</span>
+          <span class="input-wrap">
+            <input id="g-days" type="text" inputmode="numeric" autocomplete="off" value="30" aria-label="한 달 사용일수(일)">
+            <span class="unit">일</span>
+          </span>
+        </label>
+        <p class="card-hint mt-10">제품에 적힌 소비전력을 넣으면 돼요. 온풍기는 1,500~2,000W까지 나가니까 스티커 확인하고 바꿔 보세요.</p>
+
+        <div class="appl-box is-zero" id="appl-judge">
+          <div class="ab-top"><span class="ab-lbl">한 달 추가 사용량</span><span class="ab-val">0kWh</span></div>
+          <p class="ab-sub">가전을 고르고 하루 사용시간·일수를 넣으면 한 달에 몇 kWh가 늘어나는지 계산해요.</p>
+        </div>
+      </section>
+
+      <!-- ===================== 4. 복지할인 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="n">4</span> 복지할인</h2>
+          <span class="card-hint">신청해야 적용돼요</span>
+        </div>
+
+        <div class="radios" role="radiogroup" aria-label="복지할인">
+          <label class="radio">
+            <input type="radio" name="g-discount" data-discount value="none" checked>
+            <span class="radio-main">해당 없음</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="g-discount" data-discount value="family">
+            <span class="radio-main">자녀 3명 이상 · 가구원 5명 이상 · 출산 가구
+              <span class="radio-sub">요금의 30%, 월 16,000원 한도</span>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="g-discount" data-discount value="w16">
+            <span class="radio-main">생계·의료급여 수급자 · 심한 장애인 · 1~3급 유공자
+              <span class="radio-sub">월 16,000원 (여름철 20,000원)</span>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="g-discount" data-discount value="w10">
+            <span class="radio-main">주거·교육급여 수급자
+              <span class="radio-sub">월 10,000원 (여름철 12,000원)</span>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="g-discount" data-discount value="w8">
+            <span class="radio-main">차상위계층
+              <span class="radio-sub">월 8,000원 (여름철 10,000원)</span>
+            </span>
+          </label>
+        </div>
+        <p class="card-hint mt-10">자격이 돼도 신청 안 하면 한 푼도 안 깎여요. 한전 고객센터(123)나 한전ON에서 상시 신청할 수 있어요. 여름철 한도는 6월 1일~8월 31일이에요.</p>
+      </section>
+
+      <div class="reset-row">
+        <button type="button" class="link-btn" data-reset>입력값 초기화</button>
+      </div>
+
+    </div><!-- /col-inputs -->
+
+    <div class="col-result">
+
+      <!-- ===================== 결과 ===================== -->
+      <section class="card result" aria-live="polite">
+        <div class="result-top">
+          <p class="result-eyebrow">이번 달 예상 청구액</p>
+          <span class="v-badge lv-safe" id="tier-badge">1단계</span>
+        </div>
+
+        <p class="big"><span class="money-val" id="bill-val">0</span><span class="big-unit">원</span></p>
+        <p class="result-exact" id="bill-exact">기본·전력량·기후·연료 0원 + 부가세 0원 + 전력기금 0원</p>
+
+        <div class="tier-meter">
+          <div class="tier-track">
+            <span class="ts s1" id="ts1" style="width:33%"></span>
+            <span class="ts s2" id="ts2" style="width:33%"></span>
+            <span class="ts s3" id="ts3" style="width:34%"></span>
+            <span class="tier-needle" id="tier-needle" style="left:0%"></span>
+          </div>
+          <div class="tier-scale">
+            <span id="ts-l0">0</span>
+            <span class="b" id="ts-l1">200</span>
+            <span class="b" id="ts-l2">400</span>
+            <span id="ts-l3">600</span>
+          </div>
+        </div>
+
+        <p class="verdict-line-dark" id="verdict">값을 넣으면 예상 전기요금이 나와요.<span class="vd-sub">2026년 한전 주택용 요금표 기준이에요.</span></p>
+
+        <div class="tax-compare">
+          <div class="tc-row">
+            <span class="tc-lbl">지금 <span id="appl-now-kwh">180kWh</span></span>
+            <span class="tc-val" id="c-now">0원</span>
+            <span class="tc-track"><span class="tc-fill now" id="bar-now"></span></span>
+          </div>
+          <div class="tc-row">
+            <span class="tc-lbl">가전 더 쓸 때 <span id="appl-after-kwh">360kWh</span></span>
+            <span class="tc-val" id="c-after">0원</span>
+            <span class="tc-track"><span class="tc-fill paid" id="bar-after"></span></span>
+          </div>
+        </div>
+        <p class="appl-diff" id="appl-diff">가전을 고르면 이만큼 더 나오는지 바로 계산해 드려요.</p>
+
+        <button type="button" class="btn btn-copy" data-copy>
+          <span aria-hidden="true">📋</span> 결과 복사하기
+        </button>
+      </section>
+
+      <!-- ===================== 절약 팁 ===================== -->
+      <section class="card" id="boost">
+        <div class="card-head">
+          <h2 class="card-title">지금 내 숫자로 보는 팁</h2>
+          <span class="card-hint">입력 즉시 반영</span>
+        </div>
+        <ul class="boost-list" id="boost-list"></ul>
+      </section>
+
+      <!-- ===================== 상세 내역 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">고지서 순서대로 내역</h2>
+          <span class="card-hint">2026년 요금표</span>
+        </div>
+        <ul class="kv" id="breakdown"></ul>
+        <p class="card-hint mt-10" id="breakdown-note"></p>
+      </section>
+
+    </div><!-- /col-result -->
+  </div>
+
+  <!-- [애드센스] 도메인 확정 후 이 위치에 본문 중간 광고 단위 코드 삽입 -->
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <!-- ---------------- 계산 순서 ---------------- -->
+  <section class="section" id="flow">
+    <h2 class="section-title">고지서는 이 순서로 만들어져요</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><b>기본요금</b> — 쓰는 양이 몇 단계에 들어가는지로 한 금액만 붙어요. 1단계 910원, 2단계 1,600원, 3단계 7,300원(저압). 구간마다 더하는 게 아니에요.</li>
+        <li><b>전력량요금</b> — 처음 200kWh는 120원, 201~400kWh는 214.6원, 400kWh를 넘는 부분은 307.3원(저압). 여기서 요금이 확 벌어져요.</li>
+        <li><b>기후환경요금</b> — 사용량 × 9원. 신재생에너지 의무이행·배출권·석탄발전 감축 비용이에요.</li>
+        <li><b>연료비조정액</b> — 사용량 × 조정단가. 분기마다 바뀌고 2026년 10~12월은 +5원(상한)이에요.</li>
+        <li><b>복지할인</b> — 여기까지 더한 전기요금계에서 빼요. 자격이 있어도 신청해야 빠져요.</li>
+        <li><b>부가세 10% + 전력기금 2.7%</b> — 할인 후 금액에 붙고, 마지막 청구액에서 10원 미만은 버려요.</li>
+      </ol>
+      <div class="note">
+        <b>겨울에 요금이 확 뛰는 이유</b> — 누진제는 400kWh를 넘는 순간 1kWh당 단가가 214.6원에서 307.3원으로 올라요. 여기에 기후·연료 14원이 붙으니 실제로는 1kWh에 320원꼴. 1,500W 온풍기를 하루 4시간 틀면 한 달 180kWh, 그것만 4~5만 원이에요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- 계산 기준 안내 ---------------- -->
+  <section class="section" id="basis">
+    <h2 class="section-title">계산 기준 안내</h2>
+    <div class="card">
+      <ul class="basis-list">
+        <li>
+          <b>적용 기준</b> — 한국전력 「주택용 전력」 요금표(2026년 10월 1일 적용, 기본요금·전력량요금 단가는 2023년 5월 16일 이후 동결), 기후환경요금 9원/kWh, 연료비조정단가 2026년 4분기 +5원/kWh, 전력산업기반기금 2.7%(2025년 7월 사용분부터) 기준이에요.
+        </li>
+        <li>
+          <b>기본요금</b> — 그달 사용량이 들어간 단계의 금액 하나만 냅니다. 저압 910·1,600·7,300원, 고압 730·1,260·6,060원이에요.
+          <span class="f">기본요금 = 사용량이 속한 단계의 금액</span>
+        </li>
+        <li>
+          <b>누진 구간</b> — 기타계절(3~6월·9~11월)과 동계(12~2월)는 200kWh·400kWh, 하계(7~8월)는 300kWh·450kWh예요. 12~2월은 구간이 넓어지지 않아요.
+        </li>
+        <li>
+          <b>전력량요금</b> — 구간별로 나눠 곱해서 더해요. 저압 120.0·214.6·307.3원, 고압 105.0·174.0·242.3원/kWh이고 원 미만은 버려요.
+          <span class="f">전력량요금 = 1단계 사용량×120.0 + 2단계 사용량×214.6 + 3단계 사용량×307.3</span>
+        </li>
+        <li>
+          <b>슈퍼유저 요금</b> — 7~8월과 12~2월에 한 달 1,000kWh를 넘으면 넘는 부분에만 저압 736.2원, 고압 601.3원/kWh이 붙어요. 1,000kWh까지는 3단계 단가 그대로예요.
+        </li>
+        <li>
+          <b>기후환경요금·연료비조정액</b> — 둘 다 사용량에 단가를 곱해요. 기후환경은 매년, 연료비조정은 3개월마다 바뀌고 ±5원 상한이 있어요. 지금은 1kWh당 9원 + 5원 = 14원이에요.
+        </li>
+        <li>
+          <b>복지할인</b> — 생계·의료급여 수급자·심한 장애인·1~3급 유공자 월 16,000원(여름 20,000원), 주거·교육급여 수급자 월 10,000원(여름 12,000원), 차상위계층 월 8,000원(여름 10,000원)이에요. 자녀 3명 이상·가구원 5명 이상·출산 가구는 요금의 30%를 월 16,000원까지 깎아 줘요. 감면 사유가 겹치면 큰 것 하나만 적용되고, 수급자·차상위는 30% 할인을 중복 적용받을 수 있어요.
+        </li>
+        <li>
+          <b>부가가치세·전력산업기반기금</b> — 전기요금계(할인 후)의 10%와 2.7%를 붙여요. 부가세는 원 미만 반올림, 기금과 최종 청구액은 10원 미만 절사예요.
+          <span class="f">청구액 = 10원 미만 절사( 요금계 + 부가세 + 기금 )</span>
+        </li>
+        <li>
+          <b>검산</b> — 저압·기타계절 450kWh는 108,050원, 350kWh는 70,640원, 200kWh는 31,220원이에요. 한전ON 요금계산기와 같은 값이 나와요.
+        </li>
+      </ul>
+      <div class="note">
+        <b>반영하지 않은 것</b> — TV 수신료(2,500원, 청구하는 경우), 검침일이 1일이 아닐 때 계절이 걸친 달의 일할 계산, 아파트 공동전기료·관리비 포함분, 연체료·초과사용부가금, 전기차 충전기 별도 계량기, 심야전력 요금, 다음 분기 연료비조정단가, 생명유지장치·사회복지시설 할인이에요. 이 계산기는 예상 금액을 잡는 참고용이고, 확정 금액은 고지서나 한전ON에서 확인하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- FAQ ---------------- -->
+  <section class="section" id="faq">
+    <h2 class="section-title">전기요금 계산기 FAQ</h2>
+    <div class="faq">
+      <details class="qa" open>
+        <summary>계산한 전기요금이 실제 고지서와 같나요?</summary>
+        <div class="qa-body">
+          거의 비슷하지만 딱 맞지는 않아요. 이 계산기는 <b>기본요금·전력량요금·기후환경요금·연료비조정액·복지할인·부가세·전력기금</b>만 넣습니다.<br>
+          실제 고지서에는 TV 수신료 2,500원(청구하면), 검침일이 1일이 아닐 때의 일할 계산, 아파트 공동전기료나 관리비 포함분, 연체료가 더 붙을 수 있어요. 연료비조정단가도 분기마다 바뀌고요. 예상 금액 잡는 용도로 쓰고, 확정 금액은 고지서나 한전ON에서 확인하세요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>겨울(12~2월)에도 누진 구간이 넓어지나요?</summary>
+        <div class="qa-body">
+          아니요. 누진 구간이 넓어지는 건 <b>하계(7~8월)뿐</b>이에요. 7~8월에는 1단계가 300kWh, 2단계가 450kWh까지로 늘어나지만, 동계(12~2월)에는 기타계절과 똑같이 200kWh·400kWh예요.<br>
+          대신 7~8월과 12~2월에는 한 달 1,000kWh를 넘는 부분에 슈퍼유저 요금(저압 736.2원/kWh)이 붙어요. 그래서 겨울에 히터를 많이 쓰면 여름보다 요금이 확 뛰어요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>슈퍼유저 요금은 어떻게 붙나요?</summary>
+        <div class="qa-body">
+          7~8월과 12~2월에 한 달 사용량이 <b>1,000kWh를 넘으면, 넘은 부분에만</b> 저압 736.2원/kWh(고압 601.3원/kWh)이 붙어요.<br>
+          1,000kWh까지는 평소처럼 3단계 단가(307.3원)로 계산하고, 1,001kWh부터가 슈퍼유저 단가예요. 1,000kWh를 조금 넘겼다고 전체 사용량이 슈퍼유저 단가로 바뀌는 건 아니에요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>아파트면 무조건 주택용 고압인가요?</summary>
+        <div class="qa-body">
+          아니요. 고지서의 <b>‘계약종별’</b>을 봐야 해요. 단지에 자가 변압기가 있고 단지 전체를 고압으로 계약한 단일계약 아파트는 ‘주택용전력(고압)’이고, 세대별로 한전과 직접 계약한 종합계약 아파트는 ‘주택용전력(저압)’이에요.<br>
+          1990년 이후 대단지 아파트는 대부분 고압이지만, 헷갈리면 관리사무소에 “세대 계약종별이 고압인지 저압인지” 물어보면 바로 알 수 있어요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>복지할인은 어떻게 신청하나요?</summary>
+        <div class="qa-body">
+          한전ON(online.kepco.co.kr), 한전 고객센터(국번 없이 123), 행정복지센터, 한전사업소에서 <b>상시 신청</b>할 수 있어요. 자격이 돼도 신청하지 않으면 한 푼도 안 깎이니 꼭 신청하세요.<br>
+          신청일이 속한 달부터 남은 일수만큼 적용되고, 그 전 기간은 소급해서 돌려주지 않아요. 감면 사유가 둘 이상이면 큰 것 하나만 적용되지만, 기초생활수급자·차상위계층은 수급자 감면을 받고 남은 요금에 3자녀·대가족·출산가구 30%를 한 번 더 받을 수 있어요.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ---------------- 팁 ---------------- -->
+  <section class="section" id="tips">
+    <h2 class="section-title">겨울 전기요금 줄이는 방법</h2>
+    <div class="tips">
+      <div class="tip">
+        <h4><span class="ic">1</span> W × 시간으로 먼저 계산하기</h4>
+        <p>전기장판 180W를 하루 4시간 틀면 0.72kWh, 온풍기 1,500W를 같은 시간 틀면 6kWh예요. 같은 시간이면 온풍기가 8배 넘게 먹어요. 잠잘 때는 장판, 깨어 있을 때만 히터처럼 나눠 쓰는 게 훨씬 싸요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">2</span> 200·400kWh 경계를 넘기지 않기</h4>
+        <p>400kWh를 넘으면 1kWh당 214.6원이 307.3원으로 올라요. 경계에 걸쳐 있으면 며칠만 조금 줄여도 요금이 확 내려가요. 이 계산기에서 사용량을 10kWh씩 줄여 보면 차이가 바로 보여요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">3</span> 대기전력만 뽑아도 몇천 원</h4>
+        <p>TV·셋톱박스·공유기·충전기가 꺼진 상태에서도 하루 0.5~1kWh를 먹어요. 한 달 15~30kWh, 3단계 구간이면 1만 원 가까이 돼요. 안 쓰는 기기는 멀티탭으로 한 번에 끄면 돼요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">4</span> 복지할인은 신청부터</h4>
+        <p>수급자·차상위·장애인·유공자·대가족·출산 가구는 월 8,000원에서 16,000원까지 깎여요. 1년이면 10만~20만 원이라 신청 안 하고 지나가면 그냥 버리는 돈이에요. 123에 전화 한 번이면 돼요.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <nav class="toolnav in-footer" aria-label="계산기 도구 이동">
+      <span class="tn-label">계산기</span>
+      <a href="./">월세·전세 실부담</a>
+      <a href="weekly-allowance.html">알바 주휴수당</a>
+      <a href="severance-unemployment.html">퇴직금·실업급여</a>
+      <a href="savings-youth.html">청년 적금</a>
+      <a href="utility-split.html">관리비·공과금 N빵</a>
+      <a href="used-trade-check.html">중고거래 사기 진단</a>
+      <a href="year-end-tax.html">연말정산 계산기</a>
+      <a href="electric-bill.html" aria-current="page">전기요금 계산기</a>
+    </nav>
+    <div class="fnav">
+      <a href="#basis">계산 기준</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#flow">계산 순서</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+    <p>
+      이 계산기는 2026년 10월 1일 적용 한국전력 주택용 전력 요금표와 2026년 4분기 연료비조정단가를 기준으로 예상 전기요금을 계산하는 참고용 도구예요. 검침일·TV 수신료·공동전기료·연체료 등은 반영하지 않아 실제 고지서와 다를 수 있어요.
+      확정 금액은 한국전력 고지서나 한전ON(online.kepco.co.kr)에서 확인하세요.
+    </p>
+    <p style="margin-top:8px">최종 업데이트 2026-12-15 · 2026년 10월 1일 적용 요금표 · 2026년 4분기 연료비조정단가 기준</p>
+  </footer>
+</main>
+
+<div class="stickybar" id="stickybar">
+  <div>
+    <span class="sb-label" id="sb-label">예상 청구액</span>
+    <span class="sb-val"><span id="sb-val">0</span><span class="u">원</span></span>
+    <span class="sb-level" id="sb-level">1단계</span>
+  </div>
+  <button type="button" data-copy>결과 복사</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/electric.js?v=20261215a"></script>
+</body>
+</html>

@@ -1488,3 +1488,99 @@ footer p { word-break: keep-all; }
 .boost-list li.good b { color: #0A6A58; }
 .boost-list li.warn { border-color: #FDE3C7; background: #FFFCF7; }
 .boost-list li.warn b { color: #8A3F06; }
+
+/* ---------------- 전기요금 누진제·겨울 전기세 계산기 (electric-bill) ---------------- */
+
+.tier-meter { margin-top: 15px; }
+.tier-track {
+  position: relative;
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .13);
+}
+.tier-track .ts { height: 100%; transition: width .3s cubic-bezier(.2, .7, .3, 1); }
+.tier-track .ts.s1 { background: linear-gradient(90deg, #0FC7A6, #55E3C8); }
+.tier-track .ts.s2 { background: linear-gradient(90deg, #E0A93A, #F3CB80); }
+.tier-track .ts.s3 { background: linear-gradient(90deg, #CF5547, #EE8F82); }
+.tier-needle {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(11, 37, 69, .45);
+  transform: translateX(-50%);
+  transition: left .3s cubic-bezier(.2, .7, .3, 1);
+}
+.tier-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #93AEC6;
+  font-variant-numeric: tabular-nums;
+}
+.tier-scale .b { color: #CFE2F2; font-weight: 800; }
+
+.appl-box {
+  margin-top: 13px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  border: 1px solid #DCE9F4;
+  background: #F5FAFE;
+}
+.appl-box .ab-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.appl-box .ab-lbl { font-size: 12.5px; font-weight: 700; color: #44546A; }
+.appl-box .ab-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.appl-box .ab-sub { margin-top: 4px; font-size: 11.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+.appl-box.is-zero { background: #F7FAFD; border-color: #E6ECF3; }
+.appl-box.is-zero .ab-val { color: var(--muted); }
+
+.appl-diff {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px dashed rgba(255, 255, 255, .16);
+  font-size: 13px;
+  line-height: 1.6;
+  color: #D3E3F2;
+  word-break: keep-all;
+}
+.appl-diff b { color: #fff; font-variant-numeric: tabular-nums; }
+.appl-diff .up { color: #FFB9AE; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+select.sel {
+  width: 100%;
+  height: 48px;
+  padding: 0 36px 0 13px;
+  border: 1px solid #D5DEE9;
+  border-radius: var(--radius-sm);
+  background: #FBFCFE url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238494A6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+select.sel:focus {
+  outline: none;
+  border-color: var(--mint);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(15, 199, 166, .16);
+}
+
+.appl-grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 420px) { .appl-grid { grid-template-columns: 1fr; } }
