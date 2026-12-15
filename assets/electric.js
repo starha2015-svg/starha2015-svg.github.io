@@ -150,7 +150,9 @@
       climate: climate, fuelAmt: fuelAmt, total: total,
       discount: discount, base: base, vat: vat, fund: fund, charge: charge,
       avg: u > 0 ? charge / u : 0,
-      marginal: t.rate[tier - 1] + CLIMATE_RATE + (s.fuel || 0)
+      /* 지금 1kWh를 더 쓸 때(또는 줄일 때) 붙는 단가: 1,000kWh를 넘었으면 슈퍼유저 단가 */
+      topRate: (tier === 3 && kSuper > 0) ? t.sup : t.rate[tier - 1],
+      marginal: ((tier === 3 && kSuper > 0) ? t.sup : t.rate[tier - 1]) + CLIMATE_RATE + (s.fuel || 0)
     };
   }
 
@@ -240,10 +242,16 @@
     if (v) {
       var line, sub;
       if (r.tier === 1) {
-        line = '1단계 안이에요. <b>' + kWhStr(bd[0] - r.usage) + '</b> 더 쓰면 2단계로 올라가요.';
+        var left1 = bd[0] - r.usage;
+        line = left1 <= 0
+          ? '딱 1단계 끝이에요. <b>1kWh</b>만 더 쓰면 2단계로 넘어가요.'
+          : '1단계 안이에요. <b>' + kWhStr(left1) + '</b> 더 쓰면 2단계로 올라가요.';
         sub = 'kWh당 평균 ' + numStr(r.avg, 0) + '원꼴 · 지금은 1kWh 더 쓸 때 약 ' + won(r.marginal) + '씩 붙어요.';
       } else if (r.tier === 2) {
-        line = '2단계예요. 3단계까지 <b>' + kWhStr(bd[1] - r.usage) + '</b> 남았어요.';
+        var left2 = bd[1] - r.usage;
+        line = left2 <= 0
+          ? '딱 2단계 끝이에요. <b>1kWh</b>만 더 쓰면 3단계로 넘어가요.'
+          : '2단계예요. 3단계까지 <b>' + kWhStr(left2) + '</b> 남았어요.';
         sub = 'kWh당 평균 ' + numStr(r.avg, 0) + '원꼴 · 넘어가면 1kWh당 약 ' + won(r.marginal) + '씩 붙어요.';
       } else {
         line = '3단계예요. 여기서 1kWh 더 쓸 때마다 약 <b>' + won(r.marginal) + '</b>씩 붙어요.';
@@ -281,12 +289,16 @@
         dEl.innerHTML = '가전을 고르면 <b>이만큼 더 나오는지</b> 바로 계산해 드려요.';
       } else {
         var rate = (diff / add);
+        var tierJump = rAfter.tier > r.tier;
+        var superJump = !r.superUser && rAfter.superUser;
         dEl.innerHTML = '+ ' + kWhStr(add) + ' 쓰면 한 달에 <span class="up">+'
           + numStr(diff, 0) + '원</span> 더 나와요.'
           + '<br>추가된 1kWh당 평균 ' + numStr(rate, 0) + '원꼴'
-          + (rAfter.tier > r.tier
+          + (tierJump
             ? ' · 누진 ' + r.tier + '단계 → ' + rAfter.tier + '단계로 올라가서 붙는 몫이 커졌어요.'
-            : ' · 같은 ' + r.tier + '단계 안이라 구간 단가 그대로예요.');
+            : superJump
+              ? ' · 1,000kWh를 넘어 슈퍼유저 단가(736.2원)가 붙었어요.'
+              : ' · 같은 ' + r.tier + '단계 안이라 구간 단가가 안 올라요.(부가세·기금 포함 금액)');
       }
     }
 
@@ -391,8 +403,8 @@
       var leftTo2 = bd[0] - r.usage;
       items.push({
         cls: 'good',
-        title: '1단계 — ' + kWhStr(leftTo2) + ' 여유 있어요',
-        body: '1단계는 ' + bd[0] + 'kWh까지라 kWh당 ' + rateStr(t.rate[0]) + '로 가장 싸요. '
+        title: leftTo2 <= 0 ? '딱 1단계 끝 — 1kWh만 더 쓰면 2단계' : '1단계 — ' + kWhStr(leftTo2) + ' 여유 있어요',
+        body: '1단계는 ' + bd[0] + 'kWh까지라 kWh당 ' + rateStr(t.rate[0]) + '으로 가장 싸요. '
           + '여기서 ' + kWhStr(leftTo2) + '를 더 쓰면 기본요금이 ' + won(t.basic[1] - t.basic[0])
           + ' 오르고, 그다음부터는 kWh당 ' + rateStr(t.rate[1]) + '이 붙어요.'
       });
@@ -401,7 +413,7 @@
       var jumpBase = t.basic[2] - t.basic[1];
       items.push({
         cls: leftTo3 <= 40 ? 'warn' : '',
-        title: '3단계까지 ' + kWhStr(leftTo3) + ' 남았어요',
+        title: leftTo3 <= 0 ? '딱 2단계 끝 — 1kWh만 더 쓰면 3단계' : '3단계까지 ' + kWhStr(leftTo3) + ' 남았어요',
         body: '넘어가면 기본요금이 ' + won(jumpBase) + ' 뛰고 전력량 단가가 ' + rateStr(t.rate[1])
           + '에서 ' + rateStr(t.rate[2]) + '으로 올라요. 지금은 1kWh 더 쓸 때 약 ' + won(r.marginal) + '씩 붙는 셈이에요.'
       });
@@ -444,14 +456,18 @@
     if (add > 0) {
       var rAfter = calc(state, state.usage + add);
       var diff = rAfter.charge - r.charge;
+      var tierJump = rAfter.tier > r.tier;
+      var superJump = !r.superUser && rAfter.superUser;
       items.push({
-        cls: rAfter.tier > r.tier ? 'warn' : '',
+        cls: (tierJump || superJump) ? 'warn' : '',
         title: '가전 하나 더 쓰면 +' + numStr(diff, 0) + '원',
         body: (APPL[state.appliance] ? APPL[state.appliance].label : '가전') + ' ' + numStr(state.watt, 0) + 'W를 하루 '
           + numStr(state.hours, 1) + '시간, ' + numStr(state.days, 0) + '일 쓰면 ' + kWhStr(add) + '가 늘어요. '
-          + (rAfter.tier > r.tier
+          + (tierJump
             ? '누진 ' + r.tier + '단계에서 ' + rAfter.tier + '단계로 올라가면서 추가된 1kWh당 ' + numStr(diff / add, 0) + '원꼴이 됐어요.'
-            : '같은 ' + r.tier + '단계 안이라 1kWh당 ' + numStr(diff / add, 0) + '원꼴이에요.')
+            : superJump
+              ? '1,000kWh를 넘어서 슈퍼유저 단가가 붙었고, 추가된 1kWh당 ' + numStr(diff / add, 0) + '원꼴이 됐어요.'
+              : '같은 ' + r.tier + '단계 안이라 추가된 1kWh당 ' + numStr(diff / add, 0) + '원꼴이에요(부가세·기금 포함).')
       });
     }
 
