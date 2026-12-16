@@ -155,6 +155,15 @@ export function jpegSize(bytes, off) {
   return null;
 }
 
+/* JPEG 는 0xFF 0xD9(EOI)로 끝난다. 길이 정보가 없는 CR2 태그를 위해 끝 후보를 몇 개 찾아 둔다. */
+function jpegEnds(bytes, off, want) {
+  const ends = [];
+  for (let p = off + 4; p + 1 < bytes.length && ends.length < want; p++) {
+    if (bytes[p] === 0xff && bytes[p + 1] === 0xd9) ends.push(p + 2);
+  }
+  return ends;
+}
+
 async function canDecode(blob) {
   if (typeof createImageBitmap !== 'function') return true;
   try {
@@ -182,7 +191,6 @@ function scanForJpegs(bytes) {
   hits.sort((a, b) => b.area - a.area);
   return hits;
 }
-
 /**
  * RAW 파일에서 가장 큰 내장 JPEG를 꺼낸다.
  * @returns {Promise<{blob: Blob, width: number, height: number, method: string, bytes: number}>}
@@ -202,28 +210,36 @@ export async function extractRawJpeg(file) {
         if (off < 0 || off + 4 > size) continue;
         const dim = jpegSize(bytes, off);
         if (!dim) continue;
-        const len = c.length > 0 ? Math.min(c.length | 0, size - off) : size - off;
-        if (len < 1024) continue;
-        candidates.push({ offset: off, length: len, area: dim.width * dim.height, width: dim.width, height: dim.height, method: 'ifd' });
+        let ends;
+        if (c.length > 0) {
+          const len = Math.min(c.length | 0, size - off);
+          if (len < 1024) continue;
+          ends = [off + len];
+        } else {
+          // 길이 태그가 없는 파일: EOI 를 찾아 끝을 정한다.
+          ends = jpegEnds(bytes, off, 3);
+          if (!ends.length) ends = [size];
+        }
+        candidates.push({ offset: off, ends, area: dim.width * dim.height, width: dim.width, height: dim.height, method: 'ifd' });
       }
     } catch (e) { /* IFD 해석 실패 → 폴백으로 */ }
   }
-  candidates.sort((a, b) => b.area - a.area || b.length - a.length);
+  candidates.sort((a, b) => b.area - a.area || b.ends[0] - a.ends[0]);
 
   for (const c of candidates.slice(0, 8)) {
-    const blob = new Blob([bytes.subarray(c.offset, c.offset + c.length)], { type: 'image/jpeg' });
-    if (await canDecode(blob)) {
-      return { blob, width: c.width, height: c.height, method: c.method, bytes: c.length };
+    for (const end of c.ends) {
+      if (end - c.offset < 1024) continue;
+      const blob = new Blob([bytes.subarray(c.offset, end)], { type: 'image/jpeg' });
+      if (await canDecode(blob)) {
+        return { blob, width: c.width, height: c.height, method: c.method, bytes: end - c.offset };
+      }
     }
   }
 
   // 폴백: 바이너리 안의 FF D8 FF … FF D9 후보 중 실제로 디코딩되는 가장 큰 이미지
   const hits = scanForJpegs(bytes);
   for (const h of hits.slice(0, 4)) {
-    const ends = [];
-    for (let p = h.offset + 4; p + 1 < size && ends.length < 3; p++) {
-      if (bytes[p] === 0xff && bytes[p + 1] === 0xd9) ends.push(p + 2);
-    }
+    const ends = jpegEnds(bytes, h.offset, 3);
     for (const end of ends) {
       if (end - h.offset < 1024) continue;
       const blob = new Blob([bytes.subarray(h.offset, end)], { type: 'image/jpeg' });

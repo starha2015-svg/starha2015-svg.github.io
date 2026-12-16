@@ -1,11 +1,11 @@
-import { PRESETS, PRESET_BY_ID, blendLook } from './presets.js?v=38';
-import { Renderer } from './gl.js?v=38';
-import { buildBokehCanvases } from './bokeh.js?v=38';
-import { imageStats, estimateAdjust, fmtEV, fmtSigned } from './color.js?v=38';
-import { buildFallbackMasks, analyzePortrait } from './ai.js?v=38';
-import { estimateTilt } from './level.js?v=38';
-import { initEraser } from './eraser.js?v=38';
-import { isRawFile, extractRawJpeg } from './raw.js?v=38';
+import { PRESETS, PRESET_BY_ID, blendLook } from './presets.js?v=39';
+import { Renderer } from './gl.js?v=39';
+import { buildBokehCanvases } from './bokeh.js?v=39';
+import { imageStats, estimateAdjust, fmtEV, fmtSigned } from './color.js?v=39';
+import { buildFallbackMasks, analyzePortrait } from './ai.js?v=39';
+import { estimateTilt } from './level.js?v=39';
+import { initEraser } from './eraser.js?v=39';
+import { isRawFile, extractRawJpeg } from './raw.js?v=39';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
