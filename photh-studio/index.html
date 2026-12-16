@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PHOTH Studio — 사진 색감 보정·인물 리터칭 (설치 없이 브라우저에서)</title>
-<meta name="description" content="사진 한 장 올리면 바로 쓰는 웹 사진 보정 스튜디오. 프리셋 14종, 세부 보정과 HSL, 피부·눈·메이크업 리터칭, 얼굴형 보정, 가상 햇빛, 자동 수평, 레퍼런스 색감, 원본 해상도 저장까지. 보정·리터칭은 기기 브라우저 안에서만 처리되고, 지우개 기능을 쓸 때만 사진이 AI 서버(fal.ai)로 전송됩니다.">
+<meta name="description" content="사진 한 장 올리면 바로 쓰는 웹 사진 보정 스튜디오. 프리셋 14종, 세부 보정과 HSL, 피부·눈·메이크업 리터칭, 얼굴형 보정, 가상 햇빛, 자동 수평, 레퍼런스 색감, 원본 해상도 저장까지. 캐논 RAW(CR2) 파일도 브라우저 안에서 바로 열립니다. 보정·리터칭은 기기 브라우저 안에서만 처리되고, 지우개 기능을 쓸 때만 사진이 AI 서버(fal.ai)로 전송됩니다.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="author" content="PHOTH Studio">
 <meta name="theme-color" content="#0d0f14">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="./css/style.css?v=37">
+<link rel="stylesheet" href="./css/style.css?v=38">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
 {
@@ -168,7 +168,7 @@
             <svg viewBox="0 0 48 48" width="40" height="40"><rect x="4" y="9" width="40" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="24" cy="24" r="3" fill="currentColor"/><path d="M15 9l2.5-4h13L33 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
           </div>
           <h1>사진을 놓으면 바로 시작합니다</h1>
-          <p>드래그&드롭하거나 사진을 선택하세요. JPG · PNG · WEBP, 여러 장 한 번에 가능합니다.</p>
+          <p>드래그&드롭하거나 사진을 선택하세요. JPG · PNG · WEBP · CR2(캐논 RAW), 여러 장 한 번에 가능합니다.</p>
           <div class="empty-actions">
             <button class="btn btn-primary" id="btnPickEmpty" type="button">사진 선택</button>
           </div>
@@ -409,7 +409,7 @@
             <p class="hint">마음에 드는 사진을 올리면 그 사진의 톤·색감·명암을 현재 사진에 맞춰 옮깁니다.</p>
 
             <div class="ref-drop" id="refDrop" tabindex="0" role="button" aria-label="레퍼런스 사진 선택">
-              <input type="file" id="refInput" accept="image/*" hidden>
+              <input type="file" id="refInput" accept="image/*,.cr2,.CR2" hidden>
               <div class="ref-empty" id="refEmpty">
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <span>예시 사진 놓기 / 선택</span>
@@ -499,10 +499,10 @@
 
   <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
   <div class="toast" id="toast" hidden></div>
-  <input type="file" id="fileInput" accept="image/*" multiple hidden>
+  <input type="file" id="fileInput" accept="image/*,.cr2,.CR2,image/x-canon-cr2" multiple hidden>
 </div>
 
 <noscript><p style="padding:24px;color:#e7ebf3">PHOTH Studio는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
-<script type="module" src="./js/lock.js?v=37"></script>
+<script type="module" src="./js/lock.js?v=38"></script>
 </body>
 </html>

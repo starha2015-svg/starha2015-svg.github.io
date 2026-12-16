@@ -1,10 +1,11 @@
-import { PRESETS, PRESET_BY_ID, blendLook } from './presets.js?v=37';
-import { Renderer } from './gl.js?v=37';
-import { buildBokehCanvases } from './bokeh.js?v=37';
-import { imageStats, estimateAdjust, fmtEV, fmtSigned } from './color.js?v=37';
-import { buildFallbackMasks, analyzePortrait } from './ai.js?v=37';
-import { estimateTilt } from './level.js?v=37';
-import { initEraser } from './eraser.js?v=37';
+import { PRESETS, PRESET_BY_ID, blendLook } from './presets.js?v=38';
+import { Renderer } from './gl.js?v=38';
+import { buildBokehCanvases } from './bokeh.js?v=38';
+import { imageStats, estimateAdjust, fmtEV, fmtSigned } from './color.js?v=38';
+import { buildFallbackMasks, analyzePortrait } from './ai.js?v=38';
+import { estimateTilt } from './level.js?v=38';
+import { initEraser } from './eraser.js?v=38';
+import { isRawFile, extractRawJpeg } from './raw.js?v=38';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -497,16 +498,31 @@ function sanitizeBase(name) {
   return (name || 'photo').replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 60) || 'photo';
 }
 
+const yieldToUi = () => new Promise(resolve => setTimeout(resolve, 0));
+
 async function addFiles(fileList) {
-  const files = Array.from(fileList || []).filter(f => /image\//.test(f.type) || /\.(jpe?g|png|webp|bmp)$/i.test(f.name));
-  if (!files.length) { toast('사진 파일을 선택해 주세요.'); return; }
+  const files = Array.from(fileList || []).filter(f => /image\//.test(f.type) || /\.(jpe?g|png|webp|bmp|cr2)$/i.test(f.name));
+  if (!files.length) { toast('사진 파일을 선택해 주세요. (JPG · PNG · WEBP · CR2)'); return; }
   if (state.busy) { toast('이전 사진을 불러오는 중입니다.'); return; }
   state.busy = true;
   let firstAdded = null;
+  let failed = 0;
+  const many = files.length > 6;
 
-  for (const f of files) {
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
     try {
-      const bmp = await loadBitmap(f);
+      if (many) toast(`사진 불러오는 중… ${i + 1}/${files.length}`, 6000);
+
+      // 캐논 RAW(.CR2)는 파일 안의 가장 큰 내장 JPEG를 꺼내서 넘긴다.
+      let src = f;
+      let rawInfo = null;
+      if (isRawFile(f)) {
+        rawInfo = await extractRawJpeg(f);
+        src = rawInfo.blob;
+      }
+
+      const bmp = await loadBitmap(src);
       const w = bmp.width || bmp.naturalWidth;
       const h = bmp.height || bmp.naturalHeight;
       if (!w || !h) throw new Error('empty');
@@ -517,7 +533,9 @@ async function addFiles(fileList) {
         width: w,
         height: h,
         source: bmp,
-        url: URL.createObjectURL(f),
+        url: URL.createObjectURL(src),
+        raw: !!rawInfo,
+        rawMethod: rawInfo ? rawInfo.method : '',
         settings: newSettings(),
         stats: imageStats(bmp, 220),
         masks: { skin: null, person: null, mode: 'none' },
@@ -531,10 +549,20 @@ async function addFiles(fileList) {
       addFilmItem(item);
     } catch (e) {
       console.warn(e);
-      toast(`"${f.name}" 파일을 열 수 없습니다.`);
+      failed += 1;
+      const why = isRawFile(f) ? 'CR2 안의 사진을 읽지 못했습니다' : '파일을 열 수 없습니다';
+      toast(`"${f.name}" ${why}.`);
     }
+    // 한 장 처리할 때마다 화면에 제어를 돌려줘 수백 장을 넣어도 UI가 멈추지 않게 한다.
+    await yieldToUi();
   }
   state.busy = false;
+  if (many && state.items.length) {
+    const mine = files.length - failed;
+    toast(failed ? `${mine}장을 불러왔습니다. ${failed}장은 열지 못했습니다.` : `${mine}장을 불러왔습니다.`, 3200);
+  } else if (many) {
+    toast('사진을 불러오지 못했습니다.', 3200);
+  }
   if (firstAdded && !state.activeId) selectItem(firstAdded.id);
   else if (firstAdded && files.length) { selectItem(firstAdded.id); }
   updateMeta();
@@ -599,7 +627,7 @@ function selectItem(id) {
   updateFilmSelection();
   els.fileChip.hidden = false;
   els.fileName.textContent = item.name;
-  els.fileMeta.textContent = `${item.width} × ${item.height}`;
+  els.fileMeta.textContent = `${item.width} × ${item.height}${item.raw ? ' · RAW' : ''}`;
   syncUI();
   updateMeta();
   draw();
@@ -972,9 +1000,10 @@ function setProgress(v, text) {
 
 /* ── 레퍼런스 ────────────────────────────────────────── */
 async function setReferenceFile(file) {
-  if (!file || !/image\//.test(file.type)) { toast('이미지 파일을 선택해 주세요.'); return; }
+  const isRaw = isRawFile(file);
+  if (!file || (!isRaw && !/image\//.test(file.type))) { toast('이미지 파일을 선택해 주세요.'); return; }
   try {
-    const bmp = await loadBitmap(file);
+    const bmp = await loadBitmap(isRaw ? (await extractRawJpeg(file)).blob : file);
     const stats = imageStats(bmp, 256);
     const id = 'ref' + (++state.refSeq);
     const thumbCanvas = document.createElement('canvas');
