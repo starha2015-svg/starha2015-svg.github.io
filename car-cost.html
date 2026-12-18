@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>자동차 유지비 계산기 | 자동차세·보험·주유·정비 한 번에 (2026년)</title>
+<meta name="description" content="배기량·연식·주행거리만 넣으면 자동차세(차령 경감·1월 연납 공제까지)부터 보험료·유류비·정비·주차비까지 연간 유지비와 한 달 평균, 1km당 원가가 바로 나와요. 전기차·수소차 정액 세금도 계산. 2026년 지방세법 기준 무료.">
+<meta name="keywords" content="자동차 유지비 계산기, 자동차세 계산기, 자동차세 연납, 차령 경감, 자동차보험료, 유류비 계산, 주유비 계산기, 기름값 계산, 전기차 자동차세, 전기차 유지비, 수소차 자동차세, 1km당 주행 원가, 자동차 정비비, 주차비, 자동차세 6월 12월, 1600cc 세금">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="자취생 생활 계산기">
+<meta name="theme-color" content="#0B2545">
+<link rel="canonical" href="https://starha2015-svg.github.io/car-cost.html">
+
+<!-- 애드센스 사이트 소유 확인용 -->
+<meta name="google-adsense-account" content="ca-pub-7244796149686919">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="자취생 생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="자동차 유지비 계산기 (2026년 자동차세·보험·주유·정비)">
+<meta property="og:description" content="자동차세(연납 공제 포함) + 보험 + 기름값 + 정비 + 주차까지. 한 달에 차에 얼마 나가는지 바로 나와요.">
+<meta property="og:url" content="https://starha2015-svg.github.io/car-cost.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="자동차 유지비 계산기 (2026년)">
+<meta name="twitter:description" content="자동차세 차령 경감·1월 연납 공제부터 유류비·보험·정비·주차까지 연간·월·1km당으로.">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261218a">
+
+<!-- 애드센스 공통 스크립트 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7244796149686919" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "자동차 유지비 계산기",
+      "url": "https://starha2015-svg.github.io/car-cost.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "description": "배기량·최초 등록연도·주행거리·연비·유가와 보험료·정비비·주차비를 넣으면 2026년 지방세법 기준 자동차세(차령 경감·연납 공제 포함)와 유류비, 보험료, 정비·주차비를 합친 연간 유지비, 월 평균 유지비, 1km당 주행 원가를 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "배기량 80·140·200원 세율과 차령 경감(3년차 5% ~ 12년차 50%) 반영",
+        "전기·수소차 자동차세 연 10만 원 정액 + 지방교육세 3만 원",
+        "1월·3월·6월·9월 연납 공제(4.58%·3.77%·2.5%·1.25%)와 절약액 계산",
+        "유류비(주행거리 ÷ 연비 × 유가)와 전기차 충전비",
+        "자동차보험료·정비·소모품·주차·세차·하이패스 통합",
+        "연간·월 평균·1km당 주행 원가와 항목별 비중",
+        "월 할부금 포함/제외 토글",
+        "입력값 브라우저 자동 저장과 카톡용 결과 복사"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "계산한 자동차세가 실제 고지서와 같나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "표준세율 기준이라 거의 맞지만 딱 같지는 않아요. 지방자치단체가 조례로 표준세율의 50% 범위에서 세율을 올릴 수 있고, 지방교육세율도 조례로 조정될 수 있어요. 또 차령을 상반기 등록 기준으로 계산하고 10원 미만을 버리기 때문에 실제 고지서와 수십 원 차이가 날 수 있습니다. 확정 금액은 위택스(wetax.go.kr)나 관할 시·군·구청 고지서로 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자동차세를 1월에 연납하면 얼마나 이득인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 연납 공제 이자율은 연 5%이고, 남은 기간만큼만 곱해서 1월에는 연세액의 약 4.58%(334/365×5%)가 깎입니다. '10% 할인'이 아니라 최대 10% 범위 안에서 계산하는 방식이에요. 100만 원짜리 세금이면 4만 6천 원 정도, 25만 원이면 1만 1천 원 정도예요. 3월은 약 3.77%, 6월은 2.5%, 9월은 1.25%로 갈수록 작아지고, 지방교육세도 자동차세가 깎인 만큼 같이 줄어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전기차는 자동차세가 왜 싼가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전기차·수소차는 배기량이 없어서 '그 밖의 승용자동차'로 분류돼 비영업용은 연 10만 원 정액이에요. 여기에 자동차세액의 30%인 지방교육세 3만 원이 붙어 연 13만 원입니다. 내연기관에 있는 차령 경감(3년차부터 매년 5%, 최대 50%)이 정액에는 적용되지 않아서, 오래 탈수록 내연기관 세금이 더 많이 줄어 격차가 좁아져요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "차령 경감은 언제부터 얼마나 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "비영업용 승용자동차는 차령 3년차에 5%, 4년차에 10%처럼 매년 5%포인트씩 늘어나 12년차에 50%가 되고, 그 뒤로는 50%에서 멈춰요. 차령은 올해 연도에서 최초 등록연도를 빼고 1을 더한 값(2026년 기준)이라, 2022년에 등록한 차는 2026년에 5년차로 15% 경감입니다. 중고차도 내가 산 날이 아니라 차의 최초 등록일을 기준으로 계산해요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보험료·정비비는 어떻게 넣으면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자동차보험료는 1년치로 실제 내는 금액을 넣으면 돼요. 정비·소모품은 엔진오일, 타이어, 와이퍼, 브레이크 패드처럼 1년 동안 쓴 돈을 합쳐서 넣고, 주차비·세차비·하이패스는 한 달 기준으로 넣어 주세요. 할부금은 유지비가 아니라 차값이라서 따로 토글로 빼고 넣고를 고를 수 있게 했어요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">무료 · 회원가입 없음 · 2026년 지방세법 기준</p>
+    <h1>자동차 <span class="hl">유지비</span> 계산기</h1>
+    <p class="hero-sub">
+      차 한 대 굴리면 한 달에 얼마 나가는지, 막상 계산해 본 적은 없죠.
+      <b>배기량이랑 주행거리만 넣으면 바로 나와요.</b>
+      자동차세(6·12월, 1월 연납 공제까지)부터 보험·기름값·정비·주차까지 한 번에.
+      전기차·수소차도 돼요.
+    </p>
+    <div class="hero-meta">
+      <span>자동차세 연납 공제</span>
+      <span>연·월·1km당 원가</span>
+      <span>전기차 정액 세금</span>
+    </div>
+
+    <nav class="toolnav on-dark" aria-label="계산기 도구 이동">
+      <span class="tn-label">계산기</span>
+      <a href="./">월세·전세 실부담</a>
+      <a href="weekly-allowance.html">알바 주휴수당</a>
+      <a href="severance-unemployment.html">퇴직금·실업급여</a>
+      <a href="savings-youth.html">청년 적금</a>
+      <a href="utility-split.html">관리비·공과금 N빵</a>
+      <a href="used-trade-check.html">중고거래 사기 진단</a>
+      <a href="year-end-tax.html">연말정산 계산기</a>
+      <a href="electric-bill.html">전기요금 계산기</a>
+      <a href="car-cost.html" aria-current="page">자동차 유지비</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap toolbar">
+  <div class="preset-bar">
+    <span class="pb-label">빠른 상황</span>
+    <button type="button" class="chip" data-preset="light">경차 실속형</button>
+    <button type="button" class="chip" data-preset="junior">준중형 사회초년생</button>
+    <button type="button" class="chip" data-preset="mid">중형·SUV</button>
+    <span class="pb-hint">예시를 누르면 값이 채워져요. 내 차 숫자로 바꿔 보세요. 다 지우려면 맨 아래 ‘입력값 초기화’를 누르면 돼요.</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- [애드센스] 도메인 확정 후 이 위치에 상단 광고 단위 코드 삽입 -->
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <div class="grid">
+
+    <div class="col-inputs">
+
+      <!-- ===================== 1. 내 차 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="n">1</span> 내 차</h2>
+          <span class="card-hint">세금은 배기량·연식</span>
+        </div>
+
+        <div class="radios" role="radiogroup" aria-label="차종 구분">
+          <label class="radio">
+            <input type="radio" name="c-type" data-ftype value="gas" checked>
+            <span class="radio-main">내연기관
+              <span class="radio-sub">휘발유·경유·LPG·하이브리드 · 배기량으로 세금 계산</span>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="c-type" data-ftype value="ev">
+            <span class="radio-main">전기·수소차
+              <span class="radio-sub">배기량 없음 · 자동차세 연 10만 원 정액(차령 경감 없음)</span>
+            </span>
+          </label>
+        </div>
+
+        <div id="gas-fields">
+          <label class="field mt-14">
+            <span class="field-label">연료</span>
+            <select class="sel" id="c-fuel" aria-label="연료 종류">
+              <option value="gasoline">휘발유(가솔린)</option>
+              <option value="diesel">경유</option>
+              <option value="lpg">LPG</option>
+              <option value="hybrid">하이브리드(휘발유)</option>
+            </select>
+          </label>
+
+          <div class="mt-14">
+            <label class="field">
+              <span class="field-label">배기량</span>
+              <span class="input-wrap">
+                <input id="c-cc" type="text" inputmode="numeric" autocomplete="off" value="1,598" aria-label="배기량(cc)">
+                <span class="unit">cc</span>
+              </span>
+            </label>
+            <div class="chips" role="group" aria-label="배기량 빠른 선택">
+              <button type="button" class="chip" data-cc="998">998cc 경차</button>
+              <button type="button" class="chip" data-cc="1598">1,598cc 준중형</button>
+              <button type="button" class="chip" data-cc="1999">1,999cc 중형</button>
+              <button type="button" class="chip" data-cc="2497">2,497cc 준대형</button>
+            </div>
+          </div>
+          <p class="card-hint mt-10">cc당 1,000cc 이하 80원 · 1,600cc 이하 140원 · 1,600cc 초과 200원(비영업용 승용). 1,600cc를 넘으면 단가가 확 올라요.</p>
+        </div>
+
+        <div id="ev-fields" hidden>
+          <p class="card-hint mt-14">
+            전기·수소차는 배기량이 없어서 <b>자동차세 연 100,000원 정액</b>에 지방교육세 30%(30,000원)가 붙어 <b>연 130,000원</b>이에요.
+            차령이 아무리 오래돼도 깎이지 않아요.
+          </p>
+        </div>
+
+        <label class="field mt-14">
+          <span class="field-label">최초 등록연도 <span class="tag">연식</span></span>
+          <select class="sel" id="c-year" aria-label="최초 등록연도">
+            <option value="2026">2026년</option>
+            <option value="2025">2025년</option>
+            <option value="2024">2024년</option>
+            <option value="2023">2023년</option>
+            <option value="2022" selected>2022년</option>
+            <option value="2021">2021년</option>
+            <option value="2020">2020년</option>
+            <option value="2019">2019년</option>
+            <option value="2018">2018년</option>
+            <option value="2017">2017년</option>
+            <option value="2016">2016년</option>
+            <option value="2015">2015년</option>
+            <option value="2014">2014년</option>
+            <option value="2013">2013년 이전</option>
+          </select>
+        </label>
+        <p class="card-hint mt-10">중고차도 내가 산 날이 아니라 차의 최초 등록일 기준이에요. 2013년 이전은 모두 50% 경감으로 계산해요.</p>
+
+        <div class="appl-box is-zero" id="age-box">
+          <div class="ab-top"><span class="ab-lbl">차령·경감</span><span class="ab-val">-</span></div>
+          <p class="ab-sub">배기량과 연식을 넣으면 차령과 경감률을 계산해요.</p>
+        </div>
+      </section>
+
+      <!-- ===================== 2. 자동차세 납부 방식 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="n">2</span> 자동차세 납부 방식</h2>
+          <span class="card-hint">1월이 제일 큼</span>
+        </div>
+
+        <div class="radios" role="radiogroup" aria-label="자동차세 납부 방식">
+          <label class="radio">
+            <input type="radio" name="c-pay" data-pay value="regular" checked>
+            <span class="radio-main">정기 납부 (6월·12월)
+              <span class="radio-sub">연세액을 반씩, 공제 없음</span>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="c-pay" data-pay value="jan">
+            <span class="radio-main">1월 연납
+              <span class="radio-sub">약 4.58% 공제 · 1월 16~31일 신청</span>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="c-pay" data-pay value="mar">
+            <span class="radio-main">3월 연납
+              <span class="radio-sub">약 3.77% 공제 · 3월 16~31일 신청</span>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="c-pay" data-pay value="jun">
+            <span class="radio-main">6월 연납
+              <span class="radio-sub">약 2.5% 공제 · 6월 16~30일 신청</span>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="c-pay" data-pay value="sep">
+            <span class="radio-main">9월 연납
+              <span class="radio-sub">약 1.25% 공제 · 9월 16~30일 신청</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="appl-box mt-14" id="tax-box">
+          <div class="ab-top"><span class="ab-lbl">자동차세 연세액</span><span class="ab-val" id="tax-annual">0원</span></div>
+          <p class="ab-sub" id="tax-sub">배기량과 연식을 넣으면 세금이 나와요.</p>
+        </div>
+      </section>
+
+      <!-- ===================== 3. 주행·유류비 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="n">3</span> 주행·유류비</h2>
+          <span class="card-hint">주행거리·연비·유가</span>
+        </div>
+
+        <div class="row-between">
+          <span class="field-label" style="margin:0">주행거리 입력</span>
+          <div class="seg" role="group" aria-label="주행거리 입력 방식">
+            <button type="button" class="seg-btn is-on" data-milemode="year">연간</button>
+            <button type="button" class="seg-btn" data-milemode="month">월</button>
+          </div>
+        </div>
+
+        <label class="field mt-10">
+          <span class="field-label" id="km-label">1년 주행거리</span>
+          <span class="input-wrap">
+            <input id="c-km" type="text" inputmode="numeric" autocomplete="off" value="12,000" aria-label="주행거리(km)">
+            <span class="unit">km</span>
+          </span>
+        </label>
+        <div class="chips" role="group" aria-label="연간 주행거리 빠른 선택">
+          <button type="button" class="chip" data-km="8000">연 8,000km</button>
+          <button type="button" class="chip" data-km="12000">연 12,000km</button>
+          <button type="button" class="chip" data-km="15000">연 15,000km</button>
+          <button type="button" class="chip" data-km="20000">연 20,000km</button>
+        </div>
+
+        <div class="appl-grid mt-14">
+          <label class="field">
+            <span class="field-label">복합 연비</span>
+            <span class="input-wrap">
+              <input id="c-eff" type="text" inputmode="decimal" autocomplete="off" value="13" aria-label="복합 연비">
+              <span class="unit w" id="eff-unit">km/L</span>
+            </span>
+          </label>
+          <label class="field">
+            <span class="field-label">유가·충전 단가</span>
+            <span class="input-wrap">
+              <input id="c-price" type="text" inputmode="numeric" autocomplete="off" value="1,820" aria-label="유가 또는 충전 단가">
+              <span class="unit w" id="price-unit">원/L</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="chips" id="price-chips-gas" role="group" aria-label="유가 빠른 선택">
+          <button type="button" class="chip" data-price="1780">휘발유 1,780원</button>
+          <button type="button" class="chip" data-price="1820">전국 평균 1,820원</button>
+          <button type="button" class="chip" data-price="1950">비싼 편 1,950원</button>
+        </div>
+        <div class="chips" id="price-chips-ev" role="group" aria-label="충전 단가 빠른 선택" hidden>
+          <button type="button" class="chip" data-price="295">완속 295원</button>
+          <button type="button" class="chip" data-price="326">급속 326원</button>
+          <button type="button" class="chip" data-price="393">초급속 393원</button>
+        </div>
+        <p class="card-hint mt-10">
+          2026년 12월 17일 오피넷 전국 평균은 휘발유 1,821.9원/L, 경유 1,813.8원/L, LPG 1,178원/L예요.
+          전기차 공공 충전은 2026년 8월부터 완속 295.0원, 급속 325.6~348.4원, 초급속 393.1원/kWh예요.
+        </p>
+
+        <div class="appl-box" id="fuel-box">
+          <div class="ab-top"><span class="ab-lbl">1년 유류비</span><span class="ab-val" id="fuel-annual">0원</span></div>
+          <p class="ab-sub" id="fuel-sub">-</p>
+        </div>
+      </section>
+
+      <!-- ===================== 4. 고정·변동 유지비 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="n">4</span> 보험·정비·주차</h2>
+          <span class="card-hint">1년·한 달 기준</span>
+        </div>
+
+        <div class="appl-grid">
+          <div>
+            <label class="field">
+              <span class="field-label">자동차보험료 <span class="tag">1년</span></span>
+              <span class="input-wrap">
+                <input id="c-ins" type="text" inputmode="numeric" autocomplete="off" value="850,000" aria-label="연간 자동차보험료(원)">
+                <span class="unit">원</span>
+              </span>
+            </label>
+            <div class="chips" role="group" aria-label="보험료 빠른 선택">
+              <button type="button" class="chip" data-ins="550000">55만</button>
+              <button type="button" class="chip" data-ins="850000">85만</button>
+              <button type="button" class="chip" data-ins="1000000">100만</button>
+            </div>
+          </div>
+          <div>
+            <label class="field">
+              <span class="field-label">정비·소모품 <span class="tag">1년</span></span>
+              <span class="input-wrap">
+                <input id="c-repair" type="text" inputmode="numeric" autocomplete="off" value="400,000" aria-label="연간 정비·소모품비(원)">
+                <span class="unit">원</span>
+              </span>
+            </label>
+            <div class="chips" role="group" aria-label="정비비 빠른 선택">
+              <button type="button" class="chip" data-repair="300000">30만</button>
+              <button type="button" class="chip" data-repair="400000">40만</button>
+              <button type="button" class="chip" data-repair="500000">50만</button>
+            </div>
+          </div>
+        </div>
+        <p class="card-hint mt-10">엔진오일·타이어·와이퍼·브레이크 패드처럼 1년에 쓴 돈을 합쳐서 넣으면 돼요.</p>
+
+        <div class="appl-grid mt-14">
+          <div>
+            <label class="field">
+              <span class="field-label">주차비 <span class="tag">1달</span></span>
+              <span class="input-wrap">
+                <input id="c-parking" type="text" inputmode="numeric" autocomplete="off" value="50,000" aria-label="월 주차비(원)">
+                <span class="unit">원</span>
+              </span>
+            </label>
+            <div class="chips" role="group" aria-label="주차비 빠른 선택">
+              <button type="button" class="chip" data-parking="0">0원</button>
+              <button type="button" class="chip" data-parking="50000">5만</button>
+              <button type="button" class="chip" data-parking="100000">10만</button>
+            </div>
+          </div>
+          <label class="field">
+            <span class="field-label">세차·하이패스 등 <span class="tag">1달</span></span>
+            <span class="input-wrap">
+              <input id="c-misc" type="text" inputmode="numeric" autocomplete="off" value="30,000" aria-label="월 세차·하이패스 등 기타 유지비(원)">
+              <span class="unit">원</span>
+            </span>
+          </label>
+        </div>
+        <p class="card-hint mt-10">세차, 통행료, 소소한 용품까지 한 달에 쓰는 금액이에요. 없으면 0원으로.</p>
+
+        <div class="switch-row mt-14">
+          <span class="switch-text">
+            할부금 같이 보기
+            <span class="switch-desc">유지비랑 차값(할부)을 따로 보고 싶으면 꺼 두세요</span>
+          </span>
+          <label class="switch">
+            <input type="checkbox" id="c-loan-on" aria-label="월 할부금 포함">
+            <span></span>
+          </label>
+        </div>
+
+        <label class="field" id="loan-field" hidden>
+          <span class="field-label">월 할부금 <span class="tag">예시</span></span>
+          <span class="input-wrap">
+            <input id="c-loan" type="text" inputmode="numeric" autocomplete="off" value="300,000" aria-label="월 할부금(원)">
+            <span class="unit">원</span>
+          </span>
+        </label>
+
+        <div class="appl-box" id="fixed-box">
+          <div class="ab-top"><span class="ab-lbl">1년 고정·변동비</span><span class="ab-val" id="fixed-annual">0원</span></div>
+          <p class="ab-sub" id="fixed-sub">-</p>
+        </div>
+      </section>
+
+      <div class="reset-row">
+        <button type="button" class="link-btn" data-reset>입력값 초기화</button>
+      </div>
+
+    </div><!-- /col-inputs -->
+
+    <div class="col-result">
+
+      <!-- ===================== 결과 ===================== -->
+      <section class="card result" aria-live="polite">
+        <div class="result-top">
+          <p class="result-eyebrow">한 달 평균 유지비</p>
+          <span class="v-badge lv-safe" id="pay-badge">할부 제외</span>
+        </div>
+
+        <p class="big"><span class="money-val" id="month-val">0</span><span class="big-unit">원</span></p>
+        <p class="result-exact" id="month-exact">값을 넣으면 바로 계산돼요.</p>
+
+        <div class="tax-compare">
+          <div class="tc-row">
+            <span class="tc-lbl">유지비만 <span id="pure-lbl">-</span></span>
+            <span class="tc-val" id="tc-pure">0원</span>
+            <span class="tc-track"><span class="tc-fill now" id="bar-pure"></span></span>
+          </div>
+          <div class="tc-row">
+            <span class="tc-lbl">할부 포함 <span id="loan-lbl">-</span></span>
+            <span class="tc-val" id="tc-loan">0원</span>
+            <span class="tc-track"><span class="tc-fill paid" id="bar-loan"></span></span>
+          </div>
+        </div>
+
+        <p class="verdict-line-dark" id="verdict">값을 넣으면 예상 유지비가 나와요.<span class="vd-sub">2026년 지방세법 표준세율 기준이에요.</span></p>
+        <p class="appl-diff" id="prepay-line">자동차세 납부 방식을 고르면 연납으로 아끼는 금액도 같이 보여줘요.</p>
+
+        <button type="button" class="btn btn-copy" data-copy>
+          <span aria-hidden="true">📋</span> 결과 복사하기
+        </button>
+      </section>
+
+      <!-- ===================== 비중 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">유지비 비중</h2>
+          <span class="card-hint">1년 기준</span>
+        </div>
+
+        <div class="bar" id="cost-bar" role="img" aria-label="유류비·보험료·자동차세·기타 비율">
+          <div class="bar-seg fuel" id="bar-fuel" style="width:25%"></div>
+          <div class="bar-seg ins" id="bar-ins" style="width:25%"></div>
+          <div class="bar-seg tax" id="bar-tax" style="width:25%"></div>
+          <div class="bar-seg etc" id="bar-etc" style="width:25%"></div>
+        </div>
+
+        <div class="legend">
+          <div class="legend-row">
+            <span class="dot fuel"></span><span class="lbl">유류비</span>
+            <span class="val" id="leg-fuel">0원</span><span class="pct" id="leg-fuel-pct">0%</span>
+          </div>
+          <div class="legend-row">
+            <span class="dot ins"></span><span class="lbl">보험료</span>
+            <span class="val" id="leg-ins">0원</span><span class="pct" id="leg-ins-pct">0%</span>
+          </div>
+          <div class="legend-row">
+            <span class="dot tax"></span><span class="lbl">자동차세</span>
+            <span class="val" id="leg-tax">0원</span><span class="pct" id="leg-tax-pct">0%</span>
+          </div>
+          <div class="legend-row">
+            <span class="dot etc"></span><span class="lbl">정비·주차·기타</span>
+            <span class="val" id="leg-etc">0원</span><span class="pct" id="leg-etc-pct">0%</span>
+          </div>
+        </div>
+        <p class="card-hint mt-10">할부금은 차값이라서 비중에서는 뺐어요. 유지비만 비교한 값이에요.</p>
+      </section>
+
+      <!-- ===================== 팁 ===================== -->
+      <section class="card" id="boost">
+        <div class="card-head">
+          <h2 class="card-title">지금 내 숫자로 보는 팁</h2>
+          <span class="card-hint">입력 즉시 반영</span>
+        </div>
+        <ul class="boost-list" id="boost-list"></ul>
+      </section>
+
+      <!-- ===================== 내역 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">1년 유지비 내역</h2>
+          <span class="card-hint">2026년 기준</span>
+        </div>
+        <ul class="kv" id="breakdown"></ul>
+        <p class="card-hint mt-10" id="breakdown-note"></p>
+      </section>
+
+    </div><!-- /col-result -->
+  </div>
+
+  <!-- [애드센스] 도메인 확정 후 이 위치에 본문 중간 광고 단위 코드 삽입 -->
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <!-- ---------------- 계산 순서 ---------------- -->
+  <section class="section" id="flow">
+    <h2 class="section-title">유지비는 이렇게 계산했어요</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><b>자동차세</b> — 배기량 × cc당 세액을 구하고, 차령이 3년 이상이면 5%씩(최대 50%) 깎아요. 여기에 지방교육세 30%를 더하면 1년 세금이에요.</li>
+        <li><b>연납 공제</b> — 1월에 한 번에 내면 남은 기간만큼의 이자(연 5%)를 빼 줘요. 1월이 4.58%로 제일 크고, 9월은 1.25%까지 줄어요.</li>
+        <li><b>유류비</b> — 1년 주행거리를 연비로 나눈 다음 유가를 곱해요. 전기차는 연비를 km/kWh로, 단가를 원/kWh로 넣으면 그대로 계산돼요.</li>
+        <li><b>고정비</b> — 자동차보험료(1년) + 정비·소모품(1년) + 주차비·세차·하이패스(월 × 12)를 더해요.</li>
+        <li><b>합치기</b> — 다 더한 금액을 12로 나누면 한 달 평균, 주행거리로 나누면 1km당 원가예요.</li>
+        <li><b>할부</b> — 할부금은 유지비가 아니라 차값이라서 기본은 빼고, 토글을 켜면 월 지출에 같이 넣어요.</li>
+      </ol>
+      <div class="note">
+        <b>1,600cc가 진짜 경계예요</b> — 1,598cc는 cc당 140원이라 신차 기준 연 22만 원대지만, 1,999cc는 cc당 200원이라 연 40만 원 가까이 돼요. 배기량 2cc 차이로 세금이 1.8배 벌어지는 구간이라, 중고차 고를 때 1,600cc 초과인지 꼭 확인하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- 계산 기준 안내 ---------------- -->
+  <section class="section" id="basis">
+    <h2 class="section-title">계산 기준 안내</h2>
+    <div class="card">
+      <ul class="basis-list">
+        <li>
+          <b>적용 기준</b> — 「지방세법」 제127조(세율)·제128조(납기와 연납)·제151조(지방교육세), 같은 법 시행령 제125조 제6항(연납 공제 이자율 연 5%)의 2026년 현행 조문과 표준세율을 기준으로 했어요.
+        </li>
+        <li>
+          <b>배기량 세율(비영업용 승용)</b> — 1,000cc 이하 cc당 80원, 1,600cc 이하 140원, 1,600cc 초과 200원이에요.
+          <span class="f">자동차세 = 배기량 × cc당 세액 × (1 − 차령 경감률)</span>
+        </li>
+        <li>
+          <b>차령 경감</b> — 3년차 5%, 4년차 10%처럼 매년 5%포인트씩 늘어 12년차에 50%가 되고, 그 뒤로는 50%로 멈춰요. 차령은 상반기 등록 기준으로 <b>2026 − 최초 등록연도 + 1</b>로 계산했어요. 하반기에 등록한 차는 실제보다 1년 적게 잡힐 수 있어요.
+        </li>
+        <li>
+          <b>전기·수소차</b> — 배기량이 없어 '그 밖의 승용자동차'로 분류돼 비영업용은 연 100,000원 정액이에요. 차령 경감은 적용되지 않고, 지방교육세 30%(30,000원)를 더해 연 130,000원이에요.
+        </li>
+        <li>
+          <b>지방교육세</b> — 자동차세액의 30%예요. 연납으로 자동차세가 깎이면 교육세도 깎인 자동차세의 30%로 같이 줄어요.
+        </li>
+        <li>
+          <b>연납 공제</b> — 1월 334/365 × 5%(약 4.58%), 3월 275/365 × 5%(약 3.77%), 6월 제2기분 × 5%(연세액의 약 2.5%), 9월 제2기분 × 92/184 × 5%(약 1.25%)예요. 법에서 정한 상한은 10%지만 실제 공제는 이 계산식으로 정해져요.
+        </li>
+        <li>
+          <b>유류비</b> — 1년 주행거리 ÷ 연비 × 유가(충전 단가)예요. 전기차는 연비를 km/kWh, 단가를 원/kWh로 넣으면 되고, 수소차는 km/kg·원/kg으로 넣어도 계산 방식은 같아요.
+          <span class="f">유류비 = 주행거리(km) ÷ 연비(km/L) × 유가(원/L)</span>
+        </li>
+        <li>
+          <b>합계·월 평균·1km당</b> — 유류비 + 자동차세(연납 반영) + 보험료 + 정비·소모품 + 주차비 × 12 + 세차·기타 × 12를 더해요. 월 평균은 12로, 1km당 원가는 주행거리로 나눈 값이에요. 할부금은 토글을 켰을 때만 더해요.
+          <span class="f">월 평균 = 1년 합계 ÷ 12 · 1km당 = 1년 합계 ÷ 연간 주행거리</span>
+        </li>
+        <li>
+          <b>끝전 처리</b> — 자동차세 본세·지방교육세·연납 공제액은 10원 미만을 버렸어요. 기분별 금액은 연세액의 절반에서 다시 10원 미만을 버려서, 6월·12월 금액을 합치면 연세액보다 10원 적을 수 있어요.
+        </li>
+      </ul>
+      <div class="note">
+        <b>반영하지 않은 것</b> — 자동차보험 할인·할증(마일리지 특약, 무사고 할인), 보험료 분납 수수료, 감가상각·취득세, 통행료 실제 사용액, 주차 위반 과태료, 자동차세 조례 가감(표준세율의 ±50%), 연식 변경에 따른 다음 해 세금, 연납 후 차를 팔거나 폐차할 때의 환급, 자동차 검사비, 정비 예방 정비 비용이에요. 이 계산기는 예상 금액을 잡는 참고용이고, 확정 세액은 위택스(wetax.go.kr)나 관할 시·군·구청 고지서에서 확인하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- FAQ ---------------- -->
+  <section class="section" id="faq">
+    <h2 class="section-title">자동차 유지비 FAQ</h2>
+    <div class="faq">
+      <details class="qa" open>
+        <summary>계산한 자동차세가 실제 고지서와 같나요?</summary>
+        <div class="qa-body">
+          표준세율 기준이라 거의 맞지만 딱 같지는 않아요. 지방자치단체가 <b>조례로 표준세율의 50% 범위에서 세율을 올릴 수 있고</b>, 지방교육세율도 조례로 조정될 수 있어요.<br>
+          또 차령을 상반기 등록 기준으로 계산하고 10원 미만을 버리기 때문에 실제 고지서와 수십 원 차이가 날 수 있어요. 확정 금액은 위택스(wetax.go.kr)나 관할 시·군·구청 고지서로 확인하세요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>자동차세를 1월에 연납하면 얼마나 이득인가요?</summary>
+        <div class="qa-body">
+          2026년 연납 공제 이자율은 연 5%이고, 남은 기간만큼만 곱해서 1월에는 연세액의 <b>약 4.58%</b>(334/365 × 5%)가 깎여요. '10% 할인'이 아니라 최대 10% 범위 안에서 계산하는 방식이에요.<br>
+          100만 원짜리 세금이면 4만 6천 원 정도, 25만 원이면 1만 1천 원 정도예요. 3월은 약 3.77%, 6월은 2.5%, 9월은 1.25%로 갈수록 작아지고, 지방교육세도 자동차세가 깎인 만큼 같이 줄어요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>전기차는 자동차세가 왜 싼가요?</summary>
+        <div class="qa-body">
+          전기차·수소차는 배기량이 없어서 '그 밖의 승용자동차'로 분류돼 비영업용은 <b>연 10만 원 정액</b>이에요. 여기에 자동차세액의 30%인 지방교육세 3만 원이 붙어 연 13만 원이에요.<br>
+          내연기관에 있는 차령 경감(3년차부터 매년 5%, 최대 50%)이 정액에는 적용되지 않아서, 오래 탈수록 내연기관 세금이 더 많이 줄어 격차가 좁아져요. 경차(998cc)는 신차 때도 연 10만 원대라 전기차보다 쌀 수 있어요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>차령 경감은 언제부터 얼마나 되나요?</summary>
+        <div class="qa-body">
+          비영업용 승용자동차는 차령 3년차에 5%, 4년차에 10%처럼 매년 5%포인트씩 늘어나 12년차에 50%가 되고, 그 뒤로는 50%에서 멈춰요.<br>
+          차령은 올해 연도에서 최초 등록연도를 빼고 1을 더한 값(2026년 기준)이라, 2022년에 등록한 차는 2026년에 5년차로 15% 경감이에요. <b>중고차도 내가 산 날이 아니라 차의 최초 등록일</b>을 기준으로 계산해요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>보험료·정비비는 어떻게 넣으면 되나요?</summary>
+        <div class="qa-body">
+          자동차보험료는 <b>1년치로 실제 내는 금액</b>을 넣으면 돼요. 정비·소모품은 엔진오일, 타이어, 와이퍼, 브레이크 패드처럼 1년 동안 쓴 돈을 합쳐서 넣고, 주차비·세차비·하이패스는 한 달 기준으로 넣어 주세요.<br>
+          할부금은 유지비가 아니라 차값이라서 따로 토글로 빼고 넣고를 고를 수 있게 했어요. 순수 유지비와 실제 월 지출을 나눠서 보려고요.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ---------------- 팁 ---------------- -->
+  <section class="section" id="tips">
+    <h2 class="section-title">유지비 아끼는 현실 팁 4가지</h2>
+    <div class="tips">
+      <div class="tip">
+        <h4><span class="ic">1</span> 자동차세는 1월에 연납</h4>
+        <p>위택스나 서울이택스에서 1월 16~31일에 신청하면 연세액의 4.58%를 깎아 줘요. 30만 원이면 1만 4천 원, 10년이면 14만 원이라 신청 안 하면 그냥 버리는 돈이에요. 6월·12월에 반씩 내는 게 부담스러울 때도 한 번에 정리돼요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">2</span> 1,600cc 경계를 확인</h4>
+        <p>1,598cc는 cc당 140원, 1,999cc는 200원이에요. 배기량 400cc 차이로 세금이 18만 원 가까이 벌어져요. 중고차 살 때 1,600cc 이하인지, 12년 넘은 차라 경감이 50%인지 같이 보면 1년에 몇만 원이 갈려요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">3</span> 유류비는 연비에서 갈려요</h4>
+        <p>연 1만 2천km를 탄다면 연비 13km/L와 15km/L의 기름값 차이는 1년에 20만 원 넘어요. 급출발·급가속 줄이고, 타이어 공기압을 1~2개월마다 맞추고, 트렁크 짐을 비우는 것만으로도 5~10%는 줄어요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">4</span> 보험은 마일리지 특약부터</h4>
+        <p>1년에 1만 5천km 이하로 타면 주행거리 마일리지 특약으로 보험료를 돌려받는 상품이 많아요. 가입할 때 주행거리를 대략이라도 알려주고, 만기 전에 실제 주행거리로 정산하면 몇만 원이 돌아와요.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <nav class="toolnav in-footer" aria-label="계산기 도구 이동">
+      <span class="tn-label">계산기</span>
+      <a href="./">월세·전세 실부담</a>
+      <a href="weekly-allowance.html">알바 주휴수당</a>
+      <a href="severance-unemployment.html">퇴직금·실업급여</a>
+      <a href="savings-youth.html">청년 적금</a>
+      <a href="utility-split.html">관리비·공과금 N빵</a>
+      <a href="used-trade-check.html">중고거래 사기 진단</a>
+      <a href="year-end-tax.html">연말정산 계산기</a>
+      <a href="electric-bill.html">전기요금 계산기</a>
+      <a href="car-cost.html" aria-current="page">자동차 유지비</a>
+    </nav>
+    <div class="fnav">
+      <a href="#basis">계산 기준</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#flow">계산 순서</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+    <p>
+      이 계산기는 2026년 현행 지방세법 표준세율과 2026년 12월 17일 오피넷 전국 평균 유가를 기준으로 예상 유지비를 계산하는 참고용 도구예요.
+      지자체 조례, 보험 할인·할증, 실제 정비 내역에 따라 달라질 수 있으니 확정 세액은 위택스(wetax.go.kr)와 고지서로 확인하세요.
+    </p>
+    <p style="margin-top:8px">최종 업데이트 2026-12-18 · 지방세법 제127조·제128조·제151조 기준 · 오피넷 2026-12-17 전국 평균 유가</p>
+  </footer>
+</main>
+
+<div class="stickybar" id="stickybar">
+  <div>
+    <span class="sb-label" id="sb-label">월 유지비</span>
+    <span class="sb-val"><span id="sb-val">0</span><span class="u">원</span></span>
+    <span class="sb-level" id="sb-level">1km당 -</span>
+  </div>
+  <button type="button" data-copy>결과 복사</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/carcost.js?v=20261218a"></script>
+</body>
+</html>

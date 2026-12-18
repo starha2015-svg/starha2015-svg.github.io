@@ -1584,3 +1584,19 @@ select.sel:focus {
 
 .appl-grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
 @media (max-width: 420px) { .appl-grid { grid-template-columns: 1fr; } }
+
+/* ---------------- 자동차 유지비 계산기 (car-cost) ---------------- */
+
+.bar-seg.fuel { background: #0B2545; }
+.bar-seg.ins  { background: #6C8FB4; }
+.bar-seg.tax  { background: #0FC7A6; }
+.bar-seg.etc  { background: #F2B84B; }
+
+.legend-row .dot.fuel { background: #0B2545; }
+.legend-row .dot.ins  { background: #6C8FB4; }
+.legend-row .dot.tax  { background: #0FC7A6; }
+.legend-row .dot.etc  { background: #F2B84B; }
+
+/* 단위가 긴 칸(원/kWh)은 글자를 줄이고 오른쪽 여백을 넓힘 */
+.input-wrap .unit.w { font-size: 12px; letter-spacing: -0.02em; }
+.input-wrap:has(.unit.w) input { padding-right: 64px; }

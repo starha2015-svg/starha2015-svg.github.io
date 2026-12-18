@@ -4,7 +4,7 @@
 
   <url>
     <loc>https://starha2015-svg.github.io/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -58,9 +58,17 @@
     <priority>0.9</priority>
   </url>
 
+
+  <url>
+    <loc>https://starha2015-svg.github.io/car-cost.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
   <url>
     <loc>https://starha2015-svg.github.io/privacy.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
