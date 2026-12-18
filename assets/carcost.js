@@ -209,7 +209,8 @@
     var t = r.t;
 
     /* 결과 카드 */
-    setText('month-val', numStr(r.month, 0));
+    var shownMonth = state.loanOn ? r.monthWithLoan : r.month;
+    setText('month-val', numStr(shownMonth, 0));
 
     var badge = $('pay-badge');
     if (badge) {
@@ -221,7 +222,8 @@
     var exact = '유류비 월 ' + won(r.o.cost / 12)
       + ' · 세금 월 ' + won(t.payable / 12)
       + ' · 보험 월 ' + won(state.ins / 12)
-      + ' · 정비·주차 월 ' + won((state.repair + r.park + r.misc) / 12);
+      + ' · 정비·주차 월 ' + won((state.repair + r.park + r.misc) / 12)
+      + (state.loanOn ? ' · 할부 월 ' + won(state.loan) : '');
     setText('month-exact', exact);
 
     setText('pure-lbl', won(r.month));
@@ -255,7 +257,7 @@
     }
 
     /* 모바일 하단 바 */
-    setText('sb-val', numStr(r.month, 0));
+    setText('sb-val', numStr(shownMonth, 0));
     setText('sb-level', '1km당 ' + won(r.perKm));
 
     renderAgeBox(t);
