@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>배달·대리운전 순수익 계산기 | 수수료·유류비·보험·3.3% 세금 빼고 실수령 (2026년)</title>
+<meta name="description" content="하루 매출과 주 근무일수, 플랫폼 수수료, 3.3% 원천징수, 유류비·복귀 교통비·보험·정비·프로그램비를 넣으면 대리운전·배달 기사의 월 순수익과 일 순수익, 실질 시급, 손익분기 하루 매출이 바로 나와요. 2026년 기준 무료.">
+<meta name="keywords" content="배달 수익 계산기, 대리운전 수익 계산기, 대리운전 순수익, 배달 순수익, 배달 라이더 시급, 배달 부업 수익, 대리운전 부업, 3.3% 원천징수, 플랫폼 수수료, 유류비 계산, 복귀 교통비, 오토바이 유류비, 유상운송 보험, 손익분기 매출, 실수령액 계산기, 배달대행 수수료, 카카오T 대리 수수료">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="자취생 생활 계산기">
+<meta name="theme-color" content="#0B2545">
+<link rel="canonical" href="https://starha2015-svg.github.io/driver-profit.html">
+
+<!-- 애드센스 사이트 소유 확인용 -->
+<meta name="google-adsense-account" content="ca-pub-7244796149686919">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="자취생 생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="배달·대리운전 순수익 계산기 (수수료·유류비·보험·3.3% 세금)">
+<meta property="og:description" content="하루 매출에서 수수료·3.3% 원천징수·기름값·복귀비·보험·정비를 빼면 한 달에 진짜 얼마 남는지 바로 계산해요.">
+<meta property="og:url" content="https://starha2015-svg.github.io/driver-profit.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="배달·대리운전 순수익 계산기 (2026년)">
+<meta name="twitter:description" content="수수료·세금·유류비·복귀 교통비·보험·정비까지 빼고 월 순수익·실질 시급·손익분기를 한 번에.">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261222a">
+
+<!-- 애드센스 공통 스크립트 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7244796149686919" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "배달·대리운전 순수익 계산기",
+      "url": "https://starha2015-svg.github.io/driver-profit.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "description": "하루 매출·주 근무일수·플랫폼 수수료율·원천징수 세율(3.3%)·주행거리·연비·유가·복귀 교통비·식대·월 보험료·정비비·프로그램 이용료를 입력하면 대리운전·배달 기사의 월 순수익, 일 순수익, 실질 시급, 실수령률, 손익분기 하루 매출을 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "대리운전·배달·직접 입력 근무 모드와 빠른 프리셋 3종(대리운전 부업·배달·전업 드라이버)",
+        "일 매출·월 매출·콜 수 × 평균 단가 3가지 매출 입력 방식",
+        "주 근무일수 칩과 월 환산(주 × 4.345주 또는 월 일수 직접)",
+        "플랫폼 수수료율(0·10·15·20% 칩 + 직접 입력)과 3.3% 사업소득 원천징수 적용·미적용·직접 입력",
+        "유류비(주행거리 ÷ 연비 × 유가, 2026-12-21 오피넷 평균)·복귀 교통비·식대 같은 하루 변동비",
+        "월 보험료·정비·감가·프로그램 이용료 같은 월 고정비",
+        "월 순수익·일 순수익·실질 시급·실수령률·손익분기 하루 매출·항목별 차감 비중",
+        "입력값 브라우저 자동 저장과 카톡용 결과 복사"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "3.3% 원천징수는 매출 전체에서 떼나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 플랫폼·업체 수수료를 뗀 정산 지급액에서 3.3%를 떼는 것으로 계산해요. 대리운전·배달 라이더는 인적용역 사업소득으로 분류돼 정산금에서 소득세 3%와 지방소득세 0.3%를 원천징수하는 구조가 일반적이에요. 다만 업체마다 총매출 기준으로 떼는 곳도 있으니 정산서에서 기준 금액을 꼭 확인하세요. 3.3%는 미리 낸 세금이라 다음 해 5월 종합소득세 신고에서 경비와 공제를 반영해 환급되거나 추가로 낼 수 있어요. 2027년 1월 1일 이후 지급분부터 인적용역 원천징수 세율은 소득세 2%·지방소득세 포함 2.2%로 내려갈 예정이에요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수수료율은 몇 퍼센트를 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정산서에 찍힌 실제 비율을 넣는 게 가장 정확해요. 대리운전은 카카오T 대리 같은 플랫폼형이 콜 요금의 20% 안팎, 콜센터형 구업체는 보험료·프로그램비까지 합치면 30% 안팎을 떼 간다는 보도가 있어요. 배달은 배달대행 지사 수수료와 관리비·보험 분담금이 따로 붙는 구조라서, 한 달 정산서에서 공제 합계를 매출로 나눠 비율로 환산해 넣으면 돼요. 모르겠으면 20%로 시작해서 실제 정산서를 보고 고치세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "하루 매출은 어떻게 구하면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "최근 한 달 정산서의 총 매출을 근무일수로 나누면 하루 평균 매출이 나와요. 콜 수와 평균 단가를 안다면 '콜 수 × 단가' 입력 방식으로 바로 넣어도 돼요. 요일·날씨·계절에 따라 매출이 크게 달라지니 성수기와 비수기를 섞은 2~3개월 평균을 쓰는 편이 현실에 가까워요. 월 매출만 알고 있으면 '월 매출' 입력 방식으로 바꾸면 월 근무일수로 나눠 자동 계산해요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보험료·정비비는 어디까지 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대리운전이면 대리운전자 보험료(월 정액 또는 건당 보험료를 월 금액으로 환산), 배달이면 유상운송 특약이 포함된 이륜차 보험료를 월 보험료에 넣으세요. 정비·감가에는 엔진오일·타이어·브레이크 패드 같은 소모품비, 사고 수리비, 오토바이나 차량 감가를 월 기준으로 나눠 넣으면 돼요. 배차 프로그램·콜앱 월 이용료나 관리비는 프로그램·콜앱 항목에 넣어요. 실제로 낸 돈은 종합소득세 신고 때 증빙이 있으면 필요경비로 인정받을 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배달·대리운전 부업도 세금 신고를 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 플랫폼이나 업체가 3.3%를 미리 떼도 최종 세금이 아니라 미리 낸 세금이에요. 다음 해 5월 종합소득세 신고에서 그 해 수입을 모두 합산하고 필요경비·공제를 반영해 정산해요. 여러 플랫폼에서 일했으면 수입을 전부 합쳐야 하고, 직장인이 가진 근로소득과도 합산돼요. 직전 연도 수입이 3,600만 원 미만이면 단순경비율 추계 신고를 쓸 수 있지만, 업종·연도마다 경비율이 달라지니 홈택스 지급명세서와 국세청 고시를 확인하세요. 소득이 커지면 건강보험료도 오를 수 있어요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">무료 · 회원가입 없음 · 2026년 12월 기준</p>
+    <h1>배달·대리운전 <span class="hl">순수익</span> 계산기</h1>
+    <p class="hero-sub">
+      하루 12만 원 벌었다고 12만 원이 남는 건 아니죠.
+      <b>수수료·3.3% 세금·기름값·복귀비·보험까지 빼면 진짜 내 통장에 얼마가 들어오는지</b>
+      바로 나와요. 대리운전이든 배달이든, 부업이든 전업이든 숫자만 넣으면 끝.
+    </p>
+    <div class="hero-meta">
+      <span>수수료 · 3.3% 원천징수</span>
+      <span>유류비 · 복귀 교통비</span>
+      <span>실질 시급 · 손익분기</span>
+    </div>
+
+    <nav class="toolnav on-dark" aria-label="계산기 도구 이동">
+      <span class="tn-label">계산기</span>
+      <a href="./">월세·전세 실부담</a>
+      <a href="weekly-allowance.html">알바 주휴수당</a>
+      <a href="severance-unemployment.html">퇴직금·실업급여</a>
+      <a href="savings-youth.html">청년 적금</a>
+      <a href="utility-split.html">관리비·공과금 N빵</a>
+      <a href="used-trade-check.html">중고거래 사기 진단</a>
+      <a href="year-end-tax.html">연말정산 계산기</a>
+      <a href="electric-bill.html">전기요금 계산기</a>
+      <a href="car-cost.html">자동차 유지비</a>
+      <a href="driver-profit.html" aria-current="page">배달·대리 수익</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap toolbar">
+  <div class="preset-bar">
+    <span class="pb-label">빠른 상황</span>
+    <button type="button" class="chip is-on" data-preset="daeri">대리운전 부업</button>
+    <button type="button" class="chip" data-preset="delivery">오토바이·자동차 배달</button>
+    <button type="button" class="chip" data-preset="full">전업·풀타임 드라이버</button>
+    <span class="pb-hint">예시를 누르면 값이 채워져요. 내 정산서 숫자로 바꿔 보세요. 다 지우려면 맨 아래 ‘입력값 초기화’를 누르면 돼요.</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- [애드센스] 도메인 확정 후 이 위치에 상단 광고 단위 코드 삽입 -->
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <div class="grid">
+
+    <div class="col-inputs">
+
+      <!-- ===================== 1. 근무 모드와 매출 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="n">1</span> 근무 모드와 매출</h2>
+          <span class="card-hint">일 매출이 기본</span>
+        </div>
+
+        <div class="radios" role="radiogroup" aria-label="근무 모드">
+          <label class="radio">
+            <input type="radio" name="d-mode" data-mode value="daeri" checked>
+            <span class="radio-main">대리운전
+              <span class="radio-sub">복귀·교통비 중심 · 수수료 20% · 내 차 유류비 없음</span>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="d-mode" data-mode value="delivery">
+            <span class="radio-main">배달
+              <span class="radio-sub">오토바이·자동차 주행 유류비 + 수수료</span>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="d-mode" data-mode value="custom">
+            <span class="radio-main">직접 입력
+              <span class="radio-sub">지금 넣은 값은 그대로 두고 나만의 조건으로</span>
+            </span>
+          </label>
+        </div>
+        <p class="card-hint mt-10">모드를 바꾸면 그 일에 맞는 기본값(수수료율·이동비·보험료 등)이 채워져요. 숫자는 언제든 직접 고칠 수 있어요.</p>
+
+        <div class="row-between mt-14">
+          <span class="field-label" style="margin:0">매출 입력 방식</span>
+          <div class="seg" role="group" aria-label="매출 입력 방식">
+            <button type="button" class="seg-btn is-on" data-grossmode="day">일 매출</button>
+            <button type="button" class="seg-btn" data-grossmode="month">월 매출</button>
+            <button type="button" class="seg-btn" data-grossmode="call">콜 수 × 단가</button>
+          </div>
+        </div>
+
+        <div id="g-day" class="mt-10">
+          <label class="field">
+            <span class="field-label">하루 평균 매출</span>
+            <span class="input-wrap">
+              <input id="c-daysales" type="text" inputmode="numeric" autocomplete="off" value="120,000" aria-label="하루 평균 매출(원)">
+              <span class="unit">원</span>
+            </span>
+          </label>
+          <div class="chips" role="group" aria-label="하루 매출 빠른 선택">
+            <button type="button" class="chip" data-daysales="80000">8만</button>
+            <button type="button" class="chip" data-daysales="120000">12만</button>
+            <button type="button" class="chip" data-daysales="150000">15만</button>
+            <button type="button" class="chip" data-daysales="250000">25만</button>
+          </div>
+        </div>
+
+        <div id="g-month" class="mt-10" hidden>
+          <label class="field">
+            <span class="field-label">한 달 매출</span>
+            <span class="input-wrap">
+              <input id="c-monthsales" type="text" inputmode="numeric" autocomplete="off" value="2,085,600" aria-label="한 달 매출(원)">
+              <span class="unit">원</span>
+            </span>
+          </label>
+          <p class="card-hint mt-10" id="month-help">월 매출을 월 근무일수로 나눠 하루 매출을 계산해요.</p>
+        </div>
+
+        <div id="g-call" class="mt-10" hidden>
+          <div class="appl-grid">
+            <label class="field">
+              <span class="field-label">하루 콜 수</span>
+              <span class="input-wrap">
+                <input id="c-calls" type="text" inputmode="decimal" autocomplete="off" value="5" aria-label="하루 평균 콜 수">
+                <span class="unit w">건/일</span>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">평균 단가</span>
+              <span class="input-wrap">
+                <input id="c-fare" type="text" inputmode="numeric" autocomplete="off" value="24,000" aria-label="평균 콜 단가(원)">
+                <span class="unit">원</span>
+              </span>
+            </label>
+          </div>
+          <div class="chips" role="group" aria-label="평균 단가 빠른 선택">
+            <button type="button" class="chip" data-fare="18000">1.8만</button>
+            <button type="button" class="chip" data-fare="24000">2.4만</button>
+            <button type="button" class="chip" data-fare="30000">3만</button>
+            <button type="button" class="chip" data-fare="6000">배달 6천</button>
+          </div>
+          <p class="card-hint mt-10">하루 콜 수 × 평균 단가가 하루 매출이 돼요. 대리운전은 콜 수와 평균 요금, 배달은 건수와 건당 배달료를 넣으면 돼요.</p>
+        </div>
+
+        <div class="row-between mt-14">
+          <span class="field-label" style="margin:0">주 근무일수</span>
+          <span class="card-hint" id="week-hint">주 4일 · 월 17.38일</span>
+        </div>
+        <div class="chips" role="group" aria-label="주 근무일수 빠른 선택">
+          <button type="button" class="chip" data-weekdays="1">1일</button>
+          <button type="button" class="chip" data-weekdays="2">2일</button>
+          <button type="button" class="chip" data-weekdays="3">3일</button>
+          <button type="button" class="chip is-on" data-weekdays="4">4일</button>
+          <button type="button" class="chip" data-weekdays="5">5일</button>
+          <button type="button" class="chip" data-weekdays="6">6일</button>
+          <button type="button" class="chip" data-weekdays="7">7일</button>
+        </div>
+
+        <div class="row-between mt-14">
+          <span class="field-label" style="margin:0">월 환산</span>
+          <div class="seg" role="group" aria-label="월 환산 방식">
+            <button type="button" class="seg-btn is-on" data-monthmode="weeks">주 × 4.345주</button>
+            <button type="button" class="seg-btn" data-monthmode="days">월 일수 직접</button>
+          </div>
+        </div>
+        <p class="card-hint mt-10" id="mdays-weeks">월 <b>17.38일</b> 근무로 계산돼요. (4.345주 = 365 ÷ 7 ÷ 12)</p>
+        <label class="field mt-10" id="mdays-field" hidden>
+          <span class="field-label">한 달 근무일수</span>
+          <span class="input-wrap">
+            <input id="c-monthdays" type="text" inputmode="numeric" autocomplete="off" value="17" aria-label="한 달 근무일수">
+            <span class="unit w">일/월</span>
+          </span>
+        </label>
+
+        <label class="field mt-14">
+          <span class="field-label">하루 근무시간 <span class="tag">시급 계산</span></span>
+          <span class="input-wrap">
+            <input id="c-hours" type="text" inputmode="decimal" autocomplete="off" value="5" aria-label="하루 근무시간">
+            <span class="unit w">시간/일</span>
+          </span>
+        </label>
+        <div class="chips" role="group" aria-label="하루 근무시간 빠른 선택">
+          <button type="button" class="chip" data-hours="3">3시간</button>
+          <button type="button" class="chip is-on" data-hours="5">5시간</button>
+          <button type="button" class="chip" data-hours="8">8시간</button>
+          <button type="button" class="chip" data-hours="10">10시간</button>
+        </div>
+        <p class="card-hint mt-10">콜을 기다린 시간까지 포함한 실제 근무시간을 넣으면 실질 시급이 더 현실에 가까워져요.</p>
+      </section>
+
+      <!-- ===================== 2. 수수료·원천징수 세금 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="n">2</span> 수수료·원천징수 세금</h2>
+          <span class="card-hint">수수료 뗀 뒤 3.3%</span>
+        </div>
+
+        <label class="field">
+          <span class="field-label">플랫폼·업체 수수료율</span>
+          <span class="input-wrap">
+            <input id="c-fee" type="text" inputmode="decimal" autocomplete="off" value="20" aria-label="플랫폼·업체 수수료율(%)">
+            <span class="unit w">%</span>
+          </span>
+        </label>
+        <div class="chips" role="group" aria-label="수수료율 빠른 선택">
+          <button type="button" class="chip" data-fee="0">0%</button>
+          <button type="button" class="chip" data-fee="10">10%</button>
+          <button type="button" class="chip" data-fee="15">15%</button>
+          <button type="button" class="chip is-on" data-fee="20">20%</button>
+        </div>
+        <p class="card-hint mt-10">대리운전 플랫폼형은 20% 안팎, 콜센터형은 보험·프로그램비까지 합쳐 30% 안팎이라는 보도가 있어요. 배달은 지사 수수료·관리비·보험 분담금을 합친 총 공제율을 정산서에서 확인해 넣으세요.</p>
+
+        <label class="field mt-14">
+          <span class="field-label">원천징수 세율 <span class="tag">사업소득</span></span>
+          <span class="input-wrap">
+            <input id="c-tax" type="text" inputmode="decimal" autocomplete="off" value="3.3" aria-label="원천징수 세율(%)">
+            <span class="unit w">%</span>
+          </span>
+        </label>
+        <div class="chips" role="group" aria-label="원천징수 세율 빠른 선택">
+          <button type="button" class="chip is-on" data-tax="3.3">3.3% 적용</button>
+          <button type="button" class="chip" data-tax="0">미적용(0%)</button>
+        </div>
+        <p class="card-hint mt-10">3.3% = 소득세 3% + 지방소득세 0.3%. 수수료를 뗀 정산 지급액에 적용했어요. 2027년 1월 1일 지급분부터 인적용역 원천징수 세율은 소득세 2%·지방세 포함 2.2%로 내려갈 예정이에요.</p>
+      </section>
+
+      <!-- ===================== 3. 하루 변동비 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="n">3</span> 하루 변동비</h2>
+          <span class="card-hint">주행·이동·식대</span>
+        </div>
+
+        <div class="appl-grid">
+          <label class="field">
+            <span class="field-label">하루 주행거리</span>
+            <span class="input-wrap">
+              <input id="c-km" type="text" inputmode="numeric" autocomplete="off" value="0" aria-label="하루 주행거리(km)">
+              <span class="unit">km</span>
+            </span>
+          </label>
+          <label class="field">
+            <span class="field-label">연비</span>
+            <span class="input-wrap">
+              <input id="c-eff" type="text" inputmode="decimal" autocomplete="off" value="30" aria-label="연비(km/L)">
+              <span class="unit w">km/L</span>
+            </span>
+          </label>
+        </div>
+        <div class="chips" role="group" aria-label="하루 주행거리 빠른 선택">
+          <button type="button" class="chip is-on" data-km="0">0km (대리운전)</button>
+          <button type="button" class="chip" data-km="80">80km</button>
+          <button type="button" class="chip" data-km="120">120km</button>
+          <button type="button" class="chip" data-km="150">150km</button>
+        </div>
+        <div class="chips" role="group" aria-label="연비 빠른 선택">
+          <button type="button" class="chip is-on" data-eff="30">오토바이 30km/L</button>
+          <button type="button" class="chip" data-eff="15">경차 15km/L</button>
+          <button type="button" class="chip" data-eff="10">승용차 10km/L</button>
+        </div>
+
+        <label class="field mt-14">
+          <span class="field-label">유가 <span class="tag">원/L</span></span>
+          <span class="input-wrap">
+            <input id="c-price" type="text" inputmode="numeric" autocomplete="off" value="1,820" aria-label="유가(원/L)">
+            <span class="unit w">원/L</span>
+          </span>
+        </label>
+        <div class="chips" role="group" aria-label="유가 빠른 선택">
+          <button type="button" class="chip" data-price="1812">12/21 휘발유 1,812원</button>
+          <button type="button" class="chip is-on" data-price="1820">기본 1,820원</button>
+          <button type="button" class="chip" data-price="1805">12/21 경유 1,805원</button>
+        </div>
+        <p class="card-hint mt-10">2026년 12월 21일 오피넷 전국 평균은 휘발유 1,812.30원/L, 경유 1,804.52원/L예요. 대리운전처럼 내 차를 몰지 않으면 주행거리를 0으로 두면 유류비가 빠져요.</p>
+
+        <div class="appl-grid mt-14">
+          <div>
+            <label class="field">
+              <span class="field-label">복귀·교통비 <span class="tag">하루</span></span>
+              <span class="input-wrap">
+                <input id="c-transport" type="text" inputmode="numeric" autocomplete="off" value="10,000" aria-label="하루 복귀·교통비(원)">
+                <span class="unit">원</span>
+              </span>
+            </label>
+            <div class="chips" role="group" aria-label="복귀·교통비 빠른 선택">
+              <button type="button" class="chip" data-transport="0">0원</button>
+              <button type="button" class="chip" data-transport="5000">5천</button>
+              <button type="button" class="chip is-on" data-transport="10000">1만</button>
+              <button type="button" class="chip" data-transport="15000">1.5만</button>
+            </div>
+          </div>
+          <div>
+            <label class="field">
+              <span class="field-label">식대·음료 <span class="tag">하루</span></span>
+              <span class="input-wrap">
+                <input id="c-meal" type="text" inputmode="numeric" autocomplete="off" value="0" aria-label="하루 식대·음료비(원)">
+                <span class="unit">원</span>
+              </span>
+            </label>
+            <div class="chips" role="group" aria-label="식대·음료 빠른 선택">
+              <button type="button" class="chip is-on" data-meal="0">0원</button>
+              <button type="button" class="chip" data-meal="3000">3천</button>
+              <button type="button" class="chip" data-meal="5000">5천</button>
+              <button type="button" class="chip" data-meal="8000">8천</button>
+            </div>
+          </div>
+        </div>
+        <p class="card-hint mt-10">복귀 택시·대중교통·셔틀비, 현장에서 먹는 커피·간식까지 하루에 실제로 나가는 돈이에요.</p>
+
+        <div class="appl-box" id="var-box">
+          <div class="ab-top"><span class="ab-lbl">하루 변동비</span><span class="ab-val" id="var-day">0원</span></div>
+          <p class="ab-sub" id="var-sub">-</p>
+        </div>
+      </section>
+
+      <!-- ===================== 4. 월 고정비 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="n">4</span> 월 고정비</h2>
+          <span class="card-hint">매달 나가는 돈</span>
+        </div>
+
+        <div class="appl-grid">
+          <div>
+            <label class="field">
+              <span class="field-label">월 보험료 <span class="tag">대리·유상운송</span></span>
+              <span class="input-wrap">
+                <input id="c-ins" type="text" inputmode="numeric" autocomplete="off" value="30,000" aria-label="월 보험료(원)">
+                <span class="unit">원</span>
+              </span>
+            </label>
+            <div class="chips" role="group" aria-label="월 보험료 빠른 선택">
+              <button type="button" class="chip" data-ins="0">0원</button>
+              <button type="button" class="chip is-on" data-ins="30000">3만</button>
+              <button type="button" class="chip" data-ins="80000">8만</button>
+              <button type="button" class="chip" data-ins="100000">10만</button>
+            </div>
+          </div>
+          <div>
+            <label class="field">
+              <span class="field-label">정비·감가 <span class="tag">1달</span></span>
+              <span class="input-wrap">
+                <input id="c-maint" type="text" inputmode="numeric" autocomplete="off" value="0" aria-label="월 정비·감가비(원)">
+                <span class="unit">원</span>
+              </span>
+            </label>
+            <div class="chips" role="group" aria-label="정비·감가 빠른 선택">
+              <button type="button" class="chip is-on" data-maint="0">0원</button>
+              <button type="button" class="chip" data-maint="50000">5만</button>
+              <button type="button" class="chip" data-maint="100000">10만</button>
+              <button type="button" class="chip" data-maint="150000">15만</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="field mt-14">
+          <span class="field-label">프로그램·콜앱 이용료 <span class="tag">1달</span></span>
+          <span class="input-wrap">
+            <input id="c-app" type="text" inputmode="numeric" autocomplete="off" value="0" aria-label="월 프로그램·콜앱 이용료(원)">
+            <span class="unit">원</span>
+          </span>
+        </label>
+        <div class="chips" role="group" aria-label="프로그램·콜앱 이용료 빠른 선택">
+          <button type="button" class="chip is-on" data-app="0">0원</button>
+          <button type="button" class="chip" data-app="10000">1만</button>
+          <button type="button" class="chip" data-app="30000">3만</button>
+          <button type="button" class="chip" data-app="50000">5만</button>
+        </div>
+        <p class="card-hint mt-10">대리운전자 보험(또는 건당 보험료를 월 금액으로 환산), 배달용 유상운송 특약, 오일·타이어·브레이크, 차량·오토바이 감가, 배차 프로그램 월 이용료를 넣어요.</p>
+
+        <div class="appl-box" id="fix-box">
+          <div class="ab-top"><span class="ab-lbl">월 고정비</span><span class="ab-val" id="fix-val">0원</span></div>
+          <p class="ab-sub" id="fix-sub">-</p>
+        </div>
+      </section>
+
+      <div class="reset-row">
+        <button type="button" class="link-btn" data-reset>입력값 초기화</button>
+      </div>
+
+    </div><!-- /col-inputs -->
+
+    <div class="col-result">
+
+      <!-- ===================== 결과 ===================== -->
+      <section class="card result" aria-live="polite">
+        <div class="result-top">
+          <p class="result-eyebrow">월 순수익 (세후 실수령)</p>
+          <span class="v-badge lv-safe" id="tax-badge">세금 3.3% 반영</span>
+        </div>
+
+        <p class="big"><span class="money-val refund" id="net-val">0</span><span class="big-unit">원</span></p>
+        <p class="result-exact" id="net-exact">값을 넣으면 바로 계산돼요.</p>
+
+        <div class="tax-compare">
+          <div class="tc-row">
+            <span class="tc-lbl">월 총매출 <span id="gross-lbl">-</span></span>
+            <span class="tc-val" id="tc-gross">0원</span>
+            <span class="tc-track"><span class="tc-fill paid" id="bar-gross" style="width:100%"></span></span>
+          </div>
+          <div class="tc-row">
+            <span class="tc-lbl">월 실수령 <span id="net-lbl">-</span></span>
+            <span class="tc-val" id="tc-net">0원</span>
+            <span class="tc-track"><span class="tc-fill now" id="bar-net" style="width:68%"></span></span>
+          </div>
+        </div>
+
+        <p class="verdict-line-dark" id="verdict">값을 넣으면 예상 순수익이 나와요.<span class="vd-sub">2026년 12월 기준이에요.</span></p>
+        <p class="appl-diff" id="bep-line">손익분기 하루 매출도 같이 보여줘요.</p>
+
+        <button type="button" class="btn btn-copy" data-copy>
+          <span aria-hidden="true">📋</span> 결과 복사하기
+        </button>
+      </section>
+
+      <!-- ===================== 비중 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">항목별 차감 비중</h2>
+          <span class="card-hint">월 총매출 기준</span>
+        </div>
+
+        <div class="bar" id="share-bar" role="img" aria-label="실수령·수수료·세금·유류·교통비·고정비 비율">
+          <div class="bar-seg take" id="bar-take" style="width:68%"></div>
+          <div class="bar-seg fee" id="bar-fee" style="width:20%"></div>
+          <div class="bar-seg taxw" id="bar-taxw" style="width:3%"></div>
+          <div class="bar-seg var" id="bar-var" style="width:8%"></div>
+          <div class="bar-seg fix" id="bar-fix" style="width:1%"></div>
+        </div>
+
+        <div class="legend">
+          <div class="legend-row">
+            <span class="dot take"></span><span class="lbl">실수령</span>
+            <span class="val" id="leg-take">0원</span><span class="pct" id="leg-take-pct">0%</span>
+          </div>
+          <div class="legend-row">
+            <span class="dot fee"></span><span class="lbl">플랫폼 수수료</span>
+            <span class="val" id="leg-fee">0원</span><span class="pct" id="leg-fee-pct">0%</span>
+          </div>
+          <div class="legend-row">
+            <span class="dot taxw"></span><span class="lbl">원천징수 세금</span>
+            <span class="val" id="leg-taxw">0원</span><span class="pct" id="leg-taxw-pct">0%</span>
+          </div>
+          <div class="legend-row">
+            <span class="dot var"></span><span class="lbl">유류·교통·식대</span>
+            <span class="val" id="leg-var">0원</span><span class="pct" id="leg-var-pct">0%</span>
+          </div>
+          <div class="legend-row">
+            <span class="dot fix"></span><span class="lbl">고정비·기타</span>
+            <span class="val" id="leg-fix">0원</span><span class="pct" id="leg-fix-pct">0%</span>
+          </div>
+        </div>
+        <p class="card-hint mt-10" id="share-note">총매출을 100%로 놓고 어디로 얼마나 빠졌는지 본 값이에요.</p>
+      </section>
+
+      <!-- ===================== 팁 ===================== -->
+      <section class="card" id="boost">
+        <div class="card-head">
+          <h2 class="card-title">지금 내 숫자로 보는 팁</h2>
+          <span class="card-hint">입력 즉시 반영</span>
+        </div>
+        <ul class="boost-list" id="boost-list"></ul>
+      </section>
+
+      <!-- ===================== 내역 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">월 순수익 상세 내역</h2>
+          <span class="card-hint">2026년 기준</span>
+        </div>
+        <ul class="kv" id="breakdown"></ul>
+        <p class="card-hint mt-10" id="breakdown-note"></p>
+      </section>
+
+    </div><!-- /col-result -->
+  </div>
+
+  <!-- [애드센스] 도메인 확정 후 이 위치에 본문 중간 광고 단위 코드 삽입 -->
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <!-- ---------------- 계산 순서 ---------------- -->
+  <section class="section" id="flow">
+    <h2 class="section-title">순수익은 이렇게 계산했어요</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><b>월 근무일수</b> — 주 근무일수에 4.345주(365 ÷ 7 ÷ 12)를 곱하면 한 달 평균 근무일수예요. 월 일수를 직접 넣을 수도 있어요.</li>
+        <li><b>월 총매출</b> — 하루 매출 × 월 근무일수예요. 월 매출만 알면 월 근무일수로 나눠 하루 매출을 구하고, 하루 콜 수 × 평균 단가로도 넣을 수 있어요.</li>
+        <li><b>수수료 차감</b> — 월 총매출 × 플랫폼·업체 수수료율을 떼고 정산 지급액(세전)을 구해요.</li>
+        <li><b>3.3% 원천징수</b> — 정산 지급액 × 원천징수 세율(기본 3.3%)을 떼요. 소득세 3% + 지방소득세 0.3%이고 10원 미만은 절사해요.</li>
+        <li><b>변동비·고정비</b> — (하루 유류비 + 복귀·교통비 + 식대) × 월 근무일수와 월 보험료·정비·감가·프로그램 이용료를 빼요.</li>
+        <li><b>순수익</b> — 남은 금액이 월 순수익이에요. 월 근무일수로 나누면 일 순수익, 총 근무시간으로 나누면 실질 시급, 하루 변동비와 고정비를 순수익률로 나누면 손익분기 하루 매출이에요.</li>
+      </ol>
+      <div class="note">
+        <b>수수료율 5%p가 생각보다 커요</b> — 월 매출 200만 원이면 5%p 차이는 한 달에 10만 원, 1년이면 120만 원이에요. “수수료 15%”처럼 숫자만 보지 말고 보험료·프로그램비·관리비를 합친 <b>총 공제율</b>로 업체를 비교하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- 계산 기준 안내 ---------------- -->
+  <section class="section" id="basis">
+    <h2 class="section-title">계산 기준 안내</h2>
+    <div class="card">
+      <ul class="basis-list">
+        <li>
+          <b>적용 기준</b> — 2026년 현행 소득세법 제127조·제129조(사업소득 원천징수 3%), 지방세법 제103조의13(개인지방소득세 10% 원천징수), 2026년 12월 21일 오피넷 전국 평균 유가(휘발유 1,812.30원/L, 경유 1,804.52원/L), 2026년 최저임금 시간당 10,320원을 기준으로 했어요.
+        </li>
+        <li>
+          <b>월 근무일수</b> — 주 근무일수 × 4.345주(365일 ÷ 12개월 ÷ 7일)로 환산하거나, 월 근무일수를 직접 넣을 수 있어요.
+          <span class="f">월 근무일수 = 주 근무일수 × 4.345</span>
+        </li>
+        <li>
+          <b>월 총매출</b> — 하루 매출 × 월 근무일수예요. 월 매출 입력 시에는 월 매출 ÷ 월 근무일수, 콜 수 입력 시에는 하루 콜 수 × 평균 단가를 하루 매출로 써요.
+          <span class="f">월 총매출 = 하루 매출 × 월 근무일수</span>
+        </li>
+        <li>
+          <b>플랫폼·업체 수수료</b> — 월 총매출 × 수수료율(0·10·15·20% 칩 또는 직접 입력)이에요. 정산 지급액 = 월 총매출 − 수수료예요.
+          <span class="f">수수료 = 월 총매출 × 수수료율 · 정산 지급액 = 월 총매출 − 수수료</span>
+        </li>
+        <li>
+          <b>원천징수 세금</b> — 정산 지급액 × 원천징수 세율(기본 3.3%, 10원 미만 절사)이에요. 대리운전·배달 라이더는 인적용역 사업소득으로 분류돼 소득세 3%와 지방소득세 0.3%를 원천징수하는 구조가 일반적이에요. 업체마다 수수료를 떼기 전 총매출 기준으로 떼는 곳도 있으니 정산서를 확인하세요. <b>2027년 1월 1일 지급분부터는 소득세 2%·지방소득세 포함 2.2%로 인하될 예정</b>이에요(2026년 8월 정부 세제개편안, 2026년 10월 고용노동부·국세청 안내).
+          <span class="f">원천징수 세금 = 정산 지급액 × 원천징수 세율</span>
+        </li>
+        <li>
+          <b>하루 변동비</b> — 유류비 + 복귀·교통비 + 식대·음료예요. 유류비는 하루 주행거리 ÷ 연비 × 유가로 구하고, 주행거리가 0이면 0원이에요.
+          <span class="f">하루 유류비 = 주행거리(km) ÷ 연비(km/L) × 유가(원/L)</span>
+        </li>
+        <li>
+          <b>월 고정비</b> — 월 보험료 + 정비·감가 + 프로그램·콜앱 이용료예요. 건당으로 떼는 보험료는 한 달 예상 건수로 환산해 월 금액으로 넣으면 돼요.
+          <span class="f">월 고정비 = 보험료 + 정비·감가 + 프로그램 이용료</span>
+        </li>
+        <li>
+          <b>월 순수익·일 순수익·실질 시급·손익분기</b> — 월 순수익 = 정산 지급액 − 원천징수 세금 − 월 변동비 − 월 고정비예요. 일 순수익은 월 순수익 ÷ 월 근무일수, 실질 시급은 월 순수익 ÷ (월 근무일수 × 하루 근무시간), 손익분기 하루 매출은 (하루 변동비 + 월 고정비 ÷ 월 근무일수) ÷ ((1 − 수수료율) × (1 − 세율))이에요.
+          <span class="f">월 순수익 = 지급액 − 세금 − 변동비 − 고정비 · 실질 시급 = 월 순수익 ÷ 총 근무시간</span>
+        </li>
+      </ul>
+      <div class="note">
+        <b>반영하지 않은 것</b> — 부가가치세(인적용역은 면세), 다음 해 5월 종합소득세 환급·추가 납부, 지역가입자 건강보험료·국민연금 보험료, 산재보험료·고용보험료(노무제공자 특례), 유상운송 특약 외 개인 보험, 사고·과태료·범칙금, 프로모션·날씨·피크 할증 수당, 유류비 외 소모품의 실제 교체 주기, 차량 감가상각의 세부 계산, 대기시간을 근무시간에 넣을지 여부예요. 이 계산기는 예상 금액을 잡는 참고용 도구이고, 확정 정산액·세액은 플랫폼 정산서와 홈택스 지급명세서, 세무 상담으로 확인하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- FAQ ---------------- -->
+  <section class="section" id="faq">
+    <h2 class="section-title">배달·대리운전 순수익 FAQ</h2>
+    <div class="faq">
+      <details class="qa" open>
+        <summary>3.3% 원천징수는 매출 전체에서 떼나요?</summary>
+        <div class="qa-body">
+          이 계산기는 <b>플랫폼·업체 수수료를 뗀 정산 지급액에서 3.3%를 떼는 것</b>으로 계산해요. 대리운전·배달 라이더는 인적용역 사업소득으로 분류돼 정산금에서 소득세 3%와 지방소득세 0.3%를 원천징수하는 구조가 일반적이에요.<br>
+          다만 업체마다 총매출 기준으로 떼는 곳도 있으니 정산서에서 기준 금액을 꼭 확인하세요. 3.3%는 미리 낸 세금이라 다음 해 5월 종합소득세 신고에서 경비와 공제를 반영해 환급되거나 추가로 낼 수 있어요. <b>2027년 1월 1일 이후 지급분부터는 소득세 2%·지방소득세 포함 2.2%</b>로 내려갈 예정이에요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>수수료율은 몇 퍼센트를 넣어야 하나요?</summary>
+        <div class="qa-body">
+          <b>정산서에 찍힌 실제 비율</b>을 넣는 게 가장 정확해요. 대리운전은 카카오T 대리 같은 플랫폼형이 콜 요금의 20% 안팎, 콜센터형 구업체는 보험료·프로그램비까지 합치면 30% 안팎을 떼 간다는 보도가 있어요.<br>
+          배달은 배달대행 지사 수수료와 관리비·보험 분담금이 따로 붙는 구조라서, 한 달 정산서에서 공제 합계를 매출로 나눠 비율로 환산해 넣으면 돼요. 모르겠으면 20%로 시작해서 실제 정산서를 보고 고치세요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>하루 매출은 어떻게 구하면 되나요?</summary>
+        <div class="qa-body">
+          최근 한 달 정산서의 <b>총 매출을 근무일수로 나누면 하루 평균 매출</b>이 나와요. 콜 수와 평균 단가를 안다면 ‘콜 수 × 단가’ 입력 방식으로 바로 넣어도 돼요.<br>
+          요일·날씨·계절에 따라 매출이 크게 달라지니 성수기와 비수기를 섞은 2~3개월 평균을 쓰는 편이 현실에 가까워요. 월 매출만 알고 있으면 ‘월 매출’ 입력 방식으로 바꾸면 월 근무일수로 나눠 자동 계산해요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>보험료·정비비는 어디까지 넣어야 하나요?</summary>
+        <div class="qa-body">
+          대리운전이면 <b>대리운전자 보험료</b>(월 정액 또는 건당 보험료를 월 금액으로 환산), 배달이면 <b>유상운송 특약이 포함된 이륜차 보험료</b>를 월 보험료에 넣으세요.<br>
+          정비·감가에는 엔진오일·타이어·브레이크 패드 같은 소모품비, 사고 수리비, 오토바이나 차량 감가를 월 기준으로 나눠 넣으면 돼요. 배차 프로그램·콜앱 월 이용료나 관리비는 프로그램·콜앱 항목에 넣어요. 실제로 낸 돈은 종합소득세 신고 때 증빙이 있으면 필요경비로 인정받을 수 있어요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>배달·대리운전 부업도 세금 신고를 해야 하나요?</summary>
+        <div class="qa-body">
+          네. 플랫폼이나 업체가 3.3%를 미리 떼도 <b>최종 세금이 아니라 미리 낸 세금</b>이에요. 다음 해 5월 종합소득세 신고에서 그 해 수입을 모두 합산하고 필요경비·공제를 반영해 정산해요.<br>
+          여러 플랫폼에서 일했으면 수입을 전부 합쳐야 하고, 직장인이 가진 근로소득과도 합산돼요. 직전 연도 수입이 3,600만 원 미만이면 단순경비율 추계 신고를 쓸 수 있지만, 업종·연도마다 경비율이 달라지니 홈택스 지급명세서와 국세청 고시를 확인하세요. 소득이 커지면 건강보험료도 오를 수 있어요.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ---------------- 팁 ---------------- -->
+  <section class="section" id="tips">
+    <h2 class="section-title">순수익 아끼는 현실 팁 4가지</h2>
+    <div class="tips">
+      <div class="tip">
+        <h4><span class="ic">1</span> 수수료는 ‘총 공제율’로 비교</h4>
+        <p>수수료 15%라고 해도 보험료·프로그램비·관리비가 따로 나가면 실제 공제율은 20~30%가 넘기 쉬워요. 월 정산서의 공제 합계를 매출로 나눠 비교하면 업체를 바꾸거나 수수료를 협의할 근거가 돼요. 수수료율 1%p는 월 매출 200만 원 기준 한 달 2만 원, 1년이면 24만 원이에요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">2</span> 복귀비·유류비를 매일 기록</h4>
+        <p>대리운전 복귀비 하루 1만 원이면 월 17만 원이 넘어요. 셔틀·야간버스·집 가까운 콜 위주로 동선을 짜면 그만큼 바로 남아요. 배달은 계기판 주행거리를 하루 단위로 적어 두면 빈손 복귀 거리까지 보이고, 공회전 줄이기·타이어 공기압 점검만으로도 기름값 5~10%를 아낄 수 있어요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">3</span> 3.3%는 미리 낸 세금, 영수증을 모아요</h4>
+        <p>원천징수된 3.3%는 5월 종합소득세 때 경비·공제를 반영해 돌려받을 수 있어요. 유류비·보험료·정비비·통신비는 카드나 현금영수증으로 결제하고, 플랫폼별 월 정산서를 내려받아 두세요. 노란우산공제처럼 사업소득자가 쓸 수 있는 소득공제도 있어요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">4</span> 실질 시급과 손익분기를 먼저 봐요</h4>
+        <p>하루 매출이 커 보여도 대기시간과 이동시간을 넣으면 시급이 최저임금(2026년 10,320원)보다 낮을 때가 있어요. 손익분기 하루 매출을 알고 있으면 “오늘은 어디까지 뛰어야 본전인지”가 바로 보여서, 피크 시간대에 집중하고 비수기에는 일수를 줄이는 판단을 하기 쉬워요.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <nav class="toolnav in-footer" aria-label="계산기 도구 이동">
+      <span class="tn-label">계산기</span>
+      <a href="./">월세·전세 실부담</a>
+      <a href="weekly-allowance.html">알바 주휴수당</a>
+      <a href="severance-unemployment.html">퇴직금·실업급여</a>
+      <a href="savings-youth.html">청년 적금</a>
+      <a href="utility-split.html">관리비·공과금 N빵</a>
+      <a href="used-trade-check.html">중고거래 사기 진단</a>
+      <a href="year-end-tax.html">연말정산 계산기</a>
+      <a href="electric-bill.html">전기요금 계산기</a>
+      <a href="car-cost.html">자동차 유지비</a>
+      <a href="driver-profit.html" aria-current="page">배달·대리 수익</a>
+    </nav>
+    <div class="fnav">
+      <a href="#basis">계산 기준</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#flow">계산 순서</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+    <p>
+      이 계산기는 2026년 현행 소득세법 사업소득 원천징수(3.3%)와 2026년 12월 21일 오피넷 전국 평균 유가를 기준으로 예상 순수익을 계산하는 참고용 도구예요.
+      수수료·보험·정산 방식은 업체와 플랫폼마다 달라서 실제 정산서와 다를 수 있고, 세금은 종합소득세 신고 결과에 따라 달라질 수 있어요.
+    </p>
+    <p style="margin-top:8px">최종 업데이트 2026-12-22 · 소득세법 제127조·제129조, 지방세법 제103조의13 기준 · 오피넷 2026-12-21 전국 평균 유가</p>
+  </footer>
+</main>
+
+<div class="stickybar" id="stickybar">
+  <div>
+    <span class="sb-label" id="sb-label">월 순수익</span>
+    <span class="sb-val"><span id="sb-val">0</span><span class="u">원</span></span>
+    <span class="sb-level" id="sb-level">실질 시급 -</span>
+  </div>
+  <button type="button" data-copy>결과 복사</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/driverprofit.js?v=20261222a"></script>
+</body>
+</html>

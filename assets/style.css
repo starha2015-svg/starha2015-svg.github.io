@@ -1600,3 +1600,17 @@ select.sel:focus {
 /* 단위가 긴 칸(원/kWh)은 글자를 줄이고 오른쪽 여백을 넓힘 */
 .input-wrap .unit.w { font-size: 12px; letter-spacing: -0.02em; }
 .input-wrap:has(.unit.w) input { padding-right: 64px; }
+
+/* ---------------- 배달·대리운전 순수익 계산기 (driver-profit) ---------------- */
+
+.bar-seg.take { background: #0FC7A6; }
+.bar-seg.fee  { background: #0B2545; }
+.bar-seg.taxw { background: #F2B84B; }
+.bar-seg.var  { background: #6C8FB4; }
+.bar-seg.fix  { background: #E4695E; }
+
+.legend-row .dot.take { background: #0FC7A6; }
+.legend-row .dot.fee  { background: #0B2545; }
+.legend-row .dot.taxw { background: #F2B84B; }
+.legend-row .dot.var  { background: #6C8FB4; }
+.legend-row .dot.fix  { background: #E4695E; }
