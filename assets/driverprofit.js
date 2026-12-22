@@ -394,8 +394,8 @@
       var lead;
       if (state.feeRate >= 5) {
         save5 = r.monthGross * 0.05 * (1 - state.taxRate / 100);
-        lead = '수수료율을 5%p만 낮춰도(예: ' + numStr(state.feeRate, 0) + '% → '
-          + numStr(state.feeRate - 5, 0) + '%) 세금까지 같이 줄어 월 약 <em>' + won(save5) + '</em>이 더 남아요.';
+        lead = '수수료율을 5%p만 낮춰도(예: ' + numStr(state.feeRate, 1) + '% → '
+          + numStr(state.feeRate - 5, 1) + '%) 세금까지 같이 줄어 월 약 <em>' + won(save5) + '</em>이 더 남아요.';
       } else {
         save5 = r.monthGross * (state.feeRate / 100) * (1 - state.taxRate / 100);
         lead = '수수료를 0%로 만들면 세금까지 같이 줄어 월 약 <em>' + won(save5) + '</em>이 더 남아요.';
