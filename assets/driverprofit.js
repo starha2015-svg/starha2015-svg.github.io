@@ -191,7 +191,7 @@
       + (state.workHours > 0 ? ' · 실질 시급 ' + won(r.hourly) : '');
     setText('net-exact', exact);
 
-    setText('gross-lbl', '하루 ' + won(r.dayGross) + ' × ' + numStr(r.mdays, 2) + '일');
+    setText('gross-lbl', '하루 ' + won(r.dayGross) + ' × ' + numStr(r.mdays, 3) + '일');
     setText('net-lbl', '실수령률 ' + pct(r.retention, 1));
     setText('tc-gross', won(r.monthGross));
     setText('tc-net', won(r.net));
@@ -255,7 +255,7 @@
       + numStr(state.fuelEff, 1) + 'km/L × ' + won(state.fuelPrice) + ')';
     setText('var-sub', fuelDesc + ' + 복귀·교통비 ' + won(state.transportPerDay)
       + ' + 식대 ' + won(state.mealPerDay) + ' → 월 ' + won(r.varMonth)
-      + ' (' + numStr(r.mdays, 2) + '일 기준)');
+      + ' (' + numStr(r.mdays, 3) + '일 기준)');
     if (box) box.classList.toggle('is-zero', r.varDay === 0);
   }
 
@@ -305,7 +305,7 @@
 
     rows.push({
       name: '월 총매출',
-      desc: '하루 ' + won(r.dayGross) + ' × ' + numStr(r.mdays, 2) + '일'
+      desc: '하루 ' + won(r.dayGross) + ' × ' + numStr(r.mdays, 3) + '일'
         + (state.grossMode === 'call' ? ' (' + numStr(state.callsPerDay, 1) + '건 × ' + won(state.avgFare) + ')' : ''),
       val: won(r.monthGross)
     });
@@ -331,16 +331,16 @@
     if (state.kmPerDay <= 0) fuelDesc = '주행거리 0km';
     else if (state.fuelEff <= 0) fuelDesc = '연비 0';
     else fuelDesc = '하루 ' + won(r.fuelDay) + ' (' + numStr(state.kmPerDay, 0) + 'km ÷ '
-      + numStr(state.fuelEff, 1) + 'km/L × ' + won(state.fuelPrice) + ') × ' + numStr(r.mdays, 2) + '일';
+      + numStr(state.fuelEff, 1) + 'km/L × ' + won(state.fuelPrice) + ') × ' + numStr(r.mdays, 3) + '일';
     rows.push({ name: '− 유류비', desc: fuelDesc, val: won(r.fuelMonth), cls: 'minus' });
     rows.push({
       name: '− 복귀·교통비',
-      desc: '하루 ' + won(state.transportPerDay) + ' × ' + numStr(r.mdays, 2) + '일',
+      desc: '하루 ' + won(state.transportPerDay) + ' × ' + numStr(r.mdays, 3) + '일',
       val: won(r.transMonth), cls: 'minus'
     });
     rows.push({
       name: '− 식대·음료',
-      desc: '하루 ' + won(state.mealPerDay) + ' × ' + numStr(r.mdays, 2) + '일',
+      desc: '하루 ' + won(state.mealPerDay) + ' × ' + numStr(r.mdays, 3) + '일',
       val: won(r.mealMonth), cls: 'minus'
     });
     rows.push({ name: '− 보험료', desc: '월 고정비', val: won(state.insurance), cls: 'minus' });
@@ -350,13 +350,13 @@
     rows.push({ name: '= 월 순수익 (세후)', val: won(r.net), total: true });
     rows.push({
       name: '일 순수익',
-      desc: '월 순수익 ÷ ' + numStr(r.mdays, 2) + '일',
+      desc: '월 순수익 ÷ ' + numStr(r.mdays, 3) + '일',
       val: won(r.dayNet)
     });
     rows.push({
       name: '실질 시급',
       desc: state.workHours > 0
-        ? '하루 ' + numStr(state.workHours, 1) + '시간 × ' + numStr(r.mdays, 2) + '일 = ' + numStr(r.hours, 1) + '시간'
+        ? '하루 ' + numStr(state.workHours, 1) + '시간 × ' + numStr(r.mdays, 3) + '일 = ' + numStr(r.hours, 1) + '시간'
         : '하루 근무시간을 넣으면 나와요',
       val: state.workHours > 0 ? won(r.hourly) : '-'
     });
@@ -376,7 +376,7 @@
     setHTML('breakdown', html);
 
     var note = '하루 변동비는 유류비 ' + won(r.fuelDay) + ' + 복귀·교통비 ' + won(state.transportPerDay)
-      + ' + 식대 ' + won(state.mealPerDay) + '이고, 월 ' + numStr(r.mdays, 2) + '일 기준이에요. ';
+      + ' + 식대 ' + won(state.mealPerDay) + '이고, 월 ' + numStr(r.mdays, 3) + '일 기준이에요. ';
     if (state.taxRate > 0) {
       note += '원천징수 ' + won(r.tax) + '은 미리 낸 세금이라 5월 종합소득세 신고에서 경비·공제를 반영해 정산돼요.';
     } else {
@@ -450,7 +450,7 @@
         title: '실질 시급 ' + won(r.hourly) + ' — 최저임금보다 '
           + (gap >= 0 ? won(gap) + ' 높아요' : won(-gap) + ' 낮아요'),
         body: '2026년 최저임금은 시간당 ' + numStr(MIN_WAGE_2026, 0) + '원이에요. 하루 '
-          + numStr(state.workHours, 1) + '시간 × 월 ' + numStr(r.mdays, 2) + '일(월 '
+          + numStr(state.workHours, 1) + '시간 × 월 ' + numStr(r.mdays, 3) + '일(월 '
           + numStr(r.hours, 1) + '시간) 기준이라, 콜 기다린 시간까지 넣으면 시급은 더 낮아질 수 있어요.'
       });
     } else {
@@ -521,13 +521,13 @@
     var modeName = state.mode === 'daeri' ? '대리운전' : (state.mode === 'delivery' ? '배달' : '직접 입력');
     var L = [];
     L.push('[배달·대리운전 순수익 계산기 · 2026년 기준]');
-    L.push(modeName + ' · 주 ' + state.weekDays + '일(월 ' + numStr(r.mdays, 2) + '일) · 하루 '
+    L.push(modeName + ' · 주 ' + state.weekDays + '일(월 ' + numStr(r.mdays, 3) + '일) · 하루 '
       + numStr(state.workHours, 1) + '시간');
     L.push('월 순수익 ' + won(r.net) + ' (실수령률 ' + pct(r.retention, 1) + ')');
     L.push('일 순수익 ' + won(r.dayNet)
       + (state.workHours > 0 ? ' · 실질 시급 ' + won(r.hourly) : ''));
     L.push('');
-    L.push('· 월 총매출 ' + won(r.monthGross) + ' (하루 ' + won(r.dayGross) + ' × ' + numStr(r.mdays, 2) + '일)');
+    L.push('· 월 총매출 ' + won(r.monthGross) + ' (하루 ' + won(r.dayGross) + ' × ' + numStr(r.mdays, 3) + '일)');
     L.push('· 수수료 ' + numStr(state.feeRate, 1) + '% −' + won(r.fee));
     L.push('· 원천징수 ' + numStr(state.taxRate, 1) + '% −' + won(r.tax));
     L.push('· 변동비 −' + won(r.varMonth) + ' (유류 ' + won(r.fuelMonth) + ' · 복귀·교통 '
@@ -654,12 +654,12 @@
     if (mw) mw.hidden = state.monthMode !== 'weeks';
 
     var md = monthlyDaysOf(state);
-    setHTML('mdays-weeks', '월 <b>' + numStr(md, 2) + '일</b> 근무로 계산돼요. (4.345주 = 365 ÷ 7 ÷ 12)');
-    setText('week-hint', '주 ' + state.weekDays + '일 · 월 ' + numStr(md, 2) + '일');
+    setHTML('mdays-weeks', '월 <b>' + numStr(md, 3) + '일</b> 근무로 계산돼요. (4.345주 = 365 ÷ 7 ÷ 12)');
+    setText('week-hint', '주 ' + state.weekDays + '일 · 월 ' + numStr(md, 3) + '일');
 
     var mh = $('month-help');
     if (mh) {
-      mh.textContent = '한 달 매출을 월 근무일수(' + numStr(md, 2) + '일)로 나눠 하루 매출 '
+      mh.textContent = '한 달 매출을 월 근무일수(' + numStr(md, 3) + '일)로 나눠 하루 매출 '
         + won(md > 0 ? state.monthSales / md : 0) + '으로 계산해요.';
     }
   }
