@@ -1614,3 +1614,136 @@ select.sel:focus {
 .legend-row .dot.taxw { background: #F2B84B; }
 .legend-row .dot.var  { background: #6C8FB4; }
 .legend-row .dot.fix  { background: #E4695E; }
+
+/* ---------------- 대출 상환 계산기 ---------------- */
+
+.bar-seg.principal { background: #0B2545; }
+.bar-seg.interest  { background: #0FC7A6; }
+.legend-row .dot.principal { background: #0B2545; }
+.legend-row .dot.interest  { background: #0FC7A6; }
+
+.loan-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.loan-stats .ls-item {
+  min-width: 0;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .13);
+}
+.loan-stats .ls-lbl { display: block; font-size: 11.5px; font-weight: 600; color: #A9C4DC; }
+.loan-stats .ls-val {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(13px, 3.6vw, 16px);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.loan-stats .ls-sub { display: block; margin-top: 2px; font-size: 10.5px; color: #8FB0CC; }
+
+.loan-cmp-list { display: grid; gap: 8px; }
+.loan-cmp-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  border: 1px solid #E2E9F2;
+  border-radius: 13px;
+  background: #FBFCFE;
+  padding: 11px 13px;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.loan-cmp-btn:hover { border-color: #BFD0E2; }
+.loan-cmp-btn.is-active {
+  border-color: var(--mint);
+  background: #F6FFFC;
+  box-shadow: 0 0 0 2px rgba(15, 199, 166, .16);
+}
+.loan-cmp-btn .lc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.loan-cmp-btn .lc-name { font-size: 13.5px; font-weight: 800; color: var(--navy); }
+.loan-cmp-btn .lc-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--mint-soft);
+  color: var(--mint-d);
+  white-space: nowrap;
+}
+.loan-cmp-btn .lc-badge:empty { display: none; }
+.loan-cmp-btn .lc-int { display: block; margin-top: 5px; font-size: 12.5px; color: #4C5C70; }
+.loan-cmp-btn .lc-int b {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.loan-cmp-btn .lc-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.compare-table { min-width: 620px; }
+.sched-table {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.sched-table th, .sched-table td {
+  padding: 8px 7px;
+  text-align: right;
+  border-bottom: 1px solid #EDF1F6;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sched-table th:first-child, .sched-table td:first-child {
+  text-align: left;
+  color: #4C5C70;
+  font-weight: 600;
+}
+.sched-table thead th {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 700;
+  border-bottom: 1px solid #DDE5EF;
+}
+.sched-table tr.is-grace td { background: #FFFAF2; }
+.sched-table .g-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #8A5A05;
+  background: #FDE9B0;
+}
+.sched-table tr.is-more td { text-align: center; color: var(--muted); font-weight: 700; background: #F7FAFD; }
+.sched-table tr.is-last td { font-weight: 800; color: var(--navy); }
+.sched-table tr.total td { font-weight: 800; color: var(--navy); border-bottom: 0; background: #F7FAFD; }
+
+.min-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--mint-d);
+  background: var(--mint-soft);
+  white-space: nowrap;
+}
