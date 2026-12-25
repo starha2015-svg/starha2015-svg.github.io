@@ -288,7 +288,8 @@
       tbody.innerHTML = tHtml;
     }
     setText('cmp-note', '같은 조건(원금 ' + won(P) + ' · 연 ' + numStr(state.rate, 2) + '% · '
-      + n + '개월' + (g > 0 ? ' · 거치 ' + g + '개월' : '') + ')에서 세 방식을 비교했어요.');
+      + n + '개월' + (g > 0 ? ' · 거치 ' + g + '개월' : '') + ')에서 세 방식을 비교했어요.'
+      + (g > 0 ? ' 거치기간의 첫 달 납부액은 세 방식 모두 이자만 낸 금액이에요.' : ''));
 
     /* 회차별 스케줄 */
     renderSchedule(c);
@@ -425,26 +426,30 @@
 
     /* 3. 원금균등 대비 이자 차이 */
     var eq = res.equal, pr = res.principal;
+    var payLbl = g > 0 ? '거치 후 첫 납부액' : '첫 달 납부액';
+    var prFirst = g > 0 ? pr.firstAfterGrace : pr.first;
+    var eqFirst = g > 0 ? eq.firstAfterGrace : eq.first;
+    var cFirst = g > 0 ? c.firstAfterGrace : c.first;
     if (state.method === 'principal') {
       var d3 = eq.totalInterest - pr.totalInterest;
       items.push({
         cls: 'good',
         title: '원금균등이 이자 가장 적어요',
         body: d3 > 0
-          ? '원리금균등보다 총 이자를 <em>' + won(d3) + '</em> 덜 내요. 대신 첫 달 납부액이 '
-            + won(pr.first) + '으로 ' + won(pr.first - eq.first) + ' 더 들어요.'
-          : '원리금균등과 총 이자가 같아요(연 0%). 첫 달 납부액은 ' + won(pr.first) + '이에요.'
+          ? '원리금균등보다 총 이자를 <em>' + won(d3) + '</em> 덜 내요. 대신 ' + payLbl + '이 '
+            + won(prFirst) + '으로 ' + won(prFirst - eqFirst) + ' 더 들어요.'
+          : '원리금균등과 총 이자가 같아요(연 0%). ' + payLbl + '은 ' + won(prFirst) + '이에요.'
       });
     } else {
       var d4 = c.totalInterest - pr.totalInterest;
-      var fdiff = pr.first - c.first;
+      var fdiff = prFirst - cFirst;
       items.push({
         cls: d4 > 0 ? 'good' : '',
         title: '원금균등 대비 이자 차이',
         body: d4 > 0
-          ? '원금균등으로 바꾸면 총 이자를 <em>' + won(d4) + '</em> 아낄 수 있어요. 대신 첫 달 납부액이 '
-            + won(pr.first) + '으로 ' + won(fdiff) + ' 더 들어요.'
-          : '원금균등과 총 이자가 같아요. 첫 달 납부액은 ' + won(pr.first) + '이에요.'
+          ? '원금균등으로 바꾸면 총 이자를 <em>' + won(d4) + '</em> 아낄 수 있어요. 대신 ' + payLbl + '이 '
+            + won(prFirst) + '으로 ' + won(fdiff) + ' 더 들어요.'
+          : '원금균등과 총 이자가 같아요. ' + payLbl + '은 ' + won(prFirst) + '이에요.'
       });
     }
 
@@ -788,10 +793,8 @@
         if (key === 'term') {
           var v = parseNum(el.value);
           state.termMonths = (state.termUnit === 'year') ? termOfYears(v) : Math.round(clamp(v, TERM_MIN, TERM_MAX));
-          var maxG2 = Math.min(GRACE_MAX, state.termMonths - 1);
-          if (state.grace > maxG2) state.grace = maxG2;
-          var maxP2 = Math.max(1, state.termMonths - 1);
-          if (state.prepayMonth > maxP2) state.prepayMonth = maxP2;
+          /* 입력 중에는 거치·중도상환 시점을 건드리지 않아요(자리를 고쳐 쓸 때 값이 깎이는 것 방지).
+             계산·표시에서는 calcSchedule·calcPrepay가 기간 안으로 자동으로 맞춰요. */
         } else if (key === 'grace') {
           var maxG = Math.min(GRACE_MAX, Math.round(state.termMonths) - 1);
           state.grace = Math.round(clamp(parseNum(el.value), 0, Math.max(0, maxG)));
@@ -812,8 +815,12 @@
 
       on(el, 'blur', function () {
         if (key === 'term') {
-          el.value = (state.termUnit === 'year')
-            ? numStr(state.termMonths / 12, 2) : numStr(state.termMonths, 0);
+          var maxG = Math.min(GRACE_MAX, state.termMonths - 1);
+          if (state.grace > maxG) state.grace = maxG;
+          var maxP = Math.max(1, state.termMonths - 1);
+          if (state.prepayMonth > maxP) state.prepayMonth = maxP;
+          syncFields();
+          syncChipStates();
         } else {
           el.value = numStr(state[key], dec);
         }
