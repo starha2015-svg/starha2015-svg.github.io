@@ -178,20 +178,18 @@
     else verdict = 'even';
 
     /* 손익분기: 매달 납부액 차이(기존 − 새)를 누적해 갈아타기 비용을 처음 넘는 회차.
-       순절약액이 0 이하면 끝까지 가도 비용을 못 건지므로 미회수로 둔다. */
+       비용이 없고 손해도 아니면 0개월, 순절약액이 0 이하이면 끝까지 가도 비용을 못 건지므로 미회수로 둔다. */
     var breakeven = null;
-    if (net > 0) {
-      if (switchCost <= 0) {
-        breakeven = { months: 0, zero: true };
-      } else {
-        var N = Math.max(oldS.n, newS.n);
-        var cum = 0;
-        for (var i = 0; i < N; i++) {
-          var op = i < oldS.n ? oldS.rows[i].payment : 0;
-          var np = i < newS.n ? newS.rows[i].payment : 0;
-          cum += op - np;
-          if (cum >= switchCost) { breakeven = { months: i + 1, zero: false }; break; }
-        }
+    if (switchCost <= 0 && net >= 0) {
+      breakeven = { months: 0, zero: true };
+    } else if (net > 0) {
+      var N = Math.max(oldS.n, newS.n);
+      var cum = 0;
+      for (var i = 0; i < N; i++) {
+        var op = i < oldS.n ? oldS.rows[i].payment : 0;
+        var np = i < newS.n ? newS.rows[i].payment : 0;
+        cum += op - np;
+        if (cum >= switchCost) { breakeven = { months: i + 1, zero: false }; break; }
       }
     }
 
@@ -208,7 +206,7 @@
   function breakevenText(c) {
     if (c.breakeven) {
       if (c.breakeven.months === 0) {
-        return { val: '0개월', sub: '갈아타기 비용 없음 · 바로 이득' };
+        return { val: '0개월', sub: c.net > 0 ? '갈아타기 비용 없음 · 바로 이득' : '갈아타기 비용 없음' };
       }
       var m = c.breakeven.months;
       var sub = m >= 12 ? ('약 ' + numStr(m / 12, 1) + '년 · 비용 본전 회수') : '비용 본전 회수 시점';
@@ -254,10 +252,10 @@
     setText('stat-breakeven-sub', be.sub);
 
     setText('stat-firstdiff', won(Math.abs(c.firstDiff)));
-    setText('stat-firstdiff-sub', c.firstDiff >= 0 ? '첫 달 · 새 대출이 덜 내요' : '첫 달 · 새 대출이 더 내요');
+    setText('stat-firstdiff-sub', c.firstDiff > 0 ? '첫 달 · 새 대출이 덜 내요' : (c.firstDiff < 0 ? '첫 달 · 새 대출이 더 내요' : '첫 달 · 차이 없음'));
 
     setText('stat-avgdiff', won(Math.abs(c.avgDiff)));
-    setText('stat-avgdiff-sub', c.avgDiff >= 0 ? '월 평균 · 새 대출이 덜 내요' : '월 평균 · 새 대출이 더 내요');
+    setText('stat-avgdiff-sub', c.avgDiff > 0 ? '월 평균 · 새 대출이 덜 내요' : (c.avgDiff < 0 ? '월 평균 · 새 대출이 더 내요' : '월 평균 · 차이 없음'));
 
     var vHtml;
     if (c.verdict === 'gain') {
@@ -268,7 +266,7 @@
         + '<span class="vd-sub">갈아타면 수수료·부대비용까지 해서 오히려 ' + won(-net) + ' 더 들어요.</span>';
     } else {
       vHtml = '갈아타도 차이가 크지 않아요'
-        + '<span class="vd-sub">순절약액이 ' + won(Math.abs(net)) + '로 기준(' + won(c.thresh) + ') 안이에요.'
+        + '<span class="vd-sub">순절약액이 ' + won(Math.abs(net)) + '으로 기준(' + won(c.thresh) + ') 안이에요.'
         + (net < 0 ? ' 갈아타면 오히려 ' + won(-net) + ' 더 들어요.' : '') + '</span>';
     }
     setHTML('verdict', vHtml);
@@ -290,9 +288,15 @@
     setText('rf-new-sub', '이자 ' + won(newS.totalInterest) + ' + 수수료·부대비용 ' + won(c.switchCost));
     setText('rf-leg-int', won(oldS.totalInterest) + ' → ' + won(newS.totalInterest));
     setText('rf-leg-cost', won(c.switchCost));
-    setText('bar-note', '두 막대는 앞으로 더 내는 금액(이자 + 수수료·부대비용)을 같은 기준으로 그렸어요. '
-      + '이자 차이 ' + won(Math.abs(c.diffInterest)) + '에서 비용 ' + won(c.switchCost) + '을 빼면 '
-      + (net >= 0 ? '순절약액 ' + won(net) + '이 남아요.' : '오히려 ' + won(-net) + ' 더 들어요.'));
+    if (c.diffInterest >= 0) {
+      setText('bar-note', '두 막대는 앞으로 더 내는 금액(이자 + 수수료·부대비용)을 같은 기준으로 그렸어요. '
+        + '이자 차이 ' + won(c.diffInterest) + '에서 비용 ' + won(c.switchCost) + '을 빼면 '
+        + (net >= 0 ? '순절약액 ' + won(net) + '이 남아요.' : '오히려 ' + won(-net) + ' 더 들어요.'));
+    } else {
+      setText('bar-note', '두 막대는 앞으로 더 내는 금액(이자 + 수수료·부대비용)을 같은 기준으로 그렸어요. '
+        + '새 이자가 기존보다 ' + won(-c.diffInterest) + ' 더 비싸고, 여기에 비용 ' + won(c.switchCost) + '까지 더하면 오히려 '
+        + won(-net) + ' 더 들어요.');
+    }
 
     /* 팁 */
     renderTips(c);
@@ -441,7 +445,7 @@
       items.push({
         cls: '',
         title: '차이가 비슷해요',
-        body: '순절약액이 ' + won(Math.abs(net)) + '로 기준(' + won(c.thresh)
+        body: '순절약액이 ' + won(Math.abs(net)) + '으로 기준(' + won(c.thresh)
           + ') 안이에요. 서류·심사 기간과 신용점수 조회 부담을 생각하면 굳이 갈아타지 않아도 괜찮아요.'
       });
     }
@@ -497,7 +501,7 @@
     rows.push({
       name: '월 납부액 차이 (월 평균)',
       desc: '기존 ' + won(o.avg) + ' → 갈아타기 ' + won(n.avg),
-      val: c.avgDiff >= 0 ? '월 ' + won(c.avgDiff) + ' 덜 냄' : '월 ' + won(-c.avgDiff) + ' 더 냄'
+      val: c.avgDiff > 0 ? '월 ' + won(c.avgDiff) + ' 덜 냄' : (c.avgDiff < 0 ? '월 ' + won(-c.avgDiff) + ' 더 냄' : '차이 없음')
     });
     rows.push({
       name: '순절약액',
@@ -571,8 +575,10 @@
     L.push('· 새 대출: 연 ' + numStr(state.newRate, 2) + '% · ' + n.n + '개월 · '
       + METHODS[state.newMethod].name + ' → 이자 ' + won(n.totalInterest));
     L.push('· 중도상환수수료 ' + won(c.fee) + ' · 부대비용 ' + won(c.cost) + ' → 갈아타기 비용 ' + won(c.switchCost));
-    L.push('· 월 납부액 차이: 첫 달 ' + won(Math.abs(c.firstDiff)) + (c.firstDiff >= 0 ? ' 덜 냄' : ' 더 냄')
-      + ' · 월 평균 ' + won(Math.abs(c.avgDiff)) + (c.avgDiff >= 0 ? ' 덜 냄' : ' 더 냄'));
+    L.push('· 월 납부액 차이: 첫 달 '
+      + (c.firstDiff === 0 ? '차이 없음' : won(Math.abs(c.firstDiff)) + (c.firstDiff > 0 ? ' 덜 냄' : ' 더 냄'))
+      + ' · 월 평균 '
+      + (c.avgDiff === 0 ? '차이 없음' : won(Math.abs(c.avgDiff)) + (c.avgDiff > 0 ? ' 덜 냄' : ' 더 냄')));
     L.push('· 손익분기: ' + be.val + (be.val === '미회수' ? ' (갈아타기 비용을 못 건짐)' : ''));
     L.push('');
     L.push('starha2015-svg.github.io/loan-refinance.html');
