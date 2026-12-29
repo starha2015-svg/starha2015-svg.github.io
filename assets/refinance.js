@@ -382,7 +382,7 @@
           cls: '',
           title: '기간을 12개월 늘리면',
           body: '새 기간을 ' + extN + '개월로 늘리면 월 평균 납부액이 ' + won(newS.avg) + ' → ' + won(extS.avg)
-            + '로 ' + won(newS.avg - extS.avg) + ' 줄지만, 총 이자는 <em>+' + won(extInt) + '</em> 늘어요.'
+            + '으로 ' + won(newS.avg - extS.avg) + ' 줄지만, 총 이자는 <em>+' + won(extInt) + '</em> 늘어요.'
         });
       }
     }
@@ -398,7 +398,7 @@
           title: '새 대출을 원금균등으로 하면',
           body: '같은 금리·기간에서 원금균등으로 바꾸면 새 이자가 <em>' + won(dInt)
             + '</em> 줄어 순절약액이 ' + (netPr < 0 ? '−' : '') + won(Math.abs(netPr))
-            + '이 돼요. 대신 첫 달 납부액이 ' + won(newS.first) + ' → ' + won(prS.first) + '로 '
+            + '이 돼요. 대신 첫 달 납부액이 ' + won(newS.first) + ' → ' + won(prS.first) + '으로 '
             + won(prS.first - newS.first) + ' 늘어요.'
         });
       } else {
