@@ -1747,3 +1747,33 @@ select.sel:focus {
   background: var(--mint-soft);
   white-space: nowrap;
 }
+
+/* ---------------- 대출 갈아타기(11호) ---------------- */
+.bar-seg.cost { background: #F2B84B; }
+.legend-row .dot.cost { background: #F2B84B; }
+.rf-bars { display: grid; gap: 13px; }
+.rf-bar-row .rf-bar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4C5C70;
+}
+.rf-bar-row .rf-bar-head b {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+.rf-bar-row.is-new .rf-bar-head span { color: var(--mint-d); }
+.rf-bar-row .rf-bar-sub {
+  display: block;
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.compare-table.rf-table { min-width: 440px; }

@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>대출 갈아타기 계산기 | 금리 비교·대환 순절약액·손익분기 (2026년)</title>
+<meta name="description" content="기존 대출의 잔여 원금·금리·남은 기간과 새 대출의 금리·기간을 넣으면 중도상환수수료와 부대비용까지 빼고 순절약액, 월 납부액 차이, 손익분기 개월 수를 계산해요. 갈아타는 게 이득인지 2026년 기준으로 무료로 확인하세요.">
+<meta name="keywords" content="대출 갈아타기 계산기, 대환 계산기, 대출 금리 비교, 중도상환수수료 계산, 대출 이자 절약, 신용대출 갈아타기, 전세대출 갈아타기, 주택담보대출 갈아타기, 대환대출, 손익분기 개월, 순절약액, 대출 이자 차이, 부대비용 인지세 설정비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="자취생 생활 계산기">
+<meta name="theme-color" content="#0B2545">
+<link rel="canonical" href="https://starha2015-svg.github.io/loan-refinance.html">
+
+<!-- 애드센스 사이트 소유 확인용 -->
+<meta name="google-adsense-account" content="ca-pub-7244796149686919">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="자취생 생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="대출 갈아타기 계산기 (금리 비교·순절약액·손익분기)">
+<meta property="og:description" content="기존 대출 그대로 갚는 것보다 새 대출로 갈아탈 때 중도상환수수료·부대비용까지 빼고 얼마 남는지 계산해요. 순절약액·월 납부액 차이·손익분기 개월 수까지 바로.">
+<meta property="og:url" content="https://starha2015-svg.github.io/loan-refinance.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="대출 갈아타기 계산기 (2026년)">
+<meta name="twitter:description" content="금리 비교 · 순절약액 · 중도상환수수료 · 부대비용 · 손익분기 개월 수.">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261229a">
+
+<!-- 애드센스 공통 스크립트 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7244796149686919" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "대출 갈아타기 계산기",
+      "url": "https://starha2015-svg.github.io/loan-refinance.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "description": "기존 대출의 잔여 원금·현재 연 이자율·남은 기간·상환 방식과 새 대출의 금리·기간·상환 방식·부대비용을 입력하면 중도상환수수료까지 빼고 순절약액, 총 갈아타기 비용, 월 납부액 차이, 손익분기 개월 수를 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "빠른 프리셋 3종(신용대출·전세대출·주담대 갈아타기)",
+        "기존 대출 입력: 잔여 원금, 현재 연 이자율, 남은 기간(개월·년), 상환 방식 3종, 중도상환수수료율(0~3%, 3년 경과 면제 칩)",
+        "새 대출 입력: 새 연 이자율, 새 기간(남은 기간과 같게 맞추기), 상환 방식 3종, 부대비용(인지세·설정비·보증료)",
+        "판정 배지(갈아타는 게 이득·비슷해요·유지가 나아요)와 순절약액",
+        "총 갈아타기 비용, 월 납부액 차이(첫 달·월 평균), 손익분기 개월 수와 미회수 안내",
+        "기존 vs 갈아타기 비교 바와 비교표(남은 이자·수수료·부대비용·총 지출·월 납부액)",
+        "금리 0.5%p 추가 인하·수수료 면제·기간 연장·상환 방식 차이 동적 팁",
+        "결과 복사(카톡용), 입력값 자동 저장(localStorage)과 초기화"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "대출 갈아타기는 언제 이득인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기존 대출의 남은 이자에서 새 대출 이자와 중도상환수수료·부대비용을 뺀 순절약액이 플러스일 때 이득이에요. 금리 차가 클수록, 남은 원금과 기간이 클수록 유리해요. 남은 기간이 몇 달 안 남았다면 이자 차이보다 수수료·부대비용이 커서 오히려 손해일 수 있으니 계산기로 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "중도상환수수료는 얼마나 나오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "은행은 보통 중도상환 원금 × 수수료율 × (잔여일수 ÷ 대출기간 일수)로 일할 계산해요. 요율은 0.5~1.5% 안팎이 많고, 대출 후 3년이 지나면 면제하는 상품이 많아요. 이 계산기는 상환 시점에 적용되는 수수료율을 넣어 잔여 원금 × 수수료율로 계산하고, 이미 3년이 지났다면 ‘0% · 3년 경과 면제’ 칩을 누르면 돼요. 실제 금액은 약정서와 상환일 기준으로 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "손익분기 개월 수는 어떻게 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "갈아타서 매달 덜 내는 돈을 모아 중도상환수수료·부대비용을 회수하는 시점이에요. 그 전에 또 갈아타거나 조기 상환하면 비용만 나갈 수 있어요. 순절약액이 0원 이하이면 끝까지 가도 비용을 못 건지므로 ‘미회수’로 표시돼요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상환 방식을 원리금균등에서 원금균등으로 바꾸면요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "같은 금리·기간이면 원금균등의 총 이자가 가장 적지만 첫 달 납부액이 가장 커요. 반대로 원리금균등은 매달 납부액이 같아 예산을 잡기 쉽고, 만기일시는 매달 이자만 내다가 만기에 원금을 한꺼번에 갚아요. 새 대출의 상환 방식 라디오를 바꾸면 총 이자와 순절약액이 바로 다시 계산돼요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "인지세·설정비 같은 부대비용은 얼마나 잡아야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "담보대출이면 인지세(기재금액 5천만 원 초과~1억 원 이하 7만 원, 1억 원 초과~10억 원 이하 15만 원 안팎), 근저당 설정비·법무사 비용이 붙고 전세대출은 보증료가 있어요. 인지세는 은행과 차주가 나눠 부담하는 경우가 많아요. 상품·기관마다 달라서 금융사 안내를 받아 합계를 부대비용 칸에 넣어 주세요. 신용대출은 대부분 0원이에요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">무료 · 회원가입 없음 · 2026년 12월 기준</p>
+    <h1>대출 <span class="hl">갈아타기</span> 계산기</h1>
+    <p class="hero-sub">
+      지금 대출 그대로 갚는 것보다 <b>새 대출로 갈아탈 때</b> 중도상환수수료·부대비용까지 빼고
+      얼마나 남는지 계산해요. <b>순절약액·월 납부액 차이·손익분기 개월 수</b>가 숫자만 넣으면 바로 나와요.
+    </p>
+    <div class="hero-meta">
+      <span>기존 vs 새 대출 이자 비교</span>
+      <span>중도상환수수료 · 부대비용</span>
+      <span>손익분기 개월 수</span>
+    </div>
+
+    <nav class="toolnav on-dark" aria-label="계산기 도구 이동">
+      <span class="tn-label">계산기</span>
+      <a href="./">월세·전세 실부담</a>
+      <a href="weekly-allowance.html">알바 주휴수당</a>
+      <a href="severance-unemployment.html">퇴직금·실업급여</a>
+      <a href="savings-youth.html">청년 적금</a>
+      <a href="utility-split.html">관리비·공과금 N빵</a>
+      <a href="used-trade-check.html">중고거래 사기 진단</a>
+      <a href="year-end-tax.html">연말정산 계산기</a>
+      <a href="electric-bill.html">전기요금 계산기</a>
+      <a href="car-cost.html">자동차 유지비</a>
+      <a href="driver-profit.html">배달·대리 수익</a>
+      <a href="loan-repayment.html">대출 상환</a>
+      <a href="loan-refinance.html" aria-current="page">대출 갈아타기</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap toolbar">
+  <div class="preset-bar">
+    <span class="pb-label">빠른 상황</span>
+    <button type="button" class="chip is-on" data-preset="credit">신용대출 갈아타기</button>
+    <button type="button" class="chip" data-preset="jeonse">전세대출 갈아타기</button>
+    <button type="button" class="chip" data-preset="mortgage">주담대 갈아타기</button>
+    <span class="pb-hint">예시 조건을 누르면 값이 채워져요. 내 대출 조건으로 바꿔 보세요. 다 지우려면 왼쪽 맨 아래 ‘입력값 초기화’를 누르면 돼요.</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- [애드센스] 도메인 확정 후 이 위치에 상단 광고 단위 코드 삽입 -->
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <div class="grid">
+
+    <div class="col-inputs">
+
+      <!-- ===================== 1. 기존 대출 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="n">1</span> 기존 대출</h2>
+          <span class="card-hint">지금 갚고 있는 대출</span>
+        </div>
+
+        <div>
+          <label class="field">
+            <span class="field-label">잔여 원금 <span class="tag">남은 빚</span></span>
+            <span class="input-wrap">
+              <input id="c-balance" type="text" inputmode="numeric" autocomplete="off" value="20,000,000" aria-label="잔여 원금(원)">
+              <span class="unit">원</span>
+            </span>
+          </label>
+          <div class="chips" role="group" aria-label="잔여 원금 빠른 선택">
+            <button type="button" class="chip" data-balance="10000000">1,000만</button>
+            <button type="button" class="chip is-on" data-balance="20000000">2,000만</button>
+            <button type="button" class="chip" data-balance="50000000">5,000만</button>
+            <button type="button" class="chip" data-balance="100000000">1억</button>
+            <button type="button" class="chip" data-balance="200000000">2억</button>
+            <button type="button" class="chip" data-balance="300000000">3억</button>
+          </div>
+        </div>
+
+        <div class="mt-14">
+          <label class="field">
+            <span class="field-label">현재 연 이자율 <span class="tag">소수 둘째 자리까지</span></span>
+            <span class="input-wrap">
+              <input id="c-oldrate" type="text" inputmode="decimal" autocomplete="off" value="8.5" aria-label="현재 연 이자율(%)">
+              <span class="unit">%</span>
+            </span>
+          </label>
+          <div class="chips" role="group" aria-label="현재 연 이자율 빠른 선택">
+            <button type="button" class="chip" data-oldrate="3.5">3.5%</button>
+            <button type="button" class="chip" data-oldrate="4.8">4.8%</button>
+            <button type="button" class="chip" data-oldrate="6.5">6.5%</button>
+            <button type="button" class="chip is-on" data-oldrate="8.5">8.5%</button>
+            <button type="button" class="chip" data-oldrate="12">12.0%</button>
+          </div>
+        </div>
+
+        <div class="mt-14">
+          <div class="row-between">
+            <span class="field-label" style="margin:0">남은 기간</span>
+            <div class="seg" role="group" aria-label="남은 기간 단위">
+              <button type="button" class="seg-btn is-on" data-oldunit="month">개월</button>
+              <button type="button" class="seg-btn" data-oldunit="year">년</button>
+            </div>
+          </div>
+          <label class="field mt-10">
+            <span class="input-wrap">
+              <input id="c-oldterm" type="text" inputmode="numeric" autocomplete="off" value="36" aria-label="남은 기간">
+              <span class="unit w" id="old-term-unit">개월</span>
+            </span>
+          </label>
+          <div class="chips" role="group" aria-label="남은 기간 빠른 선택">
+            <button type="button" class="chip" data-oldterm="12">12개월</button>
+            <button type="button" class="chip" data-oldterm="24">24개월</button>
+            <button type="button" class="chip is-on" data-oldterm="36">36개월</button>
+            <button type="button" class="chip" data-oldterm="60">60개월</button>
+            <button type="button" class="chip" data-oldterm="120">120개월</button>
+            <button type="button" class="chip" data-oldterm="240">240개월</button>
+          </div>
+          <p class="card-hint mt-10" id="old-term-hint">36개월 (3년) · 총 36회 납부</p>
+        </div>
+
+        <div class="mt-14">
+          <div class="field-label" style="margin:0">현재 상환 방식</div>
+          <div class="radios mt-10" role="radiogroup" aria-label="기존 대출 상환 방식">
+            <label class="radio">
+              <input type="radio" name="old-method" data-oldmethod value="equal" checked>
+              <span class="radio-main">원리금균등
+                <span class="radio-sub">매달 납부액(원금+이자)이 같아요</span>
+              </span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="old-method" data-oldmethod value="principal">
+              <span class="radio-main">원금균등
+                <span class="radio-sub">매달 원금은 같고 이자가 점점 줄어요</span>
+              </span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="old-method" data-oldmethod value="bullet">
+              <span class="radio-main">만기일시
+                <span class="radio-sub">만기까지 이자만 내다가 마지막 달에 원금 상환</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="mt-14">
+          <label class="field">
+            <span class="field-label">중도상환수수료율 <span class="tag">0~3% · 지금 상환 시 적용</span></span>
+            <span class="input-wrap">
+              <input id="c-fee" type="text" inputmode="decimal" autocomplete="off" value="1" aria-label="중도상환수수료율(%)">
+              <span class="unit">%</span>
+            </span>
+          </label>
+          <div class="chips" role="group" aria-label="중도상환수수료율 빠른 선택">
+            <button type="button" class="chip" data-fee="0">0% · 3년 경과 면제</button>
+            <button type="button" class="chip" data-fee="0.5">0.5%</button>
+            <button type="button" class="chip is-on" data-fee="1">1.0%</button>
+            <button type="button" class="chip" data-fee="1.5">1.5%</button>
+            <button type="button" class="chip" data-fee="2">2.0%</button>
+            <button type="button" class="chip" data-fee="3">3.0%</button>
+          </div>
+          <p class="card-hint mt-10" id="fee-hint">대출 후 3년이 지나면 수수료를 면제하는 상품이 많아요. 이미 3년이 지났다면 ‘0% · 3년 경과 면제’ 칩을 눌러 주세요.</p>
+        </div>
+      </section>
+
+      <!-- ===================== 2. 새 대출 (갈아타기) ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="n">2</span> 새 대출 (갈아타기)</h2>
+          <span class="card-hint">바꿀 대출 조건</span>
+        </div>
+
+        <div>
+          <label class="field">
+            <span class="field-label">새 연 이자율 <span class="tag">소수 둘째 자리까지</span></span>
+            <span class="input-wrap">
+              <input id="c-newrate" type="text" inputmode="decimal" autocomplete="off" value="5.9" aria-label="새 연 이자율(%)">
+              <span class="unit">%</span>
+            </span>
+          </label>
+          <div class="chips" role="group" aria-label="새 연 이자율 빠른 선택">
+            <button type="button" class="chip" data-newrate="3.0">3.0%</button>
+            <button type="button" class="chip" data-newrate="3.8">3.8%</button>
+            <button type="button" class="chip" data-newrate="4.1">4.1%</button>
+            <button type="button" class="chip is-on" data-newrate="5.9">5.9%</button>
+            <button type="button" class="chip" data-newrate="8.5">8.5%</button>
+          </div>
+        </div>
+
+        <div class="mt-14">
+          <div class="row-between">
+            <span class="field-label" style="margin:0">새 기간</span>
+            <div class="seg" role="group" aria-label="새 기간 단위">
+              <button type="button" class="seg-btn is-on" data-newunit="month">개월</button>
+              <button type="button" class="seg-btn" data-newunit="year">년</button>
+            </div>
+          </div>
+          <label class="field mt-10">
+            <span class="input-wrap">
+              <input id="c-newterm" type="text" inputmode="numeric" autocomplete="off" value="36" aria-label="새 기간">
+              <span class="unit w" id="new-term-unit">개월</span>
+            </span>
+          </label>
+          <div class="chips" role="group" aria-label="새 기간 빠른 선택">
+            <button type="button" class="chip" data-newterm="12">12개월</button>
+            <button type="button" class="chip" data-newterm="24">24개월</button>
+            <button type="button" class="chip is-on" data-newterm="36">36개월</button>
+            <button type="button" class="chip" data-newterm="60">60개월</button>
+            <button type="button" class="chip" data-newterm="120">120개월</button>
+            <button type="button" class="chip" data-newterm="240">240개월</button>
+          </div>
+          <div class="row-between mt-10">
+            <p class="card-hint" id="new-term-hint" style="margin:0">36개월 (3년) · 남은 기간과 같아요</p>
+            <button type="button" class="link-btn" id="sync-term" hidden>남은 기간(36개월)과 같게</button>
+          </div>
+        </div>
+
+        <div class="mt-14">
+          <div class="field-label" style="margin:0">새 상환 방식</div>
+          <div class="radios mt-10" role="radiogroup" aria-label="새 대출 상환 방식">
+            <label class="radio">
+              <input type="radio" name="new-method" data-newmethod value="equal" checked>
+              <span class="radio-main">원리금균등
+                <span class="radio-sub">매달 납부액(원금+이자)이 같아요</span>
+              </span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="new-method" data-newmethod value="principal">
+              <span class="radio-main">원금균등
+                <span class="radio-sub">매달 원금은 같고 이자가 점점 줄어요</span>
+              </span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="new-method" data-newmethod value="bullet">
+              <span class="radio-main">만기일시
+                <span class="radio-sub">만기까지 이자만 내다가 마지막 달에 원금 상환</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="mt-14">
+          <label class="field">
+            <span class="field-label">부대비용 <span class="tag">인지세·설정비·보증료 등 합계</span></span>
+            <span class="input-wrap">
+              <input id="c-cost" type="text" inputmode="numeric" autocomplete="off" value="0" aria-label="부대비용(원)">
+              <span class="unit">원</span>
+            </span>
+          </label>
+          <div class="chips" role="group" aria-label="부대비용 빠른 선택">
+            <button type="button" class="chip is-on" data-cost="0">0원</button>
+            <button type="button" class="chip" data-cost="100000">10만</button>
+            <button type="button" class="chip" data-cost="300000">30만</button>
+            <button type="button" class="chip" data-cost="1000000">100만</button>
+          </div>
+          <p class="card-hint mt-10">신용대출은 보통 0원이에요. 담보대출은 인지세·근저당 설정비·법무사 비용, 전세대출은 보증료를 합쳐 넣어 주세요.</p>
+        </div>
+      </section>
+
+      <div class="reset-row">
+        <button type="button" class="link-btn" data-reset>입력값 초기화</button>
+      </div>
+
+    </div><!-- /col-inputs -->
+
+    <div class="col-result">
+
+      <!-- ===================== 결과 ===================== -->
+      <section class="card result" aria-live="polite">
+        <div class="result-top">
+          <p class="result-eyebrow" id="result-eyebrow">갈아타면 절약하는 돈</p>
+          <span class="v-badge lv-safe" id="verdict-badge">갈아타는 게 이득</span>
+        </div>
+
+        <p class="big"><span class="money-val refund" id="net-save">0</span><span class="big-unit">원</span></p>
+        <p class="result-exact" id="net-formula">기존 남은 이자 − 새 이자 − 갈아타기 비용</p>
+
+        <div class="loan-stats">
+          <div class="ls-item">
+            <span class="ls-lbl">총 갈아타기 비용</span>
+            <span class="ls-val" id="stat-cost">0원</span>
+            <span class="ls-sub" id="stat-cost-sub">수수료 + 부대비용</span>
+          </div>
+          <div class="ls-item">
+            <span class="ls-lbl">손익분기</span>
+            <span class="ls-val" id="stat-breakeven">-</span>
+            <span class="ls-sub" id="stat-breakeven-sub">비용 본전 회수 시점</span>
+          </div>
+          <div class="ls-item">
+            <span class="ls-lbl">월 납부액 차이 · 첫 달</span>
+            <span class="ls-val" id="stat-firstdiff">0원</span>
+            <span class="ls-sub" id="stat-firstdiff-sub">첫 달</span>
+          </div>
+          <div class="ls-item">
+            <span class="ls-lbl">월 납부액 차이 · 평균</span>
+            <span class="ls-val" id="stat-avgdiff">0원</span>
+            <span class="ls-sub" id="stat-avgdiff-sub">월 평균</span>
+          </div>
+        </div>
+
+        <p class="verdict-line-dark" id="verdict">값을 넣으면 바로 계산돼요.</p>
+
+        <button type="button" class="btn btn-copy" data-copy>
+          <span aria-hidden="true">📋</span> 결과 복사하기
+        </button>
+      </section>
+
+      <!-- ===================== 기존 vs 갈아타기 비교 바 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">기존 vs 갈아타기 비교</h2>
+          <span class="card-hint">앞으로 더 내는 돈</span>
+        </div>
+
+        <div class="rf-bars">
+          <div class="rf-bar-row">
+            <div class="rf-bar-head"><span>기존 유지</span><b id="rf-old-val">0원</b></div>
+            <div class="bar" role="img" aria-label="기존 유지 비용">
+              <div class="bar-seg interest" id="rf-old-int" style="width:100%"></div>
+            </div>
+            <span class="rf-bar-sub" id="rf-old-sub">남은 이자 0원 · 수수료·부대비용 0원</span>
+          </div>
+          <div class="rf-bar-row is-new">
+            <div class="rf-bar-head"><span>갈아타기</span><b id="rf-new-val">0원</b></div>
+            <div class="bar" role="img" aria-label="갈아타기 비용">
+              <div class="bar-seg interest" id="rf-new-int" style="width:70%"></div>
+              <div class="bar-seg cost" id="rf-new-cost" style="width:30%"></div>
+            </div>
+            <span class="rf-bar-sub" id="rf-new-sub">이자 0원 + 수수료·부대비용 0원</span>
+          </div>
+        </div>
+
+        <div class="legend">
+          <div class="legend-row">
+            <span class="dot interest"></span><span class="lbl">이자 (기존 → 갈아타기)</span>
+            <span class="val" id="rf-leg-int">0원 → 0원</span>
+          </div>
+          <div class="legend-row">
+            <span class="dot cost"></span><span class="lbl">수수료·부대비용</span>
+            <span class="val" id="rf-leg-cost">0원</span>
+          </div>
+        </div>
+        <p class="card-hint mt-10" id="bar-note">두 막대는 앞으로 더 내는 금액(이자 + 수수료·부대비용)을 같은 기준으로 그렸어요.</p>
+      </section>
+
+      <!-- ===================== 팁 ===================== -->
+      <section class="card" id="boost">
+        <div class="card-head">
+          <h2 class="card-title">지금 내 조건으로 보는 팁</h2>
+          <span class="card-hint">입력 즉시 반영</span>
+        </div>
+        <ul class="boost-list" id="boost-list"></ul>
+      </section>
+
+      <!-- ===================== 상세 내역 ===================== -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">상세 내역 요약</h2>
+          <span class="card-hint">2026년 12월 기준</span>
+        </div>
+        <ul class="kv" id="breakdown"></ul>
+        <p class="card-hint mt-10" id="breakdown-note"></p>
+      </section>
+
+    </div><!-- /col-result -->
+  </div>
+
+  <!-- [애드센스] 도메인 확정 후 이 위치에 본문 중간 광고 단위 코드 삽입 -->
+  <div class="ad-slot" aria-hidden="true"></div>
+
+  <!-- ---------------- 비교표 ---------------- -->
+  <section class="section" id="compare">
+    <h2 class="section-title">기존 유지 vs 갈아타기 비교표</h2>
+    <div class="card">
+      <div class="cmp-table table-scroll">
+        <table class="compare-table rf-table">
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>기존 유지</th>
+              <th>갈아타기</th>
+            </tr>
+          </thead>
+          <tbody id="rf-tbody"></tbody>
+        </table>
+      </div>
+      <p class="card-hint mt-10" id="rf-note">-</p>
+      <div class="note" style="margin-top:12px">
+        <b>총 지출은 앞으로 낼 이자 + 수수료·부대비용</b>이에요. 원금은 양쪽 다 똑같이 갚으므로 빼고 비교했어요.
+        중도상환수수료는 상환 시점에 적용되는 요율로 잔여 원금에 곱했고, 은행 실제 계산은 잔여일수 ÷ 대출일수로 일할 계산해요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- 계산 순서 ---------------- -->
+  <section class="section" id="flow">
+    <h2 class="section-title">순절약액은 이렇게 계산했어요</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><b>기존 대출 남은 이자</b> — 잔여 원금을 지금 금리·남은 기간·상환 방식 그대로 갚았을 때 앞으로 낼 이자를 회차별로 계산해요.</li>
+        <li><b>새 대출 이자</b> — 같은 잔여 원금을 새 금리·새 기간·새 상환 방식으로 갚았을 때 낼 이자를 계산해요.</li>
+        <li><b>갈아타기 비용</b> — 중도상환수수료(잔여 원금 × 수수료율)와 부대비용(인지세·설정비·보증료 등)을 더해요.</li>
+        <li><b>순절약액</b> — 기존 남은 이자 − 새 대출 이자 − 갈아타기 비용. 0보다 크면 갈아타는 게 이득이에요.</li>
+        <li><b>손익분기</b> — 매달 줄어드는 납부액(기존 − 새 대출)을 차례로 더해가며 갈아타기 비용을 처음 넘어서는 개월 수를 찾아요. 끝까지 넘지 못하거나 순절약액이 0원 이하이면 미회수로 표시해요.</li>
+        <li><b>판정</b> — 순절약액이 기준(기존 남은 이자의 1%와 3만 원 중 큰 금액) 이상이면 ‘갈아타는 게 이득’, 마이너스로 그만큼 벌어지면 ‘유지가 나아요’, 그 사이면 ‘비슷해요’로 나눠요.</li>
+      </ol>
+      <div class="note">
+        <b>원리금균등 공식</b> — 월 납부액 = 원금 × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1) (r = 연 이자율 ÷ 12, n = 기간 개월). r이 0이면 원금 ÷ n이에요.
+        원금균등은 원금 ÷ n + 남은 원금 × r, 만기일시는 매달 원금 × r을 내고 마지막 달에 원금 전액을 더해요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- 계산 기준 안내 ---------------- -->
+  <section class="section" id="basis">
+    <h2 class="section-title">계산 기준 안내</h2>
+    <div class="card">
+      <ul class="basis-list">
+        <li>
+          <b>적용 기준</b> — 2026년 12월 금융권 일반 상품 기준으로, 입력한 연 이자율이 기간 동안 그대로인 고정금리·월 단위로 계산해요. 실제 상품은 일수 계산(365일 기준), 변동·우대금리, 약정 조건에 따라 달라질 수 있어요.
+        </li>
+        <li>
+          <b>기존 대출 남은 이자</b> — 잔여 원금을 오늘부터 남은 기간 동안 현재 금리·상환 방식으로 갚는다고 보고 회차별 이자를 합산해요. 금리가 그대로면 은행의 원리금균등 약정 월 납부액과 사실상 같은 값이 나와요.
+          <span class="f">남은 이자 = Σ(회차별 남은 원금 × 월 이자율)</span>
+        </li>
+        <li>
+          <b>새 대출 이자</b> — 같은 잔여 원금을 새 금리·새 기간·새 상환 방식으로 갚는다고 보고 같은 방식으로 계산해요. 새 대출 금액은 잔여 원금 전액과 같다고 가정해요(추가 대출 없음).
+          <span class="f">원리금균등 월 납부액 = 원금 × r × (1 + r)^n ÷ ((1 + r)^n − 1)</span>
+        </li>
+        <li>
+          <b>중도상환수수료</b> — 잔여 원금 × 수수료율(상환 시점에 적용되는 요율)로 계산해요. 은행은 보통 중도상환 원금 × 수수료율 × (잔여일수 ÷ 대출기간 일수)로 일할 계산하고, 상품마다 요율(0.5~1.5% 안팎)과 면제 기준이 달라요. 대출 후 3년이 지나면 면제하는 상품이 많아 ‘0% · 3년 경과 면제’ 칩을 두었어요.
+          <span class="f">중도상환수수료 = 잔여 원금 × 수수료율</span>
+        </li>
+        <li>
+          <b>부대비용</b> — 인지세(기재금액 5천만 원 초과~1억 원 이하 7만 원, 1억 원 초과~10억 원 이하 15만 원 안팎), 근저당 설정비·법무사 비용, 전세대출 보증료, 서류·등기 비용 등을 합계로 직접 입력해요. 인지세는 은행과 차주가 나눠 부담하는 경우가 많고, 상품·기관마다 달라서 금융사 안내를 받아 넣으세요.
+        </li>
+        <li>
+          <b>순절약액</b> — 기존 남은 이자 − 새 대출 이자 − 중도상환수수료 − 부대비용이에요. 원금은 양쪽 다 똑같이 갚으므로 비교에서 뺐어요.
+          <span class="f">순절약액 = 기존 남은 이자 − 새 이자 − 수수료 − 부대비용</span>
+        </li>
+        <li>
+          <b>판정 기준</b> — 순절약액이 기준(기존 남은 이자의 1%와 3만 원 중 큰 금액) 이상이면 ‘갈아타는 게 이득’, −기준 이하이면 ‘유지가 나아요’, 그 사이면 ‘비슷해요’예요.
+        </li>
+        <li>
+          <b>손익분기</b> — 매달 납부액 차이(기존 − 새 대출)를 누적해 갈아타기 비용을 처음 넘어서는 회차예요. 두 기간이 다르면 짧은 쪽이 끝난 뒤는 납부 0원으로 비교해요. 순절약액이 0원 이하이면 미회수로 표시해요.
+          <span class="f">손익분기 = Σ(기존 월 납부액 − 새 월 납부액) ≥ 갈아타기 비용이 되는 첫 회차</span>
+        </li>
+        <li>
+          <b>반올림</b> — 회차별 이자·원금은 원 단위로 반올림하고, 마지막 회차에서 잔여 원금을 정확히 0으로 맞춰요. 그래서 실제 약정서 금액과 1~3원 정도 차이 날 수 있어요.
+        </li>
+        <li>
+          <b>반영하지 않은 것</b> — 변동금리·기준금리 변동, 우대금리 조건, 일수(365일·월 28~31일) 계산, DSR·신용점수·한도 심사, 대환 심사 기간과 기존·새 대출 상환일 사이 이자 이중 부담, 인지세·설정비·보증료의 세부 산정, 중도상환수수료 면제 조건, 이자 소득공제, 연체이자, 중도상환 시점의 거치·상환 유예는 반영하지 않았어요.
+        </li>
+      </ul>
+      <div class="note">
+        <b>2026년 금융권 기준 일반 안내</b> — 실제 상품별 수수료·부대비용·약정 조건과 차이가 있을 수 있어요. 이 계산기는 예상 금액을 잡는 참고용 도구이고, 확정 금액은 금융사 상환계산기·약정서·대출 모집인이나 모바일 대환대출 비교 화면에서 확인하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- FAQ ---------------- -->
+  <section class="section" id="faq">
+    <h2 class="section-title">대출 갈아타기 FAQ</h2>
+    <div class="faq">
+      <details class="qa" open>
+        <summary>대출 갈아타기는 언제 이득인가요?</summary>
+        <div class="qa-body">
+          기존 대출의 남은 이자에서 새 대출 이자와 <b>중도상환수수료·부대비용을 뺀 순절약액이 플러스</b>일 때 이득이에요. 금리 차가 클수록, 남은 원금과 기간이 클수록 유리해요.<br>
+          남은 기간이 몇 달 안 남았다면 이자 차이보다 수수료·부대비용이 커서 오히려 손해일 수 있으니 계산기로 먼저 확인하세요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>중도상환수수료는 얼마나 나오나요?</summary>
+        <div class="qa-body">
+          은행은 보통 <b>중도상환 원금 × 수수료율 × (잔여일수 ÷ 대출기간 일수)</b>로 일할 계산해요. 요율은 0.5~1.5% 안팎이 많고, 대출 후 3년이 지나면 면제하는 상품이 많아요.<br>
+          이 계산기는 상환 시점에 적용되는 수수료율을 넣어 잔여 원금 × 수수료율로 계산하고, 이미 3년이 지났다면 <b>‘0% · 3년 경과 면제’ 칩</b>을 누르면 돼요. 실제 금액은 약정서와 상환일 기준으로 확인하세요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>손익분기 개월 수는 어떻게 보나요?</summary>
+        <div class="qa-body">
+          갈아타서 <b>매달 덜 내는 돈을 모아 중도상환수수료·부대비용을 회수하는 시점</b>이에요. 그 전에 또 갈아타거나 조기 상환하면 비용만 나갈 수 있어요.<br>
+          순절약액이 0원 이하이면 끝까지 가도 비용을 못 건지므로 ‘미회수’로 표시돼요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>상환 방식을 원리금균등에서 원금균등으로 바꾸면요?</summary>
+        <div class="qa-body">
+          같은 금리·기간이면 <b>원금균등의 총 이자가 가장 적지만 첫 달 납부액이 가장 커요</b>. 반대로 원리금균등은 매달 납부액이 같아 예산을 잡기 쉽고, 만기일시는 매달 이자만 내다가 만기에 원금을 한꺼번에 갚아요.<br>
+          새 대출의 상환 방식 라디오를 바꾸면 총 이자와 순절약액이 바로 다시 계산돼요.
+        </div>
+      </details>
+      <details class="qa">
+        <summary>인지세·설정비 같은 부대비용은 얼마나 잡아야 하나요?</summary>
+        <div class="qa-body">
+          담보대출이면 <b>인지세</b>(기재금액 5천만 원 초과~1억 원 이하 7만 원, 1억 원 초과~10억 원 이하 15만 원 안팎), <b>근저당 설정비·법무사 비용</b>이 붙고 전세대출은 <b>보증료</b>가 있어요. 인지세는 은행과 차주가 나눠 부담하는 경우가 많아요.<br>
+          상품·기관마다 달라서 금융사 안내를 받아 합계를 부대비용 칸에 넣어 주세요. 신용대출은 대부분 0원이에요.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ---------------- 팁 ---------------- -->
+  <section class="section" id="tips">
+    <h2 class="section-title">대출 갈아타기 현실 팁 4가지</h2>
+    <div class="tips">
+      <div class="tip">
+        <h4><span class="ic">1</span> 금리 차 0.5%p도 금액으로 따져요</h4>
+        <p>원금이 크고 남은 기간이 길수록 0.5%p 차이도 수백만 원 이상 벌어져요. 반대로 몇백만 원·몇 달 남은 대출은 금리 차가 커 보여도 수수료·부대비용을 빼면 이득이 작을 수 있어요. 금리 차만 보지 말고 순절약액으로 판단하세요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">2</span> 수수료 면제 시점(보통 3년)을 확인</h4>
+        <p>많은 상품이 대출 후 3년이 지나면 중도상환수수료를 면제해요. 면제 시점이 얼마 안 남았다면 그때까지 기다렸다가 갈아타는 게 이득일 수 있어요. 약정서에 적힌 수수료율·면제 기준을 먼저 확인하세요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">3</span> 기간 연장은 신중하게</h4>
+        <p>새 기간을 늘리면 월 납부액은 가벼워지지만 총 이자가 크게 늘어요. 갈아타기는 금리를 낮추려는 것이지 기간을 늘리려는 게 아니에요. 새 기간은 남은 기간과 같게 두고 비교하는 게 출발점이에요.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="ic">4</span> 새 대출 실행일과 기존 대출 상환일을 맞춰요</h4>
+        <p>새 대출이 나온 날 바로 기존 대출을 갚아야 이자 이중 부담이 없어요. 대환대출 비교·실행 서비스를 쓰면 새 대출 실행과 기존 대출 상환이 한 번에 처리돼요. 갈아타기 전에 DSR·한도와 신용점수 조회 부담도 함께 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <nav class="toolnav in-footer" aria-label="계산기 도구 이동">
+      <span class="tn-label">계산기</span>
+      <a href="./">월세·전세 실부담</a>
+      <a href="weekly-allowance.html">알바 주휴수당</a>
+      <a href="severance-unemployment.html">퇴직금·실업급여</a>
+      <a href="savings-youth.html">청년 적금</a>
+      <a href="utility-split.html">관리비·공과금 N빵</a>
+      <a href="used-trade-check.html">중고거래 사기 진단</a>
+      <a href="year-end-tax.html">연말정산 계산기</a>
+      <a href="electric-bill.html">전기요금 계산기</a>
+      <a href="car-cost.html">자동차 유지비</a>
+      <a href="driver-profit.html">배달·대리 수익</a>
+      <a href="loan-repayment.html">대출 상환</a>
+      <a href="loan-refinance.html" aria-current="page">대출 갈아타기</a>
+    </nav>
+    <div class="fnav">
+      <a href="#compare">비교표</a>
+      <a href="#basis">계산 기준</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#flow">계산 순서</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+    <p>
+      이 계산기는 2026년 12월 금융권 일반 기준으로 기존 대출의 남은 이자와 새 대출의 이자·중도상환수수료·부대비용을 월 단위로 비교하는 참고용 도구예요.
+      실제 상품별 일수 계산·우대금리·약정 조건과 다를 수 있고, 수수료·부대비용·금리는 금융사 약정서를 확인하세요.
+    </p>
+    <p style="margin-top:8px">최종 업데이트 2026-12-29 · 2026년 12월 금융권 일반 기준</p>
+  </footer>
+</main>
+
+<div class="stickybar" id="stickybar">
+  <div>
+    <span class="sb-label" id="sb-label">순절약액 · 갈아타는 게 이득</span>
+    <span class="sb-val"><span id="sb-val">0</span><span class="u">원</span></span>
+    <span class="sb-level" id="sb-level">손익분기 - · 비용 0원</span>
+  </div>
+  <button type="button" data-copy>결과 복사</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/refinance.js?v=20261229a"></script>
+</body>
+</html>
