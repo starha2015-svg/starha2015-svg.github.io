@@ -1780,3 +1780,9 @@ select.sel:focus {
 
 /* ---------------- 4대보험·지역가입자(12호) ---------------- */
 .compare-table.yr-table { min-width: 520px; }
+
+/* 2탭 모바일 라벨 한 줄 (4대보험 계산기) */
+@media (max-width: 430px) {
+  .tabs .tab { padding: 11px 4px; font-size: 13px; gap: 0; white-space: nowrap; }
+  .tabs .tab .tab-no { display: none; }
+}
