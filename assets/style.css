@@ -1777,3 +1777,6 @@ select.sel:focus {
   font-variant-numeric: tabular-nums;
 }
 .compare-table.rf-table { min-width: 440px; }
+
+/* ---------------- 4대보험·지역가입자(12호) ---------------- */
+.compare-table.yr-table { min-width: 520px; }
